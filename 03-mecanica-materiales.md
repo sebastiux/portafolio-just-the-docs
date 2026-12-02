@@ -12,7 +12,7 @@ Esta página documenta la mecánica del rover **como está en el ensamble final 
 
 | Elemento | Material | Cómo se fabrica |
 |:---------|:---------|:----------------|
-| Chasis | **Perfil de aluminio 20×20** (4 de 300, 4 de 220 y 4 de 140 mm) y 2 placas laterales de 301 × 103 × 3 mm | Corte a medida y ensamble con esquineros |
+| Chasis | **Perfil de aluminio 20×20** (4 de 300, 4 de 220 y 4 de 140 mm), 2 placas laterales de **acrílico** de 301 × 103 × 3 mm y una tapa de **MDF** | Corte a medida y ensamble con esquineros |
 | Eslabones de la suspensión | **Tubo redondo de aluminio Ø18 × 1 mm** (Ø16 interior) | Corte a medida |
 | Uniones, soportes de motor y de servo, rines y molde | **PLA** | Impresión 3D (FDM) |
 | Ejes de los pivotes y de la rueda del centro | **Acero**, barra de Ø10 rebajada a Ø8 | Torno |
@@ -173,7 +173,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
   </figure>
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/v3/piezas/placa-lateral.stl' | relative_url }}" data-color="#94A3B8"></div>
-    <figcaption><strong>Placa lateral del chasis</strong> (<code>Placa_Lateral</code>): 301 × 103 × 3 mm, barreno de Ø22 del pivote del balancín · <a href="{{ '/assets/stl/rover/v3/piezas/placa-lateral.stl' | relative_url }}" download>STL</a></figcaption>
+    <figcaption><strong>Placa lateral del chasis</strong> (<code>Placa_Lateral</code>): acrílico de 301 × 103 × 3 mm, barreno de Ø22 del pivote del balancín · <a href="{{ '/assets/stl/rover/v3/piezas/placa-lateral.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
 </div>
 
@@ -279,7 +279,8 @@ Para el **rover completo**, contada en el STEP (los dos lados). Las masas de las
 | Material | Uso | Cantidad |
 |:---------|:----|:--|
 | Perfil de aluminio 20×20 | Chasis | 4 × 300 mm, 4 × 220 mm y 4 × 140 mm (2.64 m) |
-| Placa de 301 × 103 × 3 mm, con barreno de Ø22 | Placas laterales del chasis | 2 (**material por confirmar**) |
+| Acrílico de 3 mm, 301 × 103 mm, con barreno de Ø22 | Placas laterales del chasis | 2 |
+| MDF | Tapa del chasis | 1 (**no viene en el STEP**; medidas por documentar) |
 | Tubo de aluminio Ø18 × 1 mm | Eslabones y postes de dirección | 4 × 100 mm, 2 × 192 mm, 2 × 125 mm y 4 × 50 mm (1.23 m) |
 | Filamento PLA (el que había en la universidad) | Uniones, soportes, rines y molde | ≈2.6 kg de pieza (techo) |
 | Ecoflex 00-20 (A + B) | Llantas | ≈2.22 kg de mezcla para 6 llantas; **≈2.45 kg** con 10 % de merma |
@@ -323,13 +324,14 @@ Para el **rover completo**, contada en el STEP (los dos lados). Las masas de las
 | Grupo | Masa |
 |:------|-----:|
 | Perfil 20×20 del chasis | 1.29 kg |
-| Placas laterales | 0.21–0.48 kg (acrílico a aluminio; material por confirmar) |
+| Placas laterales de acrílico | 0.21 kg |
+| Tapa de MDF | Por pesar (no viene en el STEP) |
 | Tubos de aluminio | 0.18 kg |
 | Piezas impresas de la suspensión (techo) | 0.49 kg |
 | Rines (techo) | 1.75 kg |
 | Llantas de Ecoflex | 2.22 kg |
 | Ejes y pernos de acero | 0.08 kg |
-| **Estructura, sin motores, servos, electrónica ni batería** | **≈6.2–6.5 kg** |
+| **Estructura, sin tapa, motores, servos, electrónica ni batería** | **≈6.2 kg** |
 
 Contra el objetivo de **<12 kg** del rover completo (métrica 12, valor ideal): las ruedas son **más de la mitad** de la estructura, ≈660 g cada una. Si el presupuesto no cierra, lo primero es imprimir los rines con menos relleno y adelgazar la banda de la llanta.
 
@@ -393,7 +395,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados** |
 | Ejes de acero Ø8 | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
 | Llantas | 6 | Ecoflex 00-20 | **Por colar** (después de P-6) |
-| Chasis de perfil 20×20 y placas laterales | 12 + 2 | Aluminio / por confirmar | Por documentar |
+| Chasis de perfil 20×20, placas laterales y tapa | 12 + 2 + 1 | Aluminio, acrílico y MDF | Por documentar |
 
 ---
 
@@ -401,7 +403,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 
 Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta con el armado real.
 
-1. **Chasis.** Armar el marco con los 12 perfiles 20×20 y fijar las 2 placas laterales.
+1. **Chasis.** Armar el marco con los 12 perfiles 20×20 y fijar las 2 placas laterales de acrílico. La tapa de MDF va al final, después de la electrónica.
 2. **Ruedas.** Colar la llanta sobre cada rin (sección 8) y dejar curar.
 3. **Módulos de esquina (2 por lado).** Montar el motor entre el soporte de abajo y el de arriba; fijar la unión tubo–soporte y el tubo vertical de 100 mm; arriba, el soporte del servo con su servo. Meter el rin de esquina en la flecha en D.
 4. **Rueda del centro.** Prensar el 608 en su soporte, unir el soporte al extremo del tubo de 192 mm con una unión tubo–soporte, pasar el eje de 35 mm y montar el rin del centro.
@@ -414,7 +416,7 @@ Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta
 
 ## 10) Versión ensamblada (B11)
 
-Por ahora existe **solo el ensamble virtual** (figuras 1 a 3). La evidencia física se agrega aquí al armar el primer lado:
+Por ahora existe **solo el ensamble virtual** (figuras 1 a 3). **Las fotos del armado se agregan aquí cuando el equipo las tenga:**
 
 - Foto de un lado completo, de frente y de perfil.
 - Foto de un módulo de esquina y del pivote del bogie con sus rodamientos.

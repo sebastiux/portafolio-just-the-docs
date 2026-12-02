@@ -74,7 +74,7 @@ La mecánica pasó por dos versiones. La **versión 1** fue una propuesta genera
 | Eslabones | Tubo Al 6063 **Ø30 × 1.5 mm**, tramos de 300, 115 y 150 mm | Tubo de aluminio **Ø18 × 1 mm**, tramos de 192, 125, 100 y 50 mm |
 | Esfuerzo en el tubo (caso de carga de 40.9 N) | 15.6 MPa | **33 MPa** |
 | Uniones | Pivotes, terminales de eje y de motor con casquillo de Ø30.4 y tornillo M4 | Uniones a 45° y 90°, de 3 y 4 vías, soportes de motor y de servo |
-| Cuerpo | Sin medidas; marco de tubo con codos impresos | Chasis de perfil 20×20 de 340 × 260 × 143 mm con placas laterales |
+| Cuerpo | Sin medidas; marco de tubo con codos impresos | Chasis de perfil 20×20 de 340 × 260 × 143 mm, placas laterales de acrílico y tapa de MDF |
 | Dirección | No resuelta: terminales de motor fijos | **Módulo de esquina con servo** en las 4 esquinas |
 | Rueda | Ø152 mm, rin con 16 costillas, molde de 2 mitades, 16 tacos de 8 mm | Ø140 mm, rin liso, molde de una pieza, 72 tacos de 3 mm |
 | Unión rueda–motor | Prisionero M3 en flecha de 6 mm en D | Barreno en D en el rin, sin prisionero |
