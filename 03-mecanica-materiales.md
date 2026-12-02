@@ -78,7 +78,7 @@ Escala de 1 a 5. La calificación es **del equipo**, no una medición. El tubo g
 La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas. Según el [diagrama eléctrico v3]({{ '/02-diagramas-a-bloques/' | relative_url }}), solo las **4 ruedas de esquina llevan motor** y dirección; **las 2 del centro (rueda delantera del bogie) van sin motor**:
 
 - El **balancín** (*rocker*) gira sobre un eje M8 fijo al cuerpo. Su pata delantera lleva la rueda delantera; su pata trasera lleva el pivote del bogie.
-- El **bogie** gira sobre un eje M8 al final del balancín y lleva la rueda media y la trasera.
+- El **bogie** gira sobre un eje de acero de 8 × 50 mm al final del balancín y lleva la rueda media y la trasera.
 - Cada pivote lleva **2 rodamientos 608** (8 × 22 × 7 mm).
 - Todas las patas abren a **50° de la vertical**, así que las dos piezas de pivote son **la misma pieza**.
 
@@ -285,7 +285,7 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Prisionero M3 × 6 | Rin a flecha del motor | 6 |
 | Rodamiento 608 (8 × 22 × 7 mm) | Pivotes | 8 |
 | Tornillo M8 × 80 + tuerca de seguridad + rondanas | Eje balancín–cuerpo | 2 |
-| Tornillo M8 × 90 + tuerca de seguridad + separador de 10 mm | Eje balancín–bogie | 2 |
+| Eje de acero Ø8 × 50 mm, maquinado (ver [Ejes de acero](#ejes-de-acero)) | Eje balancín–bogie (sustituye al tornillo M8 × 90 del diseño original) | 2 |
 | Tornillo M4 × 20 + tuerca | Cierre del molde | 4 |
 
 ### Presupuesto de masa
@@ -339,10 +339,10 @@ Se maquinaron en el **torno del taller de mecánica** a partir de una barra de a
 | Eje | Cantidad | Largo | Diámetro | Dónde va |
 |:--|:--:|:--|:--|:--|
 | Corto | 2 | 35 mm | 8 mm | **Rueda del centro**, una por lado. La rueda gira sobre el eje con un rodamiento, porque esa rueda no lleva motor |
-| Largo | 2 | 50 mm | 8 mm | **Mecanismo de la suspensión**, un punto antes de la rueda del centro, uno por lado |
+| Largo | 2 | 50 mm | 8 mm | **Pivote del bogie** (unión balancín–bogie, el punto naranja de la figura 1), uno por lado. Gira en los 2 rodamientos 608 del pivote |
 
 {: .note }
-> Asumo que el eje de 50 mm es el **pivote balancín–bogie**, porque es la articulación que queda justo antes de la rueda del centro. Si es así, sustituye al tornillo M8 × 90 de la [lista de tornillería](#tornillería-y-componentes). El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
+> El eje de 50 mm **sustituye al tornillo M8 × 90** que el diseño original ponía en el pivote del bogie. Como el eje es liso, no lleva tuerca: **falta documentar cómo se retiene a lo largo** (por ejemplo, con anillos de retención, prisioneros o el apriete del terminal) y comprobar que 50 mm alcanzan para el pivote, la oreja del terminal de eje y el separador de 10 mm, que juntos ocupaban un tornillo de 90 mm. El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
 
 ### Registro de fabricación por pieza
 
@@ -381,7 +381,7 @@ Para un lado; el otro es el espejo. En cada imagen, lo gris ya está montado y l
   </figure>
   <figure>
     <img src="{{ '/assets/img/rover/mecanica/secuencia/paso-04.png' | relative_url }}" alt="Paso 4: balancín" loading="lazy">
-    <figcaption><strong>4.</strong> <strong>Balancín:</strong> pivote con sus 2 × 608, tubo de 300 mm al frente y de 115 mm atrás con el terminal de eje. Unir el bogie con el eje M8 × 90 y el separador, y el balancín al cuerpo con el M8 × 80.</figcaption>
+    <figcaption><strong>4.</strong> <strong>Balancín:</strong> pivote con sus 2 × 608, tubo de 300 mm al frente y de 115 mm atrás con el terminal de eje. Unir el bogie con el eje de acero de 8 × 50 mm, y el balancín al cuerpo con el M8 × 80.</figcaption>
   </figure>
 </div>
 
