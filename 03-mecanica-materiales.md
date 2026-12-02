@@ -12,7 +12,7 @@ Esta página documenta la mecánica del rover **como está en el ensamble final 
 
 | Elemento | Material | Cómo se fabrica |
 |:---------|:---------|:----------------|
-| Chasis | **Perfil de aluminio 20×20** (4 de 300, 4 de 220 y 4 de 140 mm), 2 placas laterales de **acrílico** de 301 × 103 × 3 mm y una tapa de **MDF** | Corte a medida y ensamble con esquineros |
+| Chasis | **Perfil de aluminio 20×20** (4 de 300, 4 de 220 y 4 de 140 mm), 2 placas laterales de **acrílico** de 301 × 103 × 3 mm y una tapa de **MDF** | Corte a medida; uniones del perfil por documentar |
 | Eslabones de la suspensión | **Tubo redondo de aluminio Ø18 × 1 mm** (Ø16 interior) | Corte a medida |
 | Uniones, soportes de motor y de servo, rines y molde | **PLA** | Impresión 3D (FDM) |
 | Ejes de los pivotes y de la rueda del centro | **Acero**, barra de Ø10 rebajada a Ø8 | Torno |
@@ -54,7 +54,7 @@ Matriz con la que el equipo eligió el material de los eslabones (calificación 
 | Costo y disponibilidad (15 %) | 3 | **5** | 5 | 3 |
 | **Total ponderado** | **4.30** | 3.45 | 3.70 | 3.50 |
 
-El tubo de aluminio ganó para los eslabones y el perfil 20×20 se usó para el **chasis**, donde importa más poder atornillar en cualquier punto que pasar cables. En el diseño final el tubo es de **Ø18 × 1 mm**: tiene un momento de inercia de **1 936 mm⁴**, pesa **144 g/m** y deja **Ø16 mm** libres por dentro para cables ([cálculo](#6-cálculos-de-verificación)). El perfil 20×20 del STEP pesa ≈490 g/m.
+El tubo de aluminio ganó para los eslabones; el perfil 20×20 se usó para el **chasis**. La matriz se hizo con el tubo de Ø30 × 1.5 de la versión 1; en el diseño final el tubo es de **Ø18 × 1 mm**: tiene un momento de inercia de **1 936 mm⁴**, pesa **144 g/m** y deja **Ø16 mm** libres por dentro para cables ([cálculo](#6-cálculos-de-verificación)). El perfil 20×20 del STEP pesa ≈490 g/m.
 
 ### Piezas impresas: se diseñaron para PETG, se imprimieron en PLA
 
@@ -76,14 +76,14 @@ El diseño eligió **PETG** sobre PLA por estas razones:
 | Llanta comercial de hule | Probada | Diámetros y bujes que no coinciden con el motor; tacos fijos |
 
 {: .warning }
-> **Riesgo identificado: dureza.** Shore 00-35 es un silicón blando, de la misma familia que se usa para piel y prótesis. Los tacos de 3 mm pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50** o **Dragon Skin 10**), que usa **el mismo molde**.
+> **Riesgo identificado: dureza.** Shore 00-35 es un silicón blando, de la misma familia que se usa para piel y prótesis. Los tacos de 3 mm pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50**, o **Dragon Skin 10**, del mismo fabricante), que usa **el mismo molde**.
 
 ---
 
 ## 2) Arquitectura y dimensiones mecánicas (B05)
 
 [![Render del rover completo]({{ '/assets/img/rover/mecanica/v3/render-rover.png' | relative_url }})]({{ '/assets/img/rover/mecanica/v3/render-rover.png' | relative_url }})
-**Figura 1:** Render del rover completo a partir del STEP del equipo (modelo, no foto). El visor interactivo está en la [sección 4](#4-ensamble-del-rover).
+**Figura 1:** Render del rover completo a partir del STEP del equipo, con las [correcciones de abajo](#correcciones-al-step) (modelo, no foto). El visor interactivo está en la [sección 4](#4-ensamble-del-rover).
 
 La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas, con el **bogie al frente**. Por lado:
 
@@ -115,11 +115,11 @@ El STEP del equipo tiene algunas piezas movidas. Para el visor, el plano de conj
 |:--|:--|:--|
 | **Todo el balancín del lado 2** está corrido 16.8 mm hacia atrás, y la rueda trasera de ese lado queda 28 mm más atrás que la del lado 1 | El pivote del balancín del lado 1 cae exactamente al centro del chasis (223.5 contra 223.3 mm); el del lado 2, no | El lado 2 se arma como **espejo del lado 1** respecto al plano medio del chasis |
 | En las esquinas del lado 2, el soporte de arriba, la unión y el tubo vertical están desplazados 10 mm y **se meten de 8 a 17 mm en el motor** | Interferencia entre piezas | Resuelto por el espejo |
-| En la esquina delantera del lado 1, la mitad superior del módulo está girada 3.6° respecto a la trasera y el soporte de arriba **se mete 14 mm en el motor** | Interferencia entre piezas | Esa mitad toma la misma posición relativa que en la esquina trasera |
+| En la esquina delantera del lado 1, el soporte de arriba y la unión tubo–soporte están girados 3.6° respecto a la esquina trasera, y el soporte **se mete 14 mm en el motor** | Interferencia entre piezas | Esas dos piezas toman la misma posición relativa al soporte de abajo que en la esquina trasera |
 | No vienen las llantas ni el eje de la rueda del centro | — | Se agregaron: llanta generada a partir del molde (Ø140 × 50 mm, 72 tacos de 3 mm) y eje Ø8 × 35 mm |
 | El eje del pivote del bogie mide 37 mm en el STEP; el que se maquinó mide **50 mm** | Dato del equipo | Se documenta el de 50 mm; el visor conserva el del STEP |
 
-Después de corregir, ninguna pieza queda suelta ni se mete más de 3 mm en otra. Las de 1 a 3 mm son ajustes a presión: ejes en rodamientos y soportes sobre el motor.
+Después de corregir, ninguna pieza queda suelta. El mayor traslape es de **3.9 mm**: el eje del pivote cruza el tubo de 192 mm porque **el tubo del STEP no tiene el barreno de Ø8** por donde pasa el eje (en la pieza real hay que barrenarlo). El resto queda en 2.3 mm o menos: los soportes sobre el motor y los pernos en las placas del pivote, que son ajustes a presión.
 
 ---
 
@@ -420,7 +420,7 @@ Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta
 2. **Ruedas.** Colar la llanta sobre cada rin (sección 8) y dejar curar.
 3. **Módulos de esquina (2 por lado).** Montar el motor entre el soporte de abajo y el de arriba; fijar la unión tubo–soporte y el tubo vertical de 100 mm; arriba, el soporte del servo con su servo. Meter el rin de esquina en la flecha en D.
 4. **Rueda del centro.** Prensar el 608 en su soporte, unir el soporte al extremo del tubo de 192 mm con una unión tubo–soporte, pasar el eje de 35 mm y montar el rin del centro.
-5. **Bogie.** Prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo de 192 mm. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
+5. **Bogie.** Barrenar a Ø8 el tubo de 192 mm en su punto medio (el STEP no trae ese barreno); prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
 6. **Balancín.** Unión de 4 vías con el tubo lateral de 50 mm (hacia la placa lateral), el tubo de 125 mm y la unión 90° hacia el módulo trasero; el tubo de 50 mm a 45° con las uniones de 3 vías hasta las placas del pivote, unidas con los 2 pernos de Ø4.
 7. **Unir el balancín al chasis** por el barreno de Ø22 de la placa lateral, de modo que gire libre. Sin barra diferencial, los dos balancines giran de forma independiente.
 8. **Cables** de motor y encoder por dentro de los tubos hasta el chasis.
@@ -444,7 +444,7 @@ Cada prueba está ligada a una métrica de las [especificaciones]({{ '/01-especi
 | # | Prueba | Procedimiento | Criterio de aceptación | Métrica |
 |:-:|:-------|:--------------|:-----------------------|:--:|
 | P-1 | Ajuste tubo–unión | Meter cada tramo de tubo en su unión impresa | Entra con presión de la mano, sin juego radial perceptible | — |
-| P-2 | Extracción del tubo | Colgar peso del tubo con la unión fija | ≥20 kg sin deslizamiento ni fisuras | 12 |
+| P-2 | Extracción del tubo | Colgar peso del tubo con la unión fija | ≥20 kg sin deslizamiento ni fisuras | — |
 | P-3 | Flexión del brazo trasero | Balancín apoyado en el chasis, 4.2 kg (≈41 N) en la esquina trasera | Deflexión ≤2 mm, sin fisuras en la unión de 4 vías ni en la de 90° | 13, 14 |
 | P-4 | Par en el soporte del motor | Rueda bloqueada, motor a par de bloqueo durante 3 s | El motor no gira dentro de sus soportes | 19 |
 | P-4b | Llanta contra rin | Rueda colada con el motor bloqueado; aplicar el par a mano con una llave en la flecha | La llanta no gira sobre el rin | 18 |

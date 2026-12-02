@@ -176,6 +176,7 @@ async function initAssembly(container) {
   // iguales no debe producir 31 renglones de leyenda.
   const grupos = new Map();
   spec.parts.forEach((p) => {
+    if (p.legend === false) return; // p. ej. el lado espejo de un ensamble
     const clave = `${p.name}\u0000${p.color}`;
     grupos.set(clave, (grupos.get(clave) || 0) + 1);
   });

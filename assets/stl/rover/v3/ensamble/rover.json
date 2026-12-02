@@ -1,14 +1,14 @@
 {
- "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP).",
+ "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP). Cada grupo trae en \"position\" el desplazamiento que el visor le quita al centrar el STL.",
  "parts": [
   {
-   "name": "Rin (PLA)",
+   "name": "Rines de PLA (6)",
    "file": "rines-A.stl",
    "color": "#1D4ED8",
    "position": [
-    0,
-    0,
-    0
+    15.42,
+    -221.98,
+    18.01
    ],
    "rotation": [
     0,
@@ -22,13 +22,13 @@
    ]
   },
   {
-   "name": "Rin (PLA)",
+   "name": "Rines de PLA (6)",
    "file": "rines-B.stl",
    "color": "#1D4ED8",
    "position": [
-    0,
-    0,
-    0
+    15.42,
+    221.98,
+    18.01
    ],
    "rotation": [
     0,
@@ -39,16 +39,17 @@
     0,
     -95,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Motor Pololu 37D (referencia)",
+   "name": "Motores Pololu 37D, referencia (4)",
    "file": "motores-A.stl",
    "color": "#6B7280",
    "position": [
-    0,
-    0,
-    0
+    8.44,
+    -191.55,
+    51.6
    ],
    "rotation": [
     0,
@@ -62,13 +63,13 @@
    ]
   },
   {
-   "name": "Motor Pololu 37D (referencia)",
+   "name": "Motores Pololu 37D, referencia (4)",
    "file": "motores-B.stl",
    "color": "#6B7280",
    "position": [
-    0,
-    0,
-    0
+    8.44,
+    191.55,
+    51.6
    ],
    "rotation": [
     0,
@@ -79,16 +80,17 @@
     0,
     -60,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Pieza impresa (PLA)",
+   "name": "Piezas impresas de PLA (34)",
    "file": "impresas-A.stl",
    "color": "#E00034",
    "position": [
-    0,
-    0,
-    0
+    9.5,
+    -179.76,
+    48.12
    ],
    "rotation": [
     0,
@@ -102,13 +104,13 @@
    ]
   },
   {
-   "name": "Pieza impresa (PLA)",
+   "name": "Piezas impresas de PLA (34)",
    "file": "impresas-B.stl",
    "color": "#E00034",
    "position": [
-    0,
-    0,
-    0
+    9.5,
+    179.76,
+    48.12
    ],
    "rotation": [
     0,
@@ -119,16 +121,17 @@
     0,
     -60,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Servo de dirección (referencia)",
+   "name": "Servos de dirección, referencia (4)",
    "file": "servos-A.stl",
    "color": "#111827",
    "position": [
-    0,
-    0,
-    0
+    8.75,
+    -163.48,
+    192.8
    ],
    "rotation": [
     0,
@@ -142,13 +145,13 @@
    ]
   },
   {
-   "name": "Servo de dirección (referencia)",
+   "name": "Servos de dirección, referencia (4)",
    "file": "servos-B.stl",
    "color": "#111827",
    "position": [
-    0,
-    0,
-    0
+    8.75,
+    163.48,
+    192.8
    ],
    "rotation": [
     0,
@@ -159,16 +162,17 @@
     0,
     -60,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Eje de acero",
+   "name": "Ejes y pernos de acero (8)",
    "file": "ejes-A.stl",
    "color": "#475569",
    "position": [
-    0,
-    0,
-    0
+    -5.63,
+    -164.04,
+    66.0
    ],
    "rotation": [
     0,
@@ -182,13 +186,13 @@
    ]
   },
   {
-   "name": "Eje de acero",
+   "name": "Ejes y pernos de acero (8)",
    "file": "ejes-B.stl",
    "color": "#475569",
    "position": [
-    0,
-    0,
-    0
+    -5.63,
+    164.04,
+    66.0
    ],
    "rotation": [
     0,
@@ -199,16 +203,17 @@
     0,
     -60,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Perfil 20×20 de aluminio",
+   "name": "Perfiles 20×20 de aluminio (12)",
    "file": "perfiles-0.stl",
    "color": "#94A3B8",
    "position": [
-    0,
-    0,
-    0
+    -0.03,
+    -0.02,
+    135.37
    ],
    "rotation": [
     0,
@@ -222,13 +227,13 @@
    ]
   },
   {
-   "name": "Placa lateral (acrílico)",
+   "name": "Placas laterales de acrílico (2)",
    "file": "placas-0.stl",
    "color": "#E2E8F0",
    "position": [
-    0,
-    0,
-    0
+    -0.03,
+    -0.02,
+    155.57
    ],
    "rotation": [
     0,
@@ -242,13 +247,13 @@
    ]
   },
   {
-   "name": "Tubo de aluminio Ø18 × 1",
+   "name": "Tubos de aluminio Ø18 × 1 (12)",
    "file": "tubos-A.stl",
    "color": "#CBD5E1",
    "position": [
-    0,
-    0,
-    0
+    10.27,
+    -159.83,
+    77.86
    ],
    "rotation": [
     0,
@@ -262,13 +267,13 @@
    ]
   },
   {
-   "name": "Tubo de aluminio Ø18 × 1",
+   "name": "Tubos de aluminio Ø18 × 1 (12)",
    "file": "tubos-B.stl",
    "color": "#CBD5E1",
    "position": [
-    0,
-    0,
-    0
+    10.27,
+    159.83,
+    77.86
    ],
    "rotation": [
     0,
@@ -279,16 +284,17 @@
     0,
     -60,
     0
-   ]
+   ],
+   "legend": false
   },
   {
-   "name": "Llanta (Ecoflex)",
+   "name": "Llantas de Ecoflex (6)",
    "file": "llantas-A.stl",
    "color": "#1F2937",
    "position": [
-    0,
-    0,
-    0
+    15.43,
+    -221.98,
+    -0.01
    ],
    "rotation": [
     0,
@@ -302,13 +308,13 @@
    ]
   },
   {
-   "name": "Llanta (Ecoflex)",
+   "name": "Llantas de Ecoflex (6)",
    "file": "llantas-B.stl",
    "color": "#1F2937",
    "position": [
-    0,
-    0,
-    0
+    15.43,
+    221.98,
+    -0.01
    ],
    "rotation": [
     0,
@@ -319,7 +325,8 @@
     0,
     -120,
     0
-   ]
+   ],
+   "legend": false
   }
  ]
 }
