@@ -169,7 +169,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
   </figure>
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" data-color="#F59E0B"></div>
-    <figcaption><strong>Medio molde (PLA)</strong>: se imprimen 2 iguales · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" download>STL</a></figcaption>
+    <figcaption><strong>Medio molde (PLA), diseño anterior</strong>: se imprimen 2 iguales · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
 </div>
 
@@ -177,7 +177,10 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 
 - **16 costillas** de 4 × 4 mm a lo largo del núcleo del rin transmiten el par: la llanta no puede girar sobre el rin.
 - Las **pestañas** de Ø130 mm a cada lado quedan envueltas por el silicón y evitan que la llanta se salga de lado.
-- El **molde** usa el propio rin como núcleo: el rin se apoya en el piso del molde, se cierran las dos mitades con 4 tornillos M4 y se vierte por arriba. Las dos mitades son idénticas (simetría de 180°), así que se imprime **una sola pieza dos veces**, y el mismo molde sirve para las 6 llantas.
+{: .warning }
+> **Pendiente: el diseño del molde cambió.** El visor y el STL de arriba son del **diseño anterior**; el STL nuevo se publica aquí cuando el equipo lo tenga. Lo que se describe abajo sobre el molde puede no aplicar al diseño nuevo.
+
+- El **molde** (diseño anterior) usa el propio rin como núcleo: el rin se apoya en el piso del molde, se cierran las dos mitades con 4 tornillos M4 y se vierte por arriba. Las dos mitades son idénticas (simetría de 180°), así que se imprime **una sola pieza dos veces**, y el mismo molde sirve para las 6 llantas.
 
 ### Archivos editables y de fabricación
 
@@ -283,7 +286,7 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Terminal de eje | `terminal-eje.stl` | 2 | 42.2 g | 84 g |
 | Terminal de motor | `terminal-motor.stl` | 6 | 56.7 g | 340 g |
 | Rin | `rin.stl` | 6 | 170.0 g | 1 020 g |
-| Medio molde de llanta | `molde-llanta-mitad.stl` | 2 | 264.6 g | 529 g |
+| Medio molde de llanta (diseño anterior; el nuevo está pendiente) | `molde-llanta-mitad.stl` | 2 | 264.6 g | 529 g |
 | Probeta de ajuste | `probeta-ajuste.stl` | 1 | 13.9 g | 14 g |
 | Codo 90° / unión T (marco del cuerpo) | `codo-90.stl` / `union-t.stl` | Según el diseño del cuerpo | 84.6 / 108.1 g | |
 
@@ -366,11 +369,11 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Probeta de ajuste | 1 | PLA | **Impreso** |
 | Pivote | 4 | PLA | **Impreso** |
 | Terminal de eje | 2 | PLA | **Impreso** |
-| Terminal de motor | 6 | PLA | **Impreso** |
+| Terminal de motor | 6 | PLA | **Impreso**, sin cambios: 4 llevan motor y 2 sostienen el eje de la rueda del centro |
 | Rin | 6 | PLA | **Impreso** |
-| Medio molde | 2 | PLA | **Impreso** |
-| Llanta | 6 | Ecoflex 00-20 | Por colar (después de P-6) |
-| Tubos | 8 tramos | Al 6063 | Por cortar |
+| Medio molde | 2 | PLA | **Pendiente:** el diseño del molde cambió; falta el STL nuevo |
+| Llanta | 6 | Ecoflex 00-20 | Por colar, con el molde nuevo (después de P-6) |
+| Tubos | 8 tramos | Al 6063 | **Cortados** |
 | Ejes de acero Ø8 mm | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
 
 ---
