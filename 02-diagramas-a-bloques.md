@@ -39,7 +39,7 @@ La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El
 | Brazo | 5 servos y sensores | **Se quitó** |
 | Rieles | VBAT, BEC A, BEC B, buck 5.1 V | VBAT, **un BEC 6 V**, step-down 5 V |
 | Fusible | 30 A | **No hay** |
-| Paro de emergencia, interruptor y sensores | Sí | **No hay** (decisión del equipo) |
+| Paro de emergencia, interruptor, sensores y cámara | Sí | **No hay** (decisión del equipo) |
 | Motores | — | Pololu 37D **30:1**: 330 rpm, 1.37 N·m de bloqueo (catálogo) |
 
 {: .warning }

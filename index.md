@@ -25,7 +25,7 @@ Contenido:
 
 Como proyecto de la clase de **Integración Mecatrónica Otoño 2026**, el equipo manufacturará un rover lunar teledirigido capaz de completar la misión propuesta: recorrer un terreno lunar emulado, recolectar muestras (rocas), almacenarlas a bordo, depositarlas en un contenedor y accionar un tablero de interruptores y botones, todo dentro del tiempo de misión.
 
-La operación es **completamente remota**: no hay navegación autónoma. Un operador controla el rover desde una laptop con un **control de Xbox**, viendo en tiempo real el video de la cámara a bordo a través de un enlace **Wi-Fi**. Por eso los sensores del rover se especifican por su valor para el operador (latencia, cuadros por segundo, canales visibles) y no por desempeño autónomo.
+La operación es **completamente remota**: no hay navegación autónoma. Un operador controla el rover desde una laptop con un **control de Xbox**, a través de un enlace **Wi-Fi**. En esta versión **no hay cámara**: el operador conduce mirando el rover directamente. Por eso los sensores del rover se especifican por su valor para el operador (latencia, cuadros por segundo, canales visibles) y no por desempeño autónomo.
 
 ### Misión que debe cumplir
 
@@ -44,7 +44,7 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 
 | Subsistema | Función | Componentes principales |
 |:-----------|:--------|:------------------------|
-| **Visión y control** | Recibe los comandos del operador y transmite el video. | Raspberry Pi 5 (maestro, UART a las 2 ESP32), cámara, enlace Wi-Fi |
+| **Control** | Recibe los comandos del operador y los reparte a las 2 ESP32. | Raspberry Pi 5 (maestro, UART a las 2 ESP32), enlace Wi-Fi. Sin cámara |
 | **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32-A en la tarjeta de tracción, 2 L298N, 4 motores Pololu 37D 30:1 de 12 V con encoder en las ruedas de esquina (las 2 del centro sin motor), suspensión balancín-bogie |
 | **Dirección** | Orienta las ruedas de esquina. | ESP32-B en la tarjeta de servos, 4 servos de 6 V |
 | **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh sin fusible, VBAT directo a los L298N, BEC de 6 V para servos y step-down de 5 V para la lógica |
@@ -52,7 +52,7 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 ### Alcance y supuestos
 
 - Proyecto **100 % teledirigido** (Raspberry Pi + control Xbox + enlace Wi-Fi).
-- **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre navegación, video y registro, sin sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
+- **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre la navegación a la vista del operador, sin cámara, sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
 - Se asume una envolvente de **100 cm por lado** y **10 rocas** por misión, según el análisis del reglamento (ver [supuestos]({{ '/01-especificaciones/' | relative_url }}#4-supuestos-y-contradicciones-detectadas-en-el-reglamento)).
 - Faltan por definir con los asesores: presupuesto techo, costo objetivo por subsistema, proveedores y método de verificación de cada métrica.
 

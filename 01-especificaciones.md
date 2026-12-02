@@ -56,6 +56,9 @@ Cada necesidad tiene una importancia de 1 (baja) a 5 (crítica). La columna **Ne
 
 ### A. Teleoperación y comunicaciones
 
+{: .warning }
+> **Esta versión no lleva cámara** (decisión del equipo, 2-dic-2026). Las métricas de video (1, 2 y 3) no se verifican y el operador conduce a la vista.
+
 El rover se opera **100 % a distancia**, así que la calidad del enlace es la primera necesidad del proyecto (necesidades 1 y 2). La estación (laptop + control Xbox) debe recibir el video de la cámara con una latencia extremo a extremo **menor a 250 ms** (ideal &lt;120 ms), a **≥15 fps** y **≥1280×720 px**, sobre un enlace Wi‑Fi con alcance operativo **≥15 m** y pérdida de paquetes **&lt;2 %**. Los comandos deben llegar del control al actuador en **&lt;150 ms** y, si el enlace se pierde, el rover debe detenerse de forma segura en **&lt;500 ms**. La estación debe mostrar **≥3 canales de sensor** al mismo tiempo y la misión debe poder operarse con **≤2 personas**.
 
 | # | Métrica | Nec. | Imp. | Unidades | Valor marginal | Valor ideal | Origen |

@@ -142,7 +142,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 **Detalles de diseño que no se ven a primera vista:**
 
 - **Pivote.** Los cables **no pueden cruzar el eje que gira**, así que el pivote no tiene el canal central: cada casquillo tiene un **ojal de Ø10 mm** arriba, junto al tope del tubo, para sacar los cables y dejar un bucle flojo que acompañe el giro.
-- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera. Las **2 ruedas del centro van sin motor** y giran sobre un [eje de acero Ø8 mm](#ejes-de-acero).
+- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera. Las **2 ruedas del centro van sin motor** y giran con un rodamiento sobre un [eje de acero Ø8 × 35 mm](#ejes-de-acero).
 - **Probeta de ajuste.** Se imprime **antes** que todo lo demás, con el mismo carrete y los mismos parámetros. Los anillos llevan 1, 2 y 3 muescas para distinguirlos. El que entre en el tubo **con presión ligera de la mano** define la holgura real; si no es el de 0.4 mm, se cambia `HOLGURA` y se regeneran las piezas.
 
 ### Rin, llanta y molde
@@ -336,13 +336,13 @@ Se maquinaron en el **torno del taller de mecánica** a partir de una barra de a
 1. Cilindrado de Ø10 a **Ø8 mm**.
 2. Corte a medida.
 
-| Eje | Cantidad | Largo | Diámetro |
-|:--|:--:|:--|:--|
-| Corto | 2 | 35 mm | 8 mm |
-| Largo | 2 | 50 mm | 8 mm |
+| Eje | Cantidad | Largo | Diámetro | Dónde va |
+|:--|:--:|:--|:--|:--|
+| Corto | 2 | 35 mm | 8 mm | **Rueda del centro**, una por lado. La rueda gira sobre el eje con un rodamiento, porque esa rueda no lleva motor |
+| Largo | 2 | 50 mm | 8 mm | **Mecanismo de la suspensión**, un punto antes de la rueda del centro, uno por lado |
 
 {: .note }
-> **Por documentar:** en qué posición va cada eje y cómo se fija. Ø8 mm coincide con el barreno de los rodamientos 608 de los pivotes, pero **no** con el barreno en D de 6 mm del rin (pensado para la flecha del motor). Falta también la tolerancia medida (por ejemplo, Ø7.95–8.00 mm para que entre en el 608) y una foto.
+> Asumo que el eje de 50 mm es el **pivote balancín–bogie**, porque es la articulación que queda justo antes de la rueda del centro. Si es así, sustituye al tornillo M8 × 90 de la [lista de tornillería](#tornillería-y-componentes). El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
 
 ### Registro de fabricación por pieza
 

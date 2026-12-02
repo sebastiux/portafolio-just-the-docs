@@ -10,7 +10,7 @@ permalink: /04-electronica-software/
 Esta página documenta la electrónica **como quedó en las tarjetas** (rev. 2.2, 25-nov-2026): **dos tarjetas de una sola cara**, una de **tracción** y una de **servos**, y una **Raspberry Pi 5** que las coordina por UART. Todo lo que aparece aquí sale de los proyectos de KiCad, los `bom.csv` y la lista de materiales de las tarjetas. Lo que esos archivos no definen se marca como **pendiente**.
 
 {: .note }
-> **Alcance actual (2-dic-2026):** el rover usa **4 motores Pololu 37D**, uno en cada rueda de esquina; **las 2 ruedas del centro quedan sin motor**. **El brazo se quitó** por restricciones de tiempo. Las tarjetas **se quedan en la rev. 2.2** y algunas de sus salidas quedan sin usar (L298N #2, encoders de M3 y M4, headers J35–J38). **No hay fusible, paro de emergencia, interruptor principal ni sensores**, y **el firmware todavía no está escrito**.
+> **Alcance actual (2-dic-2026):** el rover usa **4 motores Pololu 37D**, uno en cada rueda de esquina; **las 2 ruedas del centro quedan sin motor**. **El brazo se quitó** por restricciones de tiempo. Las tarjetas **se quedan en la rev. 2.2** y algunas de sus salidas quedan sin usar (L298N #2, encoders de M3 y M4, headers J35–J38). **No hay fusible, paro de emergencia, interruptor principal, sensores ni cámara**, y **el firmware todavía no está escrito**.
 
 {: .important }
 > **Las tarjetas cambian la arquitectura del [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}).** Hay 2 ESP32 en vez de 3, enlace **UART** en vez de I2C, **Raspberry Pi 5** en vez de Pi 4, drivers **L298N**, 4 motores 30:1 en vez de 6, 4 servos de dirección, sin brazo, sin sensores y **sin fusible**. La comparación completa y lo que eso deja sin cumplir está en la [sección 1](#cambios-respecto-al-diagrama-v2).
@@ -151,7 +151,7 @@ Las cantidades de la tabla de piezas soldadas son las de la tarjeta completa: el
 
 ### Lo que el diagrama v2 pedía y esta lista **no** incluye
 
-Fusible, paro de emergencia, interruptor principal, cámara, IMU BNO055, INA219, sensores ultrasónicos y LIDAR. Los paquetes ZIP de las tarjetas todavía listan un portafusible y un fusible de 15 A: **no se compran**. Los sensores del brazo (color TCS34725, ToF VL53L1X, HX711 con celda de carga) salen junto con el brazo. Ver la [nota de la sección 1](#cambios-respecto-al-diagrama-v2).
+Fusible, paro de emergencia, interruptor principal, **cámara**, IMU BNO055, INA219, sensores ultrasónicos y LIDAR. Los paquetes ZIP de las tarjetas todavía listan un portafusible y un fusible de 15 A: **no se compran**. Los sensores del brazo (color TCS34725, ToF VL53L1X, HX711 con celda de carga) salen junto con el brazo. Ver la [nota de la sección 1](#cambios-respecto-al-diagrama-v2).
 
 ---
 
@@ -310,8 +310,8 @@ En cada módulo hay que **quitar los jumpers de ENA y ENB**.
 
 | Nivel | Dónde corre | Responsabilidad |
 |:------|:------------|:----------------|
-| **Estación** | Laptop con control de Xbox | Lee el control, muestra el video y la telemetría, manda comandos por Wi-Fi |
-| **Maestro** | Raspberry Pi 5 | Recibe comandos, los traduce a tramas UART para cada ESP32, transmite video y reporta el voltaje de batería |
+| **Estación** | Laptop con control de Xbox | Lee el control, muestra la telemetría y manda comandos por Wi-Fi. No hay video |
+| **Maestro** | Raspberry Pi 5 | Recibe comandos, los traduce a tramas UART para cada ESP32 y reporta el voltaje de batería |
 | **ESP32-A** | Tarjeta de tracción | 4 motores de esquina por 2 L298N, `MOTOR_EN`, 4 encoders y **failsafe** por pérdida de enlace |
 | **ESP32-B** | Tarjeta de servos | 4 servos de dirección y lectura de `VBAT_SENSE` |
 
@@ -321,7 +321,7 @@ flowchart LR
     X[Control de Xbox] --> L[Laptop]
   end
   L -- Wi-Fi 2.4 GHz · comandos --> P[Raspberry Pi 5]
-  P -- video y telemetría --> L
+  P -- telemetría --> L
   P -- UART2 · /dev/ttyAMA2 --> A[ESP32-A tracción]
   P -- UART4 · /dev/ttyAMA4 --> B[ESP32-B servos]
   A --> M[2 L298N → 4 motores de esquina]
@@ -359,9 +359,9 @@ flowchart TD
 
 1. **Antes de encender:** batería cargada y balanceada, cables UART y de motor revisados, sin cables pelados ni tornillos sueltos en el bloque de distribución (no hay fusible que proteja un corto).
 2. Conectar la batería: arrancan la Pi y las dos ESP32. Los motores siguen quietos porque `MOTOR_EN` está en LOW (R21).
-3. Conectar la laptop al Wi-Fi del rover y abrir la vista de video y telemetría.
+3. Conectar la laptop al Wi-Fi del rover y abrir la vista de telemetría.
 4. Verificar en la telemetría: voltaje de batería y respuesta de las 2 ESP32.
-5. Operar con el control de Xbox mirando el video.
+5. Operar con el control de Xbox **mirando el rover directamente**: no hay cámara.
 6. Al terminar: soltar el control (failsafe → `MOTOR_EN` en LOW) y desconectar la batería.
 
 {: .warning }
@@ -390,9 +390,9 @@ Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | rela
 | 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: al subir un escalón, la rueda del centro no empuja y el bogie depende solo de la trasera; la prueba de obstáculo (métrica 15) lo confirma o lo descarta. Además esa rueda necesita un eje loco | 21 ⚠️, 15 ❓ |
 | 4 | **No hay fusible** | Un LiPo 3S en corto entrega cientos de amperes: un cable de 14–16 AWG pelado o un tornillo suelto en el bloque de distribución se calienta hasta prender el aislante. Es el riesgo de seguridad más alto del rover (necesidad 12) | 12 ❌ |
 | 5 | **No hay paro de emergencia ni interruptor principal** | El corte de actuadores depende de un firmware que todavía no existe; si la Pi o la ESP32 se cuelgan con `MOTOR_EN` en HIGH, solo queda desconectar el XT60 | 6 ❌, 64 ⚠️ |
-| 6 | **No hay sensores** | La métrica 9 pide ≥3 canales de sensor en la estación; quedan video (si hay cámara), voltaje de batería y encoders | 9 ⚠️ |
+| 6 | **No hay sensores ni cámara** | El operador conduce a la vista, así que la necesidad 2 (ver el entorno desde la laptop) y las métricas de video quedan sin cubrir. La métrica 9 pide ≥3 canales de sensor; quedan 2: voltaje de batería y encoders. Con este alcance, la Pi 5 solo hace de puente Wi-Fi → UART | 1, 2, 3 ❌, 9 ❌ |
 | 7 | **Un BEC de 10 A para 4 servos de dirección** | Sin el brazo, la carga baja a la mitad; queda margen salvo con los 4 bloqueados a la vez (hipótesis; E-7 lo confirma) | — ✅ |
-| 8 | **Un step-down de 5 A para la Pi 5, las 2 ESP32 y los 4 encoders** | La Pi 5 con cámara y USB puede acercarse a ese límite (hipótesis: falta medir) | — ⚠️ |
+| 8 | **Un step-down de 5 A para la Pi 5, las 2 ESP32 y los 4 encoders** | Sin cámara, la carga de la Pi baja; aun así falta medirla (hipótesis) | — ⚠️ |
 | 9 | **IO1 (TX0) maneja `U4_IN3`** del L298N #1 | El log de arranque sale por ese pin. Es seguro mientras `MOTOR_EN` esté en LOW, pero el firmware **no puede usar `Serial` (UART0)** con los motores habilitados | — ⚠️ |
 | 10 | **Solo se lee el canal A** de cada encoder | Se mide velocidad, no sentido de giro; el sentido se toma del comando. Con la reducción 30:1 da 480 pulsos por vuelta de rueda (flancos de subida) | 27 ✅ |
 | 11 | **El motor 30:1 es rápido y de poco par** para un rover de 12.5 kg | Par de bloqueo de 1.37 N·m contra ≥6.5 N·m, y 330 rpm contra 38–60 rpm. Ver la [sección 10](#10-motor-301-contra-las-métricas-de-tracción) | 18, 19, 20 ❌ |
@@ -419,7 +419,7 @@ Datos de la [ficha de Pololu](https://www.pololu.com/product/4752/specs) del 37D
 | 20 · Velocidad con carga | 38–60 rpm | 330 rpm sin carga: **~5.5 veces** más rápido | ❌ |
 | 27 · Resolución de encoder | ≥200 pulsos por vuelta | 480 (canal A, flancos de subida) | ✅ |
 
-**Estimación de pendiente** (hipótesis: rover de 12.5 kg, como en las especificaciones; peso repartido igual entre las 4 ruedas motrices; sin resistencia a la rodadura; modelo lineal del motor a 12 V):
+**Estimación de pendiente.** Supuestos: masa de **12.5 kg** (la de las especificaciones; es una **estimación**: el rover sigue en armado y se espera que pese menos), peso repartido igual entre las 4 ruedas motrices, sin resistencia a la rodadura y modelo lineal del motor a 12 V.
 
 | Límite | Par por rueda | Pendiente máxima |
 |:--|:--|:--|
@@ -427,7 +427,14 @@ Datos de la [ficha de Pololu](https://www.pololu.com/product/4752/specs) del 37D
 | Carga continua recomendada por Pololu | 0.98 N·m | ~25° |
 | Corriente continua del L298N (2 A) | 0.47 N·m | **~11°** |
 
-Con estos supuestos, el rover **no sube la pendiente de 30°**, y el cuello de botella es el L298N antes que el motor. La relación de velocidades (330 contra 60 rpm) sugiere una reducción del orden de **165:1** para cumplir las métricas 19 y 20. Es una estimación: hay que confirmarla con la masa real del rover y la ficha del motor que se elija.
+Como la masa real todavía no se conoce, esta es la misma cuenta al revés: **masa máxima** con la que el rover subiría cada pendiente.
+
+| Límite | 30° (métrica 13) | 20° | 11° |
+|:--|:--:|:--:|:--:|
+| Corriente continua del L298N (2 A) | ≤5.0 kg | ≤7.3 kg | ≤13.1 kg |
+| Carga continua recomendada por Pololu | ≤10.5 kg | ≤15.4 kg | — |
+
+Con 12.5 kg, el rover **no sube la pendiente de 30°**, y el cuello de botella es el L298N antes que el motor. La relación de velocidades (330 contra 60 rpm) sugiere una reducción del orden de **165:1** para cumplir las métricas 19 y 20. Es una estimación: hay que confirmarla con la masa real del rover y la ficha del motor que se elija.
 
 ---
 
