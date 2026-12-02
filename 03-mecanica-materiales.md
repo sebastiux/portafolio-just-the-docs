@@ -73,12 +73,12 @@ Escala de 1 a 5. La calificación es **del equipo**, no una medición. El tubo g
 ## 2) Arquitectura y dimensiones mecánicas (B05)
 
 ![Boceto de concepto del rover con la propuesta de materiales]({{ '/assets/img/rover/mecanica/boceto-rover.png' | relative_url }})
-**Figura 1:** Boceto de concepto. La suspensión está **a escala**, con las cotas del modelo paramétrico; el cuerpo, el mástil y el brazo son volúmenes de concepto.
+**Figura 1:** Boceto de concepto. La suspensión está **a escala**, con las cotas del modelo paramétrico; el cuerpo, el mástil y el brazo son volúmenes de concepto. **El brazo ya no forma parte del alcance** (se quitó por restricciones de tiempo).
 
-La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas, consistente con los **6 motores** y las **4 ruedas de esquina con dirección** del [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}):
+La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas. Según el [diagrama eléctrico v3]({{ '/02-diagramas-a-bloques/' | relative_url }}), solo las **4 ruedas de esquina llevan motor** y dirección; **las 2 del centro (rueda delantera del bogie) van sin motor**:
 
 - El **balancín** (*rocker*) gira sobre un eje M8 fijo al cuerpo. Su pata delantera lleva la rueda delantera; su pata trasera lleva el pivote del bogie.
-- El **bogie** gira sobre un eje M8 al final del balancín y lleva la rueda media y la trasera.
+- El **bogie** gira sobre un eje de acero de 8 × 50 mm al final del balancín y lleva la rueda media y la trasera.
 - Cada pivote lleva **2 rodamientos 608** (8 × 22 × 7 mm).
 - Todas las patas abren a **50° de la vertical**, así que las dos piezas de pivote son **la misma pieza**.
 
@@ -142,7 +142,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 **Detalles de diseño que no se ven a primera vista:**
 
 - **Pivote.** Los cables **no pueden cruzar el eje que gira**, así que el pivote no tiene el canal central: cada casquillo tiene un **ojal de Ø10 mm** arriba, junto al tope del tubo, para sacar los cables y dejar un bucle flojo que acompañe el giro.
-- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm** (tipo JGB37, el más común a 12 V con ese par). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera.
+- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera. Las **2 ruedas del centro van sin motor** y giran con un rodamiento sobre un [eje de acero Ø8 × 35 mm](#ejes-de-acero).
 - **Probeta de ajuste.** Se imprime **antes** que todo lo demás, con el mismo carrete y los mismos parámetros. Los anillos llevan 1, 2 y 3 muescas para distinguirlos. El que entre en el tubo **con presión ligera de la mano** define la holgura real; si no es el de 0.4 mm, se cambia `HOLGURA` y se regeneran las piezas.
 
 ### Rin, llanta y molde
@@ -285,7 +285,7 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Prisionero M3 × 6 | Rin a flecha del motor | 6 |
 | Rodamiento 608 (8 × 22 × 7 mm) | Pivotes | 8 |
 | Tornillo M8 × 80 + tuerca de seguridad + rondanas | Eje balancín–cuerpo | 2 |
-| Tornillo M8 × 90 + tuerca de seguridad + separador de 10 mm | Eje balancín–bogie | 2 |
+| Eje de acero Ø8 × 50 mm, maquinado (ver [Ejes de acero](#ejes-de-acero)) | Eje balancín–bogie (sustituye al tornillo M8 × 90 del diseño original) | 2 |
 | Tornillo M4 × 20 + tuerca | Cierre del molde | 4 |
 
 ### Presupuesto de masa
@@ -329,6 +329,21 @@ Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas so
 {: .note }
 > **Inhibición del curado.** Los silicones de platino pueden **no curar** al contacto con azufre, estaño, látex y algunos plásticos. Antes de colar la primera llanta, se hace una **prueba de 10 g** sobre un recorte impreso con el mismo PETG (prueba P-6). Tampoco se usan guantes de látex: nitrilo.
 
+### Ejes de acero
+
+Se maquinaron en el **torno del taller de mecánica** a partir de una barra de acero de **Ø10 mm**:
+
+1. Cilindrado de Ø10 a **Ø8 mm**.
+2. Corte a medida.
+
+| Eje | Cantidad | Largo | Diámetro | Dónde va |
+|:--|:--:|:--|:--|:--|
+| Corto | 2 | 35 mm | 8 mm | **Rueda del centro**, una por lado. La rueda gira sobre el eje con un rodamiento, porque esa rueda no lleva motor |
+| Largo | 2 | 50 mm | 8 mm | **Pivote del bogie** (unión balancín–bogie, el punto naranja de la figura 1), uno por lado. Gira en los 2 rodamientos 608 del pivote |
+
+{: .note }
+> El eje de 50 mm **sustituye al tornillo M8 × 90** del diseño original y **se elimina el separador de 10 mm**. El eje **solo se coloca**: no lleva tuerca, anillo de retención ni prisionero, porque el proyecto se movió a un **prototipo** y no a un producto final. Lo que lo mantiene en su lugar es el ajuste con los rodamientos 608 y las piezas que lo rodean. **Riesgo:** con la vibración puede desplazarse hacia afuera; se revisa en la prueba P-9. El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
+
 ### Registro de fabricación por pieza
 
 Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, masa real y defectos.
@@ -343,6 +358,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Medio molde | 2 | PETG | Por imprimir |
 | Llanta | 6 | Ecoflex 00-20 | Por colar (después de P-6) |
 | Tubos | 8 tramos | Al 6063 | Por cortar |
+| Ejes de acero Ø8 mm | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
 
 ---
 
@@ -365,7 +381,7 @@ Para un lado; el otro es el espejo. En cada imagen, lo gris ya está montado y l
   </figure>
   <figure>
     <img src="{{ '/assets/img/rover/mecanica/secuencia/paso-04.png' | relative_url }}" alt="Paso 4: balancín" loading="lazy">
-    <figcaption><strong>4.</strong> <strong>Balancín:</strong> pivote con sus 2 × 608, tubo de 300 mm al frente y de 115 mm atrás con el terminal de eje. Unir el bogie con el eje M8 × 90 y el separador, y el balancín al cuerpo con el M8 × 80.</figcaption>
+    <figcaption><strong>4.</strong> <strong>Balancín:</strong> pivote con sus 2 × 608, tubo de 300 mm al frente y de 115 mm atrás con el terminal de eje. Unir el bogie con el eje de acero de 8 × 50 mm, y el balancín al cuerpo con el M8 × 80.</figcaption>
   </figure>
 </div>
 
@@ -397,6 +413,7 @@ Cada prueba está ligada a una métrica de las [especificaciones]({{ '/01-especi
 | P-6 | Curado sobre PETG | 10 g de Ecoflex sobre recorte de PETG | Cura completo, sin zona pegajosa | — |
 | P-7 | Obstáculo | Un lado de la suspensión cruza un escalón de 8 cm | Las 3 ruedas siguen en contacto con el suelo | 15 |
 | P-8 | Pendiente y vuelco | Rover completo en rampa de 30° y luego inclinación lateral | Sube sin patinar; no vuelca antes de 40° | 13, 14 |
+| P-9 | Ejes sin retención | Marcar la posición de los 4 ejes de acero, recorrer 5 m de terreno emulado y cruzar el escalón de P-7 | Ningún eje se desplaza más de 2 mm; si se mueve, se agrega un anillo de retención o un prisionero | 15 |
 
 ---
 

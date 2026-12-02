@@ -7,10 +7,13 @@ permalink: /04-electronica-software/
 
 # Electrónica y software
 
-Esta página baja el [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}) a lo que hay que comprar, cablear y programar. Todo lo que aparece aquí **sale del diagrama v2**; lo que el diagrama no define se marca como **propuesta** y se confirma con el equipo antes de comprar.
+Esta página documenta la electrónica **como quedó en las tarjetas** (rev. 2.2, 25-nov-2026): **dos tarjetas de una sola cara**, una de **tracción** y una de **servos**, y una **Raspberry Pi 5** que las coordina por UART. Todo lo que aparece aquí sale de los proyectos de KiCad, los `bom.csv` y la lista de materiales de las tarjetas. Lo que esos archivos no definen se marca como **pendiente**.
 
 {: .note }
-> **Estado: en diseño.** Ya están definidos el diagrama de bloques, la lista de componentes y la arquitectura del software. El esquemático, la tarjeta y el código se publican en esta misma página conforme se terminen.
+> **Alcance actual (2-dic-2026):** el rover usa **4 motores Pololu 37D**, uno en cada rueda de esquina; **las 2 ruedas del centro quedan sin motor**. **El brazo se quitó** por restricciones de tiempo. Las tarjetas **se quedan en la rev. 2.2** y algunas de sus salidas quedan sin usar (L298N #2, encoders de M3 y M4, headers J35–J38). **No hay fusible, paro de emergencia, interruptor principal, sensores ni cámara**, y **el firmware todavía no está escrito**.
+
+{: .important }
+> **Las tarjetas cambian la arquitectura del [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}).** Hay 2 ESP32 en vez de 3, enlace **UART** en vez de I2C, **Raspberry Pi 5** en vez de Pi 4, drivers **L298N**, 4 motores 30:1 en vez de 6, 4 servos de dirección, sin brazo, sin sensores y **sin fusible**. La comparación completa y lo que eso deja sin cumplir está en la [sección 1](#cambios-respecto-al-diagrama-v2).
 
 Contenido:
 - [1) Diagrama de bloques (B13)](#1-diagrama-de-bloques-b13)
@@ -21,68 +24,267 @@ Contenido:
 - [6) Diagrama de flujo (B20)](#6-diagrama-de-flujo-b20)
 - [7) Interfaz y operación (B21)](#7-interfaz-y-operación-b21)
 - [8) Librerías, funciones y código (B22–B24)](#8-librerías-funciones-y-código-b22b24)
+- [9) Revisión crítica de las tarjetas](#9-revisión-crítica-de-las-tarjetas)
+- [10) Motor 30:1 contra las métricas de tracción](#10-motor-301-contra-las-métricas-de-tracción)
 
 ---
 
 ## 1) Diagrama de bloques (B13)
 
-El diagrama vigente es la **versión 2** (19-oct-2026), documentado en [Diagramas a bloques]({{ '/02-diagramas-a-bloques/' | relative_url }}#1-diagrama-eléctrico--electrónico-b13). En resumen:
+Arquitectura que implementan las tarjetas (versión 3), con el alcance actual: 4 motores en las esquinas y sin brazo. Rojo: potencia; azul: señal.
 
-- Una **Raspberry Pi 4** es el maestro: recibe los comandos por Wi-Fi y manda video y telemetría.
-- **Tres ESP32** esclavos en un bus **I2C a 100 kHz**: tracción `0x10`, dirección `0x11` y brazo `0x12`. Su Wi-Fi queda apagado.
-- **Cuatro rieles de potencia** separados desde un LiPo 3S: VBAT directo para motores, BEC A y BEC B para servos y un buck de 5.1 V para la lógica.
+```mermaid
+flowchart LR
+  BAT[LiPo 3S 11.1 V<br/>XT60 · sin fusible] --> DIST[Bloque de distribución<br/>GND en estrella]
+  DIST --> L1[L298N #1<br/>M1 · M2]
+  DIST --> L3[L298N #3<br/>M5 · M6]
+  DIST --> SD[Step-down<br/>12 → 5 V · 5 A]
+  DIST --> BEC[BEC<br/>12 → 6 V · ≥10 A]
+  DIST -- J2 · medición --> TS
+  SD -- 5 V + TVS SA5.0A --> PI[Raspberry Pi 5<br/>HAT de bornas]
+  SD -- J5 --> TT
+  SD -- J5 --> TS
+  BEC -- J6 --> TS
+  subgraph TT[Tarjeta de TRACCIÓN]
+    EA[ESP32-A]
+  end
+  subgraph TS[Tarjeta de SERVOS]
+    EB[ESP32-B]
+  end
+  PI -- UART2 · J9 --> EA
+  PI -- UART4 · J9 --> EB
+  EA -- J41 --> L1
+  EA -- J43 --> L3
+  L1 --> MOT[4 × Pololu 37D 12 V<br/>ruedas de esquina]
+  L3 --> MOT
+  MOT -- canal A · J7 · J8 --> EA
+  EB -- J31–J34 --> SDIR[4 servos de dirección]
+  linkStyle 0,1,2,3,4,5,6,7,8,9 stroke:#c62828
+```
+
+**Figura 1:** Diagrama de bloques de la versión 3: tarjetas de tracción y servos, 2 L298N, 4 motores y 4 servos de dirección. El L298N #2 (J42) y las salidas de servo J35–J38 existen en las tarjetas pero no se conectan.
+
+| Bloque | Qué hace | Dónde está |
+|:--|:--|:--|
+| **Raspberry Pi 5** | Coordina a las 2 ESP32. Se alimenta por el GPIO desde el step-down, a través de un HAT de bornas | Fuera de las tarjetas |
+| **ESP32-A (tracción)** | 4 motores de esquina por 2 L298N (#1 delantero y #3 trasero), 4 encoders (canal A), `MOTOR_EN` común | Tarjeta de tracción |
+| **ESP32-B (servos)** | 4 servos de dirección y medición del voltaje de batería | Tarjeta de servos |
+| **Potencia** | LiPo 3S → bloque de distribución (**sin fusible**) → L298N (12 V directo), step-down 5 V y BEC 6 V | Fuera de las tarjetas |
+
+### Cambios respecto al diagrama v2
+
+| | Diagrama v2 (19-oct) | Tarjetas rev. 2.2 (25-nov) |
+|:--|:--|:--|
+| Computadora principal | Raspberry Pi 4 | **Raspberry Pi 5** |
+| Microcontroladores | 3 ESP32: tracción, dirección y brazo | **2 ESP32**: tracción (A) y servos (B, dirección) |
+| Enlace Pi ↔ ESP32 | Bus I2C a 100 kHz, `0x10`/`0x11`/`0x12` | **2 UART punto a punto**: UART2 (tracción) y UART4 (servos), 3 hilos trenzados <50 cm |
+| Driver de motores | ≥4 A por canal | **L298N** (2 módulos en uso; la tarjeta tiene borna para un 3.º) |
+| Motores | 6 motores DC 12 V, encoders en MI y MD | **4 Pololu 37D 12 V con encoder**, en las ruedas de esquina; **las ruedas del centro quedan sin motor**. Encoder en las 4 (solo canal A) |
+| Servos | 4 MG996R + 5 del brazo (20, 60, 35 kg·cm, MG90S, tolva) | **4 servos de dirección** a 6 V, firmware ajustado al **Power HD 1501MG** |
+| Brazo | 5 servos y sensores de color, distancia y peso | **Se quitó** por restricciones de tiempo |
+| Rieles | VBAT, BEC A, BEC B y buck 5.1 V | VBAT, **un solo BEC 6 V** y step-down 5 V |
+| Fusible | 30 A | **No hay.** Las notas de las tarjetas proponían uno de 15 A; el equipo decidió no ponerlo |
+| Paro de emergencia e interruptor | Sí | **No hay** |
+| Sensores (IMU, INA219, color, ToF, celda de carga, ultrasónicos) | Sí | **No hay.** Solo queda la medición de voltaje de batería en la ESP32-B y los encoders de los motores |
+
+{: .warning }
+> **Decisión del equipo (2-dic-2026):** sin fusible, sin paro de emergencia, sin interruptor y sin sensores. Los riesgos y las métricas que esto deja sin cubrir están en la [revisión crítica](#9-revisión-crítica-de-las-tarjetas).
 
 ---
 
 ## 2) Lista de materiales electrónicos (B14)
 
-Cantidades tomadas del diagrama v2. Los precios se agregan al cotizar.
+Cantidades tomadas de los `bom.csv` y de la lista de materiales de las tarjetas. Los precios se agregan al cotizar.
 
-| Subsistema | Componente | Especificación del diagrama | Cant. |
-|:-----------|:-----------|:----------------------------|:--:|
-| Control | Raspberry Pi 4 | Maestro I2C, 5.1 V · 3 A | 1 |
-| Control | Cámara | USB o CSI | 1 |
-| Control | IMU BNO055 | I2C, cerca del centro de gravedad | 1 |
-| Control | INA219 | I2C, voltaje y corriente de batería | 1 |
-| Control | LIDAR 2D | USB · **opcional**, para mapeo futuro | (0–1) |
-| Subsistemas | ESP32 | Esclavos I2C `0x10` / `0x11` / `0x12`, alimentados a 5 V | 3 |
-| Tracción | Driver dual de motor DC | ≥4 A por canal (ver nota) | 3 |
-| Tracción | Motorreductor DC 12 V | 2 A por motor (hipótesis); encoders en MI y MD | 6 |
-| Tracción | Sensor ultrasónico | Al ESP32 de tracción | Por definir |
-| Dirección | Servo MG996R | Ruedas de esquina | 4 |
-| Brazo | Servo de base | 20 kg·cm | 1 |
-| Brazo | Servo de hombro | 60 kg·cm | 1 |
-| Brazo | Servo de codo | 35 kg·cm | 1 |
-| Brazo | Servo de pinza | MG90S | 1 |
-| Brazo | Servo de tolva | MG996R | 1 |
-| Brazo | Sensor de color TCS34725 | 2.º bus I2C del ESP32, en la pinza | 1 |
-| Brazo | Sensor de distancia VL53L1X | ToF, 2.º bus I2C del ESP32, en la pinza | 1 |
-| Brazo | HX711 + celda de carga | Peso bajo la tolva, 2 GPIO | 1 |
-| Potencia | Batería LiPo 3S | 5000 mAh, 9.9–12.6 V, **≥5C** (ver nota) | 1 |
-| Potencia | Fusible | 30 A | 1 |
-| Potencia | Interruptor principal | | 1 |
-| Potencia | Paro de emergencia | Corta actuadores, no la lógica | 1 |
-| Potencia | BEC A | 6 V, ≥10 A | 1 |
-| Potencia | BEC B | 6–7.4 V, ≥10 A | 1 |
-| Potencia | Convertidor buck | 5.1 V, 5 A | 1 |
+### Piezas soldadas en las tarjetas
 
-**Lo que el diagrama deja abierto** (ya señalado en [Consistencia con las especificaciones]({{ '/02-diagramas-a-bloques/' | relative_url }}#consistencia-con-las-especificaciones)):
+| Pieza | Tracción | Servos | Total |
+|:--|:--:|:--:|:--:|
+| Resistencia 10k 1/4 W | 7 (R1–R6, R21) | — | 7 |
+| Resistencia 20k 1/4 W | 6 (R7–R12) | — | 6 |
+| Resistencia 1k 1/4 W | 2 (R13, R14) | 2 (R15, R16) | 4 |
+| Resistencia 100k / 27k / 2.2k / 470 Ω | — | 1 c/u (R22, R23, R24, R26) | 4 |
+| Resistencia 330 Ω | 1 (R25) | — | 1 |
+| Cerámico 1 nF (102), paso 5 mm | 6 (C11–C16) | — | 6 |
+| Cerámico 100 nF (104), paso 5 mm | — | 1 (C5) | 1 |
+| Electrolítico 1000 µF 16 V, Ø10 mm, paso 5 mm | 1 (C2) | 2 (C3, C4) | 3 |
+| Schottky 1N5819 (DO-41) | 1 (D5) | 1 (D6) | 2 |
+| LED 5 mm | 1 verde (D3) | 1 rojo (D2), 1 azul (D4) | 3 |
+| Header hembra 1x15 (zócalo de la ESP32) | 2 (U2) | 2 (U3) | 4 |
+| Header macho 1x3 (servo) | — | 8 (J31–J38) | 8 |
+| Borna KF350 3 vías, paso 3.5 mm | 9 | 1 | 10 |
+| Borna KF350 2 vías, paso 3.5 mm | 2 | — | 2 |
+| Borna KF301 2 vías, paso 5.08 mm | 1 (J5) | 3 (J2, J5, J6) | 4 |
+| Cable 22 AWG para puentes por arriba | ~15 cm (W1–W4) | — | — |
 
-1. **Driver:** el diagrama pide ≥4 A por canal y la métrica 28 pide ≥5 A continuos y ≥15 A pico. Se compra el que cumpla la métrica.
-2. **Batería:** a 19 A de consumo, la métrica 61 (≥25 A continuos) pide un pack de **≥5C**.
-3. **Motor:** la propuesta mecánica supone cuerpo **Ø37 mm** y flecha de 6 mm en D ([Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }})). Al elegir el motor hay que confirmar ambas medidas.
+### Módulos y electrónica fuera de las tarjetas
+
+| Subsistema | Componente | Especificación | Cant. |
+|:--|:--|:--|:--:|
+| Control | Raspberry Pi 5 + microSD ≥16 GB | Alimentada por el GPIO | 1 |
+| Control | HAT de bornas para el GPIO de 40 pines | Entrada de 5 V y salida de los 2 UART | 1 |
+| Control | Diodo TVS SA5.0A | En las bornas 5V y GND del HAT, banda al 5V | 1 |
+| Control | ESP32 DevKit V1, 30 pines, **25.4 mm entre filas** | ESP32-A y ESP32-B | 2 |
+| Tracción | Módulo L298N | Sin los jumpers de ENA y ENB; #1 delantero y #3 trasero | 2 |
+| Tracción | Motor Pololu 37D **30:1** 12 V con encoder de 64 CPR | Ruedas de esquina; solo se usa el canal A | 4 |
+| Servos | Servo de 3 hilos a 6 V (firmware ajustado al Power HD 1501MG) | Dirección de las 4 esquinas | 4 |
+| Potencia | Batería LiPo 3S 11.1 V con XT60 | Diseño pensado para 5000 mAh | 1 |
+| Potencia | Bloque de distribución de 2 polos | 6 salidas por polo | 1 |
+| Potencia | Step-down 12 → 5 V, 5 A | HAT de la Pi y J5 de cada tarjeta | 1 |
+| Potencia | BEC 12 → 6 V, ≥10 A | J6 de la tarjeta de servos | 1 |
+| Cableado | Silicón 14–16 AWG rojo y negro (~2 m c/u), 18 AWG (~0.5 m c/u), 22 AWG de colores, 18 puntas Dupont hembra, XT60 | | — |
+| Fabricación | Placa fenólica FR1 **una cara** 10 × 15 cm, fresa plana de 1.0 mm | | 2 (+1) · 1 (+1) |
+
+### Qué no se monta con el alcance actual
+
+La tarjeta **no cambia**, así que se puede fabricar tal cual. Con 4 motores y sin brazo, estas piezas quedan **sin uso** y se pueden omitir al soldar:
+
+| Tarjeta | Se puede omitir | Por qué |
+|:--|:--|:--|
+| Tracción | Borna J42 (2 KF350 de 3 vías) | Era del L298N #2, ruedas del centro |
+| Tracción | R3, R9, C13 y R4, R10, C14 | Divisores y filtros de los encoders de M3 y M4 |
+| Servos | Headers J35–J38 (4 × 1x3) | Eran los servos del brazo |
+
+Fuera de las tarjetas también bajan las cantidades: **2 L298N** (no 3), **4 motores** (no 6), **4 servos** (no 8), **12 puntas Dupont** (8 para IN1–IN4 y 4 para los 2 cables en Y de EN) y 12 hilos de 22 AWG entre bornas y L298N.
+
+Las cantidades de la tabla de piezas soldadas son las de la tarjeta completa: el equipo confirmó que **se queda en la rev. 2.2**.
+
+### Lo que el diagrama v2 pedía y esta lista **no** incluye
+
+Fusible, paro de emergencia, interruptor principal, **cámara**, IMU BNO055, INA219, sensores ultrasónicos y LIDAR. Los paquetes ZIP de las tarjetas todavía listan un portafusible y un fusible de 15 A: **no se compran**. Los sensores del brazo (color TCS34725, ToF VL53L1X, HX711 con celda de carga) salen junto con el brazo. Ver la [nota de la sección 1](#cambios-respecto-al-diagrama-v2).
 
 ---
 
 ## 3) Esquemático, tarjeta y montaje (B15–B17)
 
-| Criterio | Qué se va a entregar | Base |
-|:---------|:---------------------|:-----|
-| B15 · Esquemático | Esquemático de KiCad con los 4 rieles, el paro, el bus I2C y los conectores de cada subsistema | Diagrama v2 y la tabla de la sección 2 |
-| B16 · Tarjeta | Tarjeta de distribución: entrada de batería con fusible, bornes por riel, conectores I2C con su tierra trenzada | Mismo flujo de trabajo que la [tarjeta de los brazos]({{ '/brazos/electronica-programacion/' | relative_url }}#4-diseño-de-la-tarjeta-b16) |
-| B17 · Montaje | Fotos del montaje y del cableado dentro del cuerpo; los cables de motor viajan **por dentro de los tubos** de la suspensión | |
+### Las dos tarjetas
 
-**Reglas de cableado que ya fija el diagrama:** tierra en **un solo punto estrella**; tramos de I2C de **menos de 1 m**, trenzados y lejos de los cables de motor; los pull-ups de 1.8 kΩ ya vienen en la Pi.
+| Tarjeta | Lleva | Tamaño | Cables por arriba | Fresado |
+|:--|:--|:--|:--:|:--|
+| **Tracción** (rev. 2.2-T) | ESP32-A, bornas para 3 L298N (se usan 2), encoders con divisores, entrada de 5 V, borna `PI` (UART2) | 96.2 × 110.5 mm | 4 | 30–50 min en LPKF · ~102 min en Cubiko |
+| **Servos** (rev. 2.2-S) | ESP32-B, 8 headers de servo (se usan 4), entrada del BEC, medición de batería, borna `PI` (UART4) | 73.5 × 100 mm | 0 | 15–30 min en LPKF · ~56 min en Cubiko |
+
+**Reglas de diseño de las dos tarjetas** (pensadas para fresar con una sola fresa plana de 1.0 mm):
+
+- Cobre **solo en la cara inferior**; sin vías ni soldaduras por arriba.
+- **Aislamiento de 2.0 mm** (el doble de la fresa), fresado en **2 pasadas por lado**.
+- Pistas de **1.0 mm** o más; +5V, GND y el riel de servos van de 1.4 a 2.4 mm en los tramos principales.
+- Junto a los pines a 2.54 mm el hueco no puede llegar a 2.0 mm: queda en 1.14 mm entre pads vecinos, 1.34 mm entre una pista y el pad vecino y 1.54 mm entre pistas de pines vecinos.
+- Sin rellenos sueltos de cobre; 2 mm libres en la orilla; barrenos de solo **1.0, 1.3, 1.5 y 3.2 mm**.
+
+### Asignación de pines
+
+**ESP32-A (tracción)**
+
+| GPIO | Red | Va a |
+|:--|:--|:--|
+| IO36, IO39, IO34, IO35, IO32, IO33 | `ENC1_A` … `ENC6_A` | Canal A de los encoders M1–M6, por divisor 10k/20k (5 V → 3.3 V) y filtro de 1 nF. **Se usan M1, M2, M5 y M6**; `ENC3_A` y `ENC4_A` quedan libres |
+| IO23, IO22, IO1, IO21 | `U4_IN1` … `U4_IN4` | L298N #1 (M1/M2, delanteros) por J41 |
+| IO19, IO18, IO5, IO17 | `U5_IN1` … `U5_IN4` | J42, **sin usar** (era el L298N #2 de las ruedas del centro) |
+| IO16, IO4, IO2, IO15 | `U6_IN1` … `U6_IN4` | L298N #3 (M5/M6, traseros) por J43 |
+| IO13 | `MOTOR_EN` | ENA + ENB de los 2 L298N (cable en Y). **Pull-down de 10k (R21)**: nada se mueve hasta que el firmware lo habilita |
+| IO27 / IO14 | `ESPA_TX` / `ESPA_RX` | J9 → Pi GPIO5 (RXD2, pin 29) / GPIO4 (TXD2, pin 7), con 1k en serie |
+| VIN | `VIN_A` | +5V por el Schottky D5 |
+
+**ESP32-B (servos)**
+
+| GPIO | Red | Va a |
+|:--|:--|:--|
+| IO23, IO22, IO21, IO19 | `SERVO1` … `SERVO4` | Dirección DI, DD, TI, TD (J31–J34) |
+| IO18, IO17, IO16, IO4 | `SERVO5` … `SERVO8` | J35–J38, **sin usar** (eran los servos del brazo) |
+| IO34 | `VBAT_SENSE` | Batería por divisor 100k/27k (12.6 V → 2.68 V) y 100 nF |
+| IO2 / IO15 | `ESPB_TX` / `ESPB_RX` | J9 → Pi GPIO13 (RXD4, pin 33) / GPIO12 (TXD4, pin 32), con 1k en serie |
+| VIN | `VIN_B` | +5V por el Schottky D6 |
+
+### Esquemáticos
+
+<div class="stl-grid">
+  <figure><a href="{{ '/assets/img/rover/electronica/esquematico-traccion-2.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/esquematico-traccion-2.png' | relative_url }}" alt="Esquemático de tracción: alimentación y enlace con la Pi" loading="lazy"></a>
+    <figcaption><strong>Tracción, hoja 2:</strong> entrada de 5 V y UART2 con la Pi</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/esquematico-traccion-3.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/esquematico-traccion-3.png' | relative_url }}" alt="Esquemático de tracción: ESP32-A y bornas de los L298N" loading="lazy"></a>
+    <figcaption><strong>Tracción, hoja 3:</strong> ESP32-A y bornas de los L298N</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/esquematico-traccion-4.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/esquematico-traccion-4.png' | relative_url }}" alt="Esquemático de tracción: encoders" loading="lazy"></a>
+    <figcaption><strong>Tracción, hoja 4:</strong> encoders, divisores 5 V → 3.3 V</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/esquematico-servos-2.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/esquematico-servos-2.png' | relative_url }}" alt="Esquemático de servos: alimentación, batería y UART4" loading="lazy"></a>
+    <figcaption><strong>Servos, hoja 2:</strong> 5 V, servos 6 V, batería y UART4</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/esquematico-servos-3.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/esquematico-servos-3.png' | relative_url }}" alt="Esquemático de servos: ESP32-B y 8 servos" loading="lazy"></a>
+    <figcaption><strong>Servos, hoja 3:</strong> ESP32-B y 8 salidas de servo (se usan las 4 de dirección)</figcaption></figure>
+</div>
+
+**Figura 2:** Esquemáticos jerárquicos de las dos tarjetas (KiCad 7). Haz clic en cada hoja para verla completa. PDF: [tracción]({{ '/assets/rover/electronica/traccion/esquematico_traccion.pdf' | relative_url }}) · [servos]({{ '/assets/rover/electronica/servos/esquematico_servos.pdf' | relative_url }}).
+
+### Tarjetas (B16)
+
+<div class="stl-grid">
+  <figure><a href="{{ '/assets/img/rover/electronica/mapa-cables-traccion.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/mapa-cables-traccion.png' | relative_url }}" alt="Cobre de la tarjeta de tracción con los 4 cables por arriba" loading="lazy"></a>
+    <figcaption><strong>Tracción</strong>, vista por el lado de componentes, con los 4 puentes W1–W4</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/mapa-cables-servos.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/mapa-cables-servos.png' | relative_url }}" alt="Cobre de la tarjeta de servos" loading="lazy"></a>
+    <figcaption><strong>Servos</strong>, vista por el lado de componentes, sin puentes</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/sim-aislamiento-traccion.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/sim-aislamiento-traccion.png' | relative_url }}" alt="Simulación del aislamiento de la tarjeta de tracción" loading="lazy"></a>
+    <figcaption><strong>Simulación del aislamiento</strong> de tracción, 2 pasadas</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/electronica/sim-aislamiento-servos.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/sim-aislamiento-servos.png' | relative_url }}" alt="Simulación del aislamiento de la tarjeta de servos" loading="lazy"></a>
+    <figcaption><strong>Simulación del aislamiento</strong> de servos, 2 pasadas</figcaption></figure>
+</div>
+
+**Figura 3:** Cobre de las dos tarjetas y simulación del aislamiento con la fresa de 1.0 mm. En verde, cobre que queda sin conexión (marco de la orilla y pads sin usar).
+
+**Verificación del diseño** (reportada por el generador de las tarjetas; no la repetimos de forma independiente):
+
+| Prueba | Tracción | Servos |
+|:--|:--|:--|
+| DRC de KiCad (aislamiento 2.0 mm, orilla 2 mm) | 0 violaciones, 0 pads sin conectar | 0 violaciones, 0 pads sin conectar |
+| Esquemático contra PCB, pin por pin | 113 pines, 0 diferencias | 87 pines, 0 diferencias |
+| Aislamiento simulado, 1 y 2 pasadas, corte real 0.8–1.1 mm | 0 cortos, 0 redes abiertas | 0 cortos, 0 redes abiertas |
+| Pistas <1 mm · cobre a <2 mm de la orilla | 0 · 0 | 0 · 0 |
+
+### Archivos de fabricación
+
+| Archivo | Tracción | Servos |
+|:--|:--|:--|
+| Proyecto KiCad 7 (esquemático, PCB, librerías) | [kicad-traccion.zip]({{ '/assets/rover/electronica/traccion/kicad-traccion.zip' | relative_url }}) | [kicad-servos.zip]({{ '/assets/rover/electronica/servos/kicad-servos.zip' | relative_url }}) |
+| Gerbers (cobre B.Cu, contorno, taladro) | [gerbers-traccion.zip]({{ '/assets/rover/electronica/traccion/gerbers-traccion.zip' | relative_url }}) | [gerbers-servos.zip]({{ '/assets/rover/electronica/servos/gerbers-servos.zip' | relative_url }}) |
+| Cobre espejado 1:1 (para revisar contra la tarjeta fresada) | [PDF]({{ '/assets/rover/electronica/traccion/cobre_espejo_1a1.pdf' | relative_url }}) | [PDF]({{ '/assets/rover/electronica/servos/cobre_espejo_1a1.pdf' | relative_url }}) |
+| Mapa de cables por arriba 1:1 | [PDF]({{ '/assets/rover/electronica/traccion/mapa_cables_1a1.pdf' | relative_url }}) · [CSV]({{ '/assets/rover/electronica/traccion/cables.csv' | relative_url }}) | [PDF]({{ '/assets/rover/electronica/servos/mapa_cables_1a1.pdf' | relative_url }}) |
+| BOM | [bom.csv]({{ '/assets/rover/electronica/traccion/bom.csv' | relative_url }}) | [bom.csv]({{ '/assets/rover/electronica/servos/bom.csv' | relative_url }}) |
+| Paquete completo (todo lo anterior y notas de fabricación) | [ZIP]({{ '/assets/rover/electronica/traccion/paquete-completo-traccion.zip' | relative_url }}) | [ZIP]({{ '/assets/rover/electronica/servos/paquete-completo-servos.zip' | relative_url }}) |
+
+### Cableado entre tarjetas, Pi y módulos
+
+**HAT de bornas de la Raspberry Pi 5**
+
+| Borna del HAT (pin del GPIO) | Va a |
+|:--|:--|
+| 5V (pines 2 y 4) | + del step-down 5 V (cable 18 AWG o más) |
+| GND (pin 6) | − del step-down y J9 de tracción, tornillo de **abajo** |
+| GPIO5 = RXD2 (pin 29) | J9 de tracción, tornillo de **en medio** |
+| GPIO4 = TXD2 (pin 7) | J9 de tracción, tornillo de **arriba** |
+| GND (pin 34) | J9 de servos, tornillo **izquierdo** |
+| GPIO12 = TXD4 (pin 32) | J9 de servos, tornillo de **en medio** |
+| GPIO13 = RXD4 (pin 33) | J9 de servos, tornillo **derecho** |
+
+En `/boot/firmware/config.txt`: `dtoverlay=uart2-pi5` (→ `/dev/ttyAMA2`, tracción), `dtoverlay=uart4-pi5` (→ `/dev/ttyAMA4`, servos) y `usb_max_current_enable=1`, porque la Pi se alimenta por el GPIO.
+
+**Bornas de 6 vías hacia los L298N (J41 y J43; J42 queda sin usar)**
+
+| Pin de la borna | 1 | 2 | 3 | 4 | 5 | 6 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Señal | EN | IN4 | IN3 | IN2 | IN1 | GND |
+| Pin del L298N | **ENA + ENB** (cable en Y) | IN4 | IN3 | IN2 | IN1 | GND |
+
+En cada módulo hay que **quitar los jumpers de ENA y ENB**.
+
+**Encoders (J7 y J8):** J7 = A1, A2, A3, +5V, GND · J8 = GND, +5V, A6, A5, A4. Se conectan A1, A2, A5 y A6; **A3 y A4 quedan libres**. Cada borna tiene un solo tornillo de +5V y uno de GND, así que van 2 cables por tornillo. Cable Pololu: verde GND, azul VCC, amarillo A.
+
+### Montaje (B17)
+
+1. **Antes de fresar, medir:** ancho de la ESP32 (~28.2–28.5 mm; si mide ~25.5 mm sus filas van a 22.86 mm y **no entra**), diámetro real de la fresa (≥0.98 mm), electrolíticos de **Ø10 mm** con paso de 5 mm y la diagonal del pin de las borneras.
+2. **Puentes por arriba** (solo tracción, W1–W4): cable 22 AWG por el lado de componentes, **antes** que bornas y headers. Sin W1 y W3, los L298N #3 y #2 se quedan sin GND.
+3. **Piezas bajas:** resistencias acostadas (7.62 mm), cerámicos con patas a 5 mm, Schottky con la banda hacia la ESP32, LED con el pad cuadrado (cátodo) a GND.
+4. **Headers y bornas:** soldar los headers con la ESP32 insertada como guía.
+5. **Pruebas sin energía** (ver [E-0](#4-pruebas-por-bloques-b18)).
+
+{: .note }
+> **Falta para cerrar B17:** fotos de las tarjetas fresadas y soldadas, y del cableado dentro del cuerpo. Los cables de motor viajan **por dentro de los tubos** de la suspensión ([Integración]({{ '/05-integracion-conclusiones/' | relative_url }})).
 
 ---
 
@@ -90,81 +292,153 @@ Cantidades tomadas del diagrama v2. Los precios se agregan al cotizar.
 
 | # | Bloque | Prueba | Criterio de aceptación |
 |:-:|:-------|:-------|:-----------------------|
-| E-1 | Rieles | Medir cada riel en vacío y con su carga | 5.1 V ±0.1 en el buck; BEC A 6 V; VBAT ≥9.9 V |
-| E-2 | Paro de emergencia | Accionarlo con motores y servos encendidos | Los actuadores se detienen y la Pi **sigue** transmitiendo |
-| E-3 | Bus I2C | Escaneo desde la Pi | Responden `0x10`, `0x11`, `0x12`, la IMU y el INA219 |
-| E-4 | Failsafe | Desconectar el I2C con los motores girando | El ESP32 de tracción para los motores en ≤300 ms |
-| E-5 | Consumo | Ciclo de misión registrado con el INA219 | Corriente continua ≤19 A; si es mayor, se revisa el presupuesto |
-| E-6 | Corte por bajo voltaje | Fuente variable bajando de 12.6 V | Corte a 9.9 V |
+| E-0 | Tarjetas sin energía | Multímetro, sin módulos | 5V–GND en J5 no pita; EN–GND de J41/J43 ≈10 kΩ (R21); GND de cada borna con continuidad al GND de J5 |
+| E-1 | Rieles | Medir cada riel en vacío y con su carga, con fuente limitada en corriente | Step-down 5.0 V ±0.25; BEC 6 V; VBAT ≥9.9 V |
+| E-2 | Arranque seguro | L298N alimentados, ESP32-A sin firmware o en reset | Pin 1 (EN) de cada borna a ~0 V: ningún motor se mueve |
+| E-3 | Enlace UART | Desde la Pi, eco con cada ESP32 por `/dev/ttyAMA2` y `/dev/ttyAMA4` | Las dos responden; 0 tramas perdidas en 1 min |
+| E-4 | Failsafe | Desconectar el cable UART con los motores girando | Motores parados en <500 ms (métrica 6) |
+| E-5 | Medición de batería | Fuente variable en J2 de 9.9 a 12.6 V | Lectura de la ESP32-B dentro de ±0.2 V del multímetro |
+| E-6 | Consumo | Ciclo de misión medido con pinza amperimétrica o multímetro en serie | Corriente por motor ≤2 A (límite continuo del L298N); total registrado para el presupuesto |
+| E-7 | Servos | Los 4 servos de dirección moviéndose a la vez | El BEC no cae de 5.5 V; la ESP32-B no se reinicia |
+
+{: .note }
+> El diagrama v2 usaba el **INA219** para E-6. Como no hay sensores en esta versión, la corriente se mide con instrumento externo. E-3, E-4 y E-5 necesitan el firmware, que **todavía no está escrito**.
 
 ---
 
 ## 5) Arquitectura del software (B19)
 
-Tres niveles, como en el diagrama v2:
-
 | Nivel | Dónde corre | Responsabilidad |
 |:------|:------------|:----------------|
-| **Estación** | Laptop con control de Xbox | Lee el control, muestra el video y la telemetría, manda comandos por Wi-Fi |
-| **Maestro** | Raspberry Pi 4 | Recibe comandos, los traduce a escrituras I2C para cada esclavo, transmite video, lee IMU e INA219, corta por bajo voltaje |
-| **Esclavos** | 3 × ESP32 | Tracción: 6 motores, encoders, ultrasónicos y **failsafe de 300 ms**. Dirección: 4 servos. Brazo: 5 servos, color, distancia y peso |
+| **Estación** | Laptop con control de Xbox | Lee el control, muestra la telemetría y manda comandos por Wi-Fi. No hay video |
+| **Maestro** | Raspberry Pi 5 | Recibe comandos, los traduce a tramas UART para cada ESP32 y reporta el voltaje de batería |
+| **ESP32-A** | Tarjeta de tracción | 4 motores de esquina por 2 L298N, `MOTOR_EN`, 4 encoders y **failsafe** por pérdida de enlace |
+| **ESP32-B** | Tarjeta de servos | 4 servos de dirección y lectura de `VBAT_SENSE` |
 
 ```mermaid
 flowchart LR
   subgraph Estación
     X[Control de Xbox] --> L[Laptop]
   end
-  L -- Wi-Fi 2.4 GHz · comandos --> P[Raspberry Pi 4]
-  P -- video y telemetría --> L
-  P -- I2C 0x10 --> T[ESP32 tracción]
-  P -- I2C 0x11 --> D[ESP32 dirección]
-  P -- I2C 0x12 --> B[ESP32 brazo]
-  T --> M[6 motores]
-  D --> S[4 servos MG996R]
-  B --> A[5 servos + sensores]
+  L -- Wi-Fi 2.4 GHz · comandos --> P[Raspberry Pi 5]
+  P -- telemetría --> L
+  P -- UART2 · /dev/ttyAMA2 --> A[ESP32-A tracción]
+  P -- UART4 · /dev/ttyAMA4 --> B[ESP32-B servos]
+  A --> M[2 L298N → 4 motores de esquina]
+  M -- encoders canal A --> A
+  B --> S[4 servos de dirección]
+  B -- voltaje de batería --> P
 ```
+
+**Figura 4:** Arquitectura del software sobre la electrónica de la versión 3.
 
 ---
 
 ## 6) Diagrama de flujo (B20)
 
-El lazo de cada ESP32 esclavo. La regla de seguridad (**sin I2C durante 300 ms → paro**) viene del diagrama v2.
+Lazo **propuesto** para cada ESP32: el firmware todavía no está escrito. La regla de seguridad viene del diagrama v2 (300 ms sin comando → paro) y cumple la métrica 6 (<500 ms). Sin paro de emergencia, este failsafe es la **única** protección contra pérdida de enlace, así que es lo primero que hay que programar y probar (E-4).
 
 ```mermaid
 flowchart TD
-  I[Inicio: I2C esclavo en su dirección, Wi-Fi apagado] --> E{¿Llegó comando por I2C?}
+  I[Inicio: MOTOR_EN en LOW, UART a la Pi, Wi-Fi apagado] --> E{¿Llegó trama válida por UART?}
   E -- Sí --> G[Guardar comando y marca de tiempo]
-  G --> A[Aplicar a motores o servos]
-  A --> E
+  G --> A[Aplicar a motores o servos<br/>tracción: MOTOR_EN en HIGH]
+  A --> T[Responder telemetría:<br/>encoders o voltaje de batería]
+  T --> E
   E -- No --> F{¿Más de 300 ms sin comando?}
   F -- No --> E
-  F -- Sí --> S[Paro: motores a cero, servos sostienen]
+  F -- Sí --> S[Paro: MOTOR_EN en LOW,<br/>servos sostienen]
   S --> E
 ```
+
+**Figura 5:** Lazo de control de las ESP32.
 
 ---
 
 ## 7) Interfaz y operación (B21)
 
-Procedimiento de operación con la arquitectura del diagrama v2:
+1. **Antes de encender:** batería cargada y balanceada, cables UART y de motor revisados, sin cables pelados ni tornillos sueltos en el bloque de distribución (no hay fusible que proteja un corto).
+2. Conectar la batería: arrancan la Pi y las dos ESP32. Los motores siguen quietos porque `MOTOR_EN` está en LOW (R21).
+3. Conectar la laptop al Wi-Fi del rover y abrir la vista de telemetría.
+4. Verificar en la telemetría: voltaje de batería y respuesta de las 2 ESP32.
+5. Operar con el control de Xbox **mirando el rover directamente**: no hay cámara.
+6. Al terminar: soltar el control (failsafe → `MOTOR_EN` en LOW) y desconectar la batería.
 
-1. **Antes de encender:** batería cargada y balanceada, fusible puesto, **paro de emergencia presionado**.
-2. Encender el interruptor principal: arranca la lógica (Pi y ESP32); los actuadores siguen sin energía.
-3. Conectar la laptop al Wi-Fi del rover y abrir la vista de video y telemetría.
-4. Verificar en la telemetría: voltaje de batería, respuesta de los 3 esclavos e IMU.
-5. **Liberar el paro de emergencia**: ya hay energía en los actuadores.
-6. Operar con el control de Xbox mirando el video.
-7. Al terminar: paro presionado, luego interruptor principal.
+{: .warning }
+> Sin el **paro de emergencia** ni el **interruptor principal** del diagrama v2, y **sin fusible**, la única forma de cortar los actuadores sin software es desconectar el XT60 de la batería. Ver la [revisión crítica](#9-revisión-crítica-de-las-tarjetas).
 
 ---
 
 ## 8) Librerías, funciones y código (B22–B24)
 
-| Criterio | Propuesta |
-|:---------|:----------|
-| B22 · Librerías | **Pi:** Python 3 con un cliente I2C (por ejemplo `smbus2`) y la librería de la cámara. **ESP32:** Arduino-ESP32 con `Wire` en modo esclavo y `ESP32Servo`. Se confirma al escribir el código |
+| Criterio | Estado |
+|:---------|:-------|
+| B22 · Librerías | **Propuesta:** en la Pi, Python 3 con `pyserial` para los UART. En las ESP32, Arduino-ESP32 con `HardwareSerial` (UART por la matriz de GPIO), LEDC para el PWM de los L298N y `ESP32Servo` para la dirección, más el contador de pulsos (PCNT) para los encoders. Se confirma al escribir el código |
 | B23 · Funciones | Un módulo por subsistema, con la misma organización que el [firmware de los brazos]({{ '/brazos/electronica-programacion/' | relative_url }}#11-organización-en-funciones-b23): lectura de comando, aplicación al actuador, failsafe y telemetría separados |
-| B24 · Código | Se publica como descarga en esta sección al tener la primera versión que pase las pruebas E-3 y E-4 |
+| B24 · Código | **No está escrito todavía.** Las notas de las tarjetas mencionan un firmware simulado sobre el netlist y un `rover_link.py`, pero el equipo confirma que el firmware falta. Se publica aquí como descarga cuando pase E-3 y E-4 |
+
+---
+
+## 9) Revisión crítica de las tarjetas
+
+Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | relative_url }}) y contra el propio netlist de las tarjetas. Los valores de catálogo de piezas compradas (L298N, servo 1501MG, motor 37D) se marcan como **(catálogo)**: hay que confirmarlos con la hoja de datos de la pieza que llegue. Los del motor 30:1 vienen de la [ficha de Pololu](https://www.pololu.com/product/4752/specs).
+
+| # | Hallazgo | Por qué importa | Métrica |
+|:-:|:--|:--|:--:|
+| 1 | **El L298N no cumple la corriente del driver.** Da 2 A continuos y 3 A de pico por canal (catálogo), contra ≥5 A y ≥15 A pedidos. Además cae 2–3 V (catálogo), así que un motor de 12 V recibe 9–10 V | El motor 30:1 bloqueado pide 5.5 A (catálogo), casi el triple de lo que da el L298N. Estimado: el L298N limita la pendiente a **~11°** (ver [sección 10](#10-motor-301-contra-las-métricas-de-tracción)) | 28, 29 ❌, 13 ❌ |
+| 2 | **Se quitó el brazo** | Las necesidades 5 (sujetar rocas), 6 (almacenar y depositar) y 7 (tablero) quedan **sin cubrir**, con todas las métricas de los bloques D y E. La misión se reduce a navegación y registro | 30–58 ❌ (fuera de alcance) |
+| 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: al subir un escalón, la rueda del centro no empuja y el bogie depende solo de la trasera; la prueba de obstáculo (métrica 15) lo confirma o lo descarta. Además esa rueda necesita un eje loco | 21 ⚠️, 15 ❓ |
+| 4 | **No hay fusible** | Un LiPo 3S en corto entrega cientos de amperes: un cable de 14–16 AWG pelado o un tornillo suelto en el bloque de distribución se calienta hasta prender el aislante. Es el riesgo de seguridad más alto del rover (necesidad 12) | 12 ❌ |
+| 5 | **No hay paro de emergencia ni interruptor principal** | El corte de actuadores depende de un firmware que todavía no existe; si la Pi o la ESP32 se cuelgan con `MOTOR_EN` en HIGH, solo queda desconectar el XT60 | 6 ❌, 64 ⚠️ |
+| 6 | **No hay sensores ni cámara** | El operador conduce a la vista, así que la necesidad 2 (ver el entorno desde la laptop) y las métricas de video quedan sin cubrir. La métrica 9 pide ≥3 canales de sensor; quedan 2: voltaje de batería y encoders. Con este alcance, la Pi 5 solo hace de puente Wi-Fi → UART | 1, 2, 3 ❌, 9 ❌ |
+| 7 | **Un BEC de 10 A para 4 servos de dirección** | Sin el brazo, la carga baja a la mitad; queda margen salvo con los 4 bloqueados a la vez (hipótesis; E-7 lo confirma) | — ✅ |
+| 8 | **Un step-down de 5 A para la Pi 5, las 2 ESP32 y los 4 encoders** | Sin cámara, la carga de la Pi baja; aun así falta medirla (hipótesis) | — ⚠️ |
+| 9 | **IO1 (TX0) maneja `U4_IN3`** del L298N #1 | El log de arranque sale por ese pin. Es seguro mientras `MOTOR_EN` esté en LOW, pero el firmware **no puede usar `Serial` (UART0)** con los motores habilitados | — ⚠️ |
+| 10 | **Solo se lee el canal A** de cada encoder | Se mide velocidad, no sentido de giro; el sentido se toma del comando. Con la reducción 30:1 da 480 pulsos por vuelta de rueda (flancos de subida) | 27 ✅ |
+| 11 | **El motor 30:1 es rápido y de poco par** para un rover de 12.5 kg | Par de bloqueo de 1.37 N·m contra ≥6.5 N·m, y 330 rpm contra 38–60 rpm. Ver la [sección 10](#10-motor-301-contra-las-métricas-de-tracción) | 18, 19, 20 ❌ |
+| 12 | **El firmware no está escrito** | Sin él no se pueden correr E-3 a E-7 ni la prueba completa; el failsafe es la única protección que queda | 6 ❓ |
+
+---
+
+## 10) Motor 30:1 contra las métricas de tracción
+
+Datos de la [ficha de Pololu](https://www.pololu.com/product/4752/specs) del 37D 30:1 de 12 V con encoder de 64 CPR. Pololu aclara que los valores de bloqueo son **extrapolados**, no medidos, y que el motor se detiene antes al calentarse.
+
+| Dato | Valor (catálogo) |
+|:--|:--|
+| Velocidad sin carga a 12 V | 330 rpm, 0.2 A |
+| Par de bloqueo | 14 kg·cm = **1.37 N·m**, 5.5 A |
+| Carga continua recomendada | ≤10 kg·cm = **0.98 N·m** |
+| Encoder | 1920 cuentas por vuelta de la salida (cuadratura, 2 canales y 2 flancos). Solo con el canal A: **480** flancos de subida o 960 con ambos flancos |
+
+| Métrica | Pide | Con el 30:1 | |
+|:--|:--|:--|:--:|
+| 17 · Velocidad de traslado | ≥0.30 m/s | 2.63 m/s sin carga (330 rpm con rueda de 152 mm). Sobra; se limita por PWM | ✅ |
+| 18 · Par nominal por rueda (4WD) | ≥2.2 N·m | ≤0.98 N·m continuos | ❌ |
+| 19 · Par de bloqueo por motor | ≥6.5 N·m | 1.37 N·m | ❌ |
+| 20 · Velocidad con carga | 38–60 rpm | 330 rpm sin carga: **~5.5 veces** más rápido | ❌ |
+| 27 · Resolución de encoder | ≥200 pulsos por vuelta | 480 (canal A, flancos de subida) | ✅ |
+
+**Estimación de pendiente.** Supuestos: masa de **12.5 kg** (la de las especificaciones; es una **estimación**: el rover sigue en armado y se espera que pese menos), peso repartido igual entre las 4 ruedas motrices, sin resistencia a la rodadura y modelo lineal del motor a 12 V.
+
+| Límite | Par por rueda | Pendiente máxima |
+|:--|:--|:--|
+| Para subir 30° (métrica 13) se necesitan | 1.17 N·m (85 % del bloqueo, ~4.7 A por motor) | — |
+| Carga continua recomendada por Pololu | 0.98 N·m | ~25° |
+| Corriente continua del L298N (2 A) | 0.47 N·m | **~11°** |
+
+Como la masa real todavía no se conoce, esta es la misma cuenta al revés: **masa máxima** con la que el rover subiría cada pendiente.
+
+| Límite | 30° (métrica 13) | 20° | 11° |
+|:--|:--:|:--:|:--:|
+| Corriente continua del L298N (2 A) | ≤5.0 kg | ≤7.3 kg | ≤13.1 kg |
+| Carga continua recomendada por Pololu | ≤10.5 kg | ≤15.4 kg | — |
+
+Con 12.5 kg, el rover **no sube la pendiente de 30°**, y el cuello de botella es el L298N antes que el motor. La relación de velocidades (330 contra 60 rpm) sugiere una reducción del orden de **165:1** para cumplir las métricas 19 y 20. Es una estimación: hay que confirmarla con la masa real del rover y la ficha del motor que se elija.
+
+---
+
+**Lo que sí queda mejor que en el v2:** la lógica va en rieles separados del bus de motores (métrica 64 en lo eléctrico), `MOTOR_EN` con pull-down evita movimientos al arrancar, hay medición de batería en hardware y las tarjetas se pueden fresar en el taller con una sola herramienta.
 
 ---
 

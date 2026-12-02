@@ -56,6 +56,9 @@ Cada necesidad tiene una importancia de 1 (baja) a 5 (crítica). La columna **Ne
 
 ### A. Teleoperación y comunicaciones
 
+{: .warning }
+> **Esta versión no lleva cámara** (decisión del equipo, 2-dic-2026). Las métricas de video (1, 2 y 3) no se verifican y el operador conduce a la vista.
+
 El rover se opera **100 % a distancia**, así que la calidad del enlace es la primera necesidad del proyecto (necesidades 1 y 2). La estación (laptop + control Xbox) debe recibir el video de la cámara con una latencia extremo a extremo **menor a 250 ms** (ideal &lt;120 ms), a **≥15 fps** y **≥1280×720 px**, sobre un enlace Wi‑Fi con alcance operativo **≥15 m** y pérdida de paquetes **&lt;2 %**. Los comandos deben llegar del control al actuador en **&lt;150 ms** y, si el enlace se pierde, el rover debe detenerse de forma segura en **&lt;500 ms**. La estación debe mostrar **≥3 canales de sensor** al mismo tiempo y la misión debe poder operarse con **≤2 personas**.
 
 | # | Métrica | Nec. | Imp. | Unidades | Valor marginal | Valor ideal | Origen |
@@ -109,6 +112,9 @@ La tracción se dimensiona para un rover de 12.5 kg con rueda de 15 cm y 30 % de
 
 ### D. Brazo robótico
 
+{: .warning }
+> **Fuera del alcance de esta versión.** El brazo se quitó por restricciones de tiempo (2-dic-2026), así que las métricas de los bloques D y E no se verifican en esta entrega. Se conservan como requisito para una versión futura.
+
 El brazo acciona interruptores y botones en un rango vertical de **0 a 100 cm** (necesidad 7). Debe tener **≥4 grados de libertad** sin contar la pinza, alcance horizontal **≥25 cm** y pares de bloqueo de **≥6.0 N·m** en hombro, **≥3.0 N·m** en codo, **≥1.2 N·m** en muñeca y **≥2.0 N·m** en la base, con rangos angulares **≥180°**. En la punta debe ejercer **≥20 N** a 0.20 m, con repetibilidad **≤10 mm**, resolución de comando **≤1°**, juego mecánico **≤2°** y velocidad **≥60 °/s**. La corriente pico total del brazo no debe exceder **12 A**. Los pares se calcularon con eslabones de 0.25 y 0.20 kg y 0.40 kg de carga; en aluminio suben cerca de 40 %.
 
 | # | Métrica | Nec. | Imp. | Unidades | Valor marginal | Valor ideal | Origen |
@@ -132,6 +138,9 @@ El brazo acciona interruptores y botones en un rango vertical de **0 a 100 cm** 
 
 
 ### E. Pinza y muestras
+
+{: .warning }
+> **Fuera del alcance de esta versión** (sin brazo no hay pinza). Ver la nota del bloque D.
 
 La pinza sujeta rocas de tamaño y color variables sin dañarlas ni soltarlas (necesidad 5). Necesita una apertura **≥130 mm** entre mordazas, capacidad sostenida **≥100 g**, fuerza de sujeción entre **5 N y 25 N** (suficiente para retener, insuficiente para aplastar), coeficiente de fricción mordaza‑roca **≥0.6**, superficie de contacto **≥4 cm²** por mordaza, cierre completo en **≤2 s** y una tasa de rocas retenidas durante el traslado **≥90 %**.
 

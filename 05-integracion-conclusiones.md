@@ -25,7 +25,8 @@ Contenido:
 | Interfaz | Cómo se resuelve |
 |:---------|:-----------------|
 | Suspensión ↔ cuerpo | Un eje M8 por lado, a través del pivote del balancín con 2 rodamientos 608 |
-| Motor ↔ suspensión | Abrazadera Ø37 del terminal de motor; la rueda se monta en la flecha con prisionero M3 |
+| Motor ↔ suspensión | Abrazadera Ø37 del terminal de motor; la rueda se monta en la flecha con prisionero M3. Solo en las 4 ruedas de esquina |
+| Rueda del centro ↔ suspensión | Sin motor: la rueda gira con un **rodamiento** sobre un **eje de acero Ø8 × 35 mm** maquinado en el taller ([Mecánica, sección 8]({{ '/03-mecanica-materiales/' | relative_url }}#ejes-de-acero)). Un eje de Ø8 × 50 mm forma parte de la suspensión, un punto antes de esa rueda |
 | Cables de motor ↔ cuerpo | **Por dentro de los tubos**: entran por la abrazadera, cruzan las uniones por su canal central y salen por el ojal de cada pivote con un bucle flojo |
 | Servos de dirección ↔ suspensión | Pendiente del diseño de la esquina con dirección (ver conclusiones) |
 | Batería ↔ cuerpo | Al centro del cuerpo, sobre el eje de los pivotes, para no cargar más un lado que otro |
@@ -36,10 +37,10 @@ Contenido:
 
 El orden de integración va **de abajo hacia arriba**, para que cada paso tenga una sola cosa nueva que pueda fallar:
 
-1. Un ESP32 con sus actuadores, comandado por cable desde una PC.
-2. La Pi comandando un ESP32 por I2C (pruebas [E-3 y E-4]({{ '/04-electronica-software/' | relative_url }}#4-pruebas-por-bloques-b18)).
-3. Los tres ESP32 en el mismo bus.
-4. La estación comandando a la Pi por Wi-Fi, con video.
+1. Una ESP32 en su tarjeta con sus actuadores, comandada por USB desde una PC.
+2. La Pi comandando una ESP32 por UART (pruebas [E-3 y E-4]({{ '/04-electronica-software/' | relative_url }}#4-pruebas-por-bloques-b18)).
+3. La Pi con las dos ESP32 a la vez (tracción por UART2 y servos por UART4).
+4. La estación comandando a la Pi por Wi-Fi (sin video: no hay cámara).
 
 ---
 
@@ -50,15 +51,15 @@ El orden de integración va **de abajo hacia arriba**, para que cada paso tenga 
 | Traslado | Recorrido de 5 m en terreno emulado | ≥0.30 m/s | 17 |
 | Pendiente | Rampa de 30° con carga completa | Sube sin patinar | 13 |
 | Obstáculo | Escalón de 8 cm | Lo libra sin perder contacto de las 6 ruedas | 15 |
-| Recolección | Aproximar, tomar y guardar una roca | ≤45 s por roca | 66 |
-| Tablero | 2 interruptores + 2 botones | ≤300 s | 68 |
-| Paro | Paro de emergencia durante traslado | Se detiene; la telemetría sigue | 64 |
+| Recolección | Aproximar, tomar y guardar una roca. **Fuera de alcance: sin brazo** | ≤45 s por roca | 66 |
+| Tablero | 2 interruptores + 2 botones. **Fuera de alcance: sin brazo** | ≤300 s | 68 |
+| Paro | Desconectar el enlace Wi-Fi o UART durante traslado (**no hay paro de emergencia**: se prueba el failsafe) | Se detiene en <500 ms | 6 |
 
 ---
 
 ## 4) Prueba funcional completa (B28)
 
-Una misión completa con el reglamento: navegación, recolección de las 10 rocas, almacenamiento, descarga y tablero, en **≤600 s** (métrica 67), registrando con el INA219 la corriente y el voltaje de toda la misión. Se documenta con video y con la hoja de tiempos por etapa.
+Con el alcance actual (sin brazo), la prueba completa es la parte de **navegación** de la misión, con el operador mirando el rover directamente (no hay cámara), dentro de los **≤600 s** de la métrica 67. Recolección, almacenamiento, descarga y tablero quedan fuera. Se registran la corriente y el voltaje de toda la misión (con instrumento externo, porque no hay sensores). Se documenta con video y con la hoja de tiempos por etapa.
 
 ---
 
@@ -84,8 +85,11 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 2. **Los puntos débiles son las uniones y la abrazadera.** El casquillo de PETG trabaja a 4.2 MPa, con margen; la abrazadera del motor depende de la fricción para resistir el par de bloqueo, y es lo primero que hay que probar (P-4).
 3. **Las ruedas son la parte más pesada de la propuesta:** 384 g cada una, 2.3 kg las seis. Es lo primero a aligerar si el presupuesto de masa no cierra.
 4. **El Ecoflex 00-20 puede ser demasiado blando** para los tacos. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
-5. **Falta la esquina con dirección.** El diagrama v2 pone servos de dirección en las 4 esquinas; los terminales de motor de esta propuesta son fijos. El siguiente diseño es un terminal con un eje vertical y el servo MG996R, que se acopla al mismo casquillo de 30 mm.
-6. **Comprar con cuidado:** el anuncio del tubo marcaba **últimas 2 unidades** y se necesitan 5 barras.
+5. **Falta la esquina con dirección.** La tarjeta de servos tiene 4 salidas de dirección (J31–J34); los terminales de motor de esta propuesta son fijos. El siguiente diseño es un terminal con un eje vertical y el servo de dirección, que se acopla al mismo casquillo de 30 mm.
+6. **El alcance se redujo:** sin brazo y con 4 ruedas motrices de 6. La misión queda en navegación a la vista del operador (sin cámara); con las ruedas del centro sin motor, la prueba de obstáculo de 8 cm es la que más riesgo tiene.
+7. **La tracción no da para 30°.** Con el motor 30:1 y el L298N, la pendiente máxima estimada es de ~11° ([Electrónica, sección 10]({{ '/04-electronica-software/' | relative_url }}#10-motor-301-contra-las-métricas-de-tracción)). Es el riesgo principal de la misión que queda.
+8. **Sin fusible ni paro de emergencia,** la seguridad depende del cableado y de un firmware que falta escribir.
+9. **Comprar con cuidado:** el anuncio del tubo marcaba **últimas 2 unidades** y se necesitan 5 barras.
 
 ---
 
@@ -100,6 +104,7 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 | Ensamble 3D de la suspensión | [Visor y JSON]({{ '/assets/stl/rover/ensamble/suspension-lado.json' | relative_url }}) |
 | Planos | [Mecánica y materiales, sección 5]({{ '/03-mecanica-materiales/' | relative_url }}#5-planos-de-fabricación-b08) |
 | Lista de materiales | [Mecánica]({{ '/03-mecanica-materiales/' | relative_url }}#7-lista-de-materiales-mecánicos-b06) · [Electrónica]({{ '/04-electronica-software/' | relative_url }}#2-lista-de-materiales-electrónicos-b14) |
+| Esquemáticos, PCB, Gerbers y BOM de las tarjetas de tracción y servos | [Electrónica y software, sección 3]({{ '/04-electronica-software/' | relative_url }}#3-esquemático-tarjeta-y-montaje-b15b17) |
 | Datos de las piezas | [`datos.json`]({{ '/assets/stl/rover/datos.json' | relative_url }}) |
 | Scripts que generan todo lo anterior | [`tools/r1` a `tools/r4`](https://github.com/sebastiux/portafolio-just-the-docs/tree/main/tools) |
 
