@@ -87,7 +87,7 @@ El diseño eligió **PETG** sobre PLA por estas razones:
 
 La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas, con el **bogie al frente**. Por lado:
 
-- **Balancín** (*rocker*): se une al chasis por un tubo lateral de 50 mm que llega a la placa lateral, a **227 mm** del suelo y al centro del chasis. De ahí salen un tubo horizontal de **125 mm** hacia la esquina trasera y un tubo de **50 mm** a 45° hacia abajo, hasta el pivote del bogie.
+- **Balancín** (*rocker*): **gira** respecto al chasis por un tubo lateral de 50 mm que llega a la placa lateral, **sin barra diferencial** entre los dos lados, a **227 mm** del suelo y al centro del chasis. De ahí salen un tubo horizontal de **125 mm** hacia la esquina trasera y un tubo de **50 mm** a 45° hacia abajo, hasta el pivote del bogie.
 - **Bogie**: un tubo de **192 mm** a 45° que va de la esquina delantera (arriba) a la rueda del centro (abajo). Gira en su punto medio sobre un **eje de acero de Ø8**, con un rodamiento 608 en cada una de las dos placas del pivote.
 - **Esquinas (4)**: cada una es un **módulo con dirección**. Arriba va el servo en su soporte; baja un tubo vertical de **100 mm** hasta los soportes del motor Pololu (arriba y abajo), y el rin entra directo en la flecha del motor.
 - **Rueda del centro (2)**: sin motor ni dirección. Gira con un rodamiento 608 en su soporte, sobre un eje de acero de Ø8 × 35 mm.
@@ -317,7 +317,7 @@ Para el **rover completo**, contada en el STEP (los dos lados). Las masas de las
 | Tornillería y esquineros del perfil | Chasis y uniones | **No vienen en el STEP**; por documentar |
 
 {: .note }
-> El STEP no muestra cómo se une el balancín al chasis: el tubo lateral de 50 mm llega a un barreno de Ø22 de la placa lateral, pero no hay eje ni rodamiento dibujados ahí. Tampoco hay una **barra diferencial** entre los dos balancines. Ver [Integración]({{ '/05-integracion-conclusiones/' | relative_url }}#1-integración-física-b25).
+> **Pivote balancín–chasis:** según el equipo, **cada balancín gira** respecto al chasis en el barreno de Ø22 de la placa lateral, y **no hay barra diferencial** entre los dos balancines. Ver el riesgo en [Integración]({{ '/05-integracion-conclusiones/' | relative_url }}#1-integración-física-b25).
 
 ### Presupuesto de masa
 
@@ -409,7 +409,7 @@ Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta
 4. **Rueda del centro.** Prensar el 608 en su soporte, unir el soporte al extremo del tubo de 192 mm con una unión tubo–soporte, pasar el eje de 35 mm y montar el rin del centro.
 5. **Bogie.** Prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo de 192 mm. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
 6. **Balancín.** Unión de 4 vías con el tubo lateral de 50 mm (hacia la placa lateral), el tubo de 125 mm y la unión 90° hacia el módulo trasero; el tubo de 50 mm a 45° con las uniones de 3 vías hasta las placas del pivote, unidas con los 2 pernos de Ø4.
-7. **Unir el balancín al chasis** por el barreno de Ø22 de la placa lateral (detalle por documentar).
+7. **Unir el balancín al chasis** por el barreno de Ø22 de la placa lateral, de modo que gire libre. Sin barra diferencial, los dos balancines giran de forma independiente.
 8. **Cables** de motor y encoder por dentro de los tubos hasta el chasis.
 
 ---

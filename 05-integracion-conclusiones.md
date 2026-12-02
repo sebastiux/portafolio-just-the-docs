@@ -24,7 +24,7 @@ Contenido:
 
 | Interfaz | Cómo se resuelve |
 |:---------|:-----------------|
-| Balancín ↔ chasis | Tubo lateral de 50 mm del balancín hacia el barreno de Ø22 de la placa lateral, a 227 mm del suelo. **Pendiente:** el STEP no dibuja eje ni rodamiento en ese punto, ni una **barra diferencial** entre los dos balancines. Sin diferencial, si los dos balancines giran libres el chasis puede cabecear; si van fijos, solo articula el bogie |
+| Balancín ↔ chasis | Cada balancín **gira** en el barreno de Ø22 de su placa lateral de acrílico, a 227 mm del suelo, a través del tubo lateral de 50 mm. **No hay barra diferencial.** Sin ella, nada fija el cabeceo del chasis: cuelga de los dos pivotes y se inclina por su propio peso, por las aceleraciones y por la reacción del par de los motores. Es estable solo si su centro de masa queda **debajo** de los pivotes (hipótesis: depende de dónde vaya la batería). El STEP no dibuja ni eje ni rodamiento en este punto |
 | Bogie ↔ balancín | Eje de acero Ø8 × 50 mm que cruza el tubo de 192 mm y los rodamientos 608 de las dos placas del pivote; las placas se unen al balancín con 2 pernos de Ø4 |
 | Motor ↔ suspensión | Soportes de motor (arriba y abajo) unidos al tubo vertical de 100 mm de cada esquina |
 | Motor ↔ rueda | La flecha de 6 mm en D entra directo en el barreno en D del rin de esquina (16 mm de 25), sin prisionero |
@@ -110,7 +110,7 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 | 7 | **El firmware falta escribirlo** | No se pueden correr las pruebas eléctricas E-3 a E-7 | Escribir primero el failsafe y el enlace UART |
 | 8 | **Ejes de acero sin retención** (prototipo) | Pueden desplazarse con la vibración | Anillos de retención o prisioneros si la prueba P-9 muestra movimiento |
 | 9 | **Rin nuevo liso por fuera** y tacos de 3 mm | El Ecoflex no se pega al PLA: la llanta puede girar sobre el rin. Los tacos de 3 mm no cumplen la métrica 24 (≥6 mm) | Ranurar el rin o agregarle costillas; costillas más profundas en el molde |
-| 10 | **Unión balancín–chasis sin definir** y sin barra diferencial en el CAD | Si los balancines giran libres, el chasis cabecea; si van fijos, la suspensión pierde la mitad de su articulación | Pivote con rodamiento en la placa lateral y barra diferencial entre los dos balancines |
+| 10 | **Sin barra diferencial**: los balancines giran libres respecto al chasis | El chasis puede cabecear al arrancar, frenar o subir. Además, el pivote es un tubo de aluminio girando en un barreno de acrílico de 3 mm, que se desgasta | Barra diferencial entre los dos balancines (o un tope que limite el cabeceo); rodamiento 608 en el pivote. Mientras tanto, batería lo más abajo posible para bajar el centro de masa |
 
 ---
 
