@@ -81,7 +81,7 @@ La mecánica pasó por dos versiones. La **versión 1** fue una propuesta genera
 
 La versión 1 queda en el historial del repositorio: [STL](https://github.com/sebastiux/portafolio-just-the-docs/tree/main/assets/stl/rover/uniones), [planos y renders](https://github.com/sebastiux/portafolio-just-the-docs/tree/main/assets/img/rover/mecanica) y [scripts](https://github.com/sebastiux/portafolio-just-the-docs/tree/main/tools).
 
-Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mismo molde. Se decide con la prueba [P-5]({{ '/03-mecanica-materiales/' | relative_url }}#11-pruebas-mecánicas-b12).
+Llantas: **Ecoflex 00-35 FAST** (el que se usa, por su curado rápido) contra **Ecoflex 00-50 o Dragon Skin 10**, con el mismo molde. Se decide con la prueba [P-5]({{ '/03-mecanica-materiales/' | relative_url }}#11-pruebas-mecánicas-b12).
 
 ---
 
@@ -90,7 +90,7 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 1. **El tubo de Ø18 × 1 mm aguanta, con menos margen que el de la versión 1.** Con la carga de diseño trabaja a 33 MPa: factor de 4.4 si es aluminio templado y de 1.45 si es recocido (no se conoce el temple).
 2. **Los puntos débiles son las uniones de PLA y los soportes del motor.** La unión de 4 vías y la de 90° reciben los 7 N·m del brazo trasero del balancín, y el PLA se ablanda con el calor y es frágil al impacto; la abrazadera del motor depende de la fricción para resistir el par de bloqueo, y es lo primero que hay que probar (P-4).
 3. **Las ruedas son la parte más pesada:** con el rin y el molde nuevos, ≈660 g cada una y ≈4 kg las seis. Es lo primero a aligerar si el presupuesto de masa no cierra.
-4. **El Ecoflex 00-20 puede ser demasiado blando** para los tacos. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
+4. **El Ecoflex 00-35 FAST puede ser blando** para tacos de 3 mm. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
 5. **La dirección ya está diseñada:** cada esquina es un módulo con servo, soportes de motor y tubo vertical. Falta probar que gire de tope a tope sin rozar (prueba P-10).
 6. **El alcance se redujo:** sin brazo y con 4 ruedas motrices de 6. La misión queda en navegación a la vista del operador (sin cámara); con las ruedas del centro sin motor, la prueba de obstáculo de 8 cm es la que más riesgo tiene.
 7. **La tracción no da para 30°.** Con el motor 30:1 y el L298N, la pendiente máxima estimada es de ~12.5° ([Electrónica, sección 10]({{ '/04-electronica-software/' | relative_url }}#10-motor-301-contra-las-métricas-de-tracción)). Es el riesgo principal de la misión que queda.
