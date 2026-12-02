@@ -13,9 +13,12 @@ Esta página documenta la **propuesta de materiales** para la suspensión y las 
 | Elemento | Material propuesto | Cómo se fabrica |
 |:---------|:-------------------|:----------------|
 | Eslabones de la suspensión (*links*) | **Tubo redondo de aluminio 6063**, Ø30 mm exterior × Ø27 mm interior (pared de 1.5 mm), tramos de 300 mm | Corte con segueta o tronzadora y barrenado de Ø4.2 mm |
-| Uniones: codos, T, pivotes y terminales | **PETG** | Impresión 3D (FDM) |
-| Rines | **PETG** | Impresión 3D (FDM) |
+| Uniones: codos, T, pivotes y terminales | **PLA** (se diseñó para PETG) | Impresión 3D (FDM) |
+| Rines | **PLA** (se diseñó para PETG) | Impresión 3D (FDM) |
 | Llantas | **Ecoflex 00-20** (silicón de curado platino, Smooth-On) | Colado sobre el rin dentro de un molde impreso |
+
+{: .important }
+> **Las piezas impresas se hicieron en PLA**, porque era el filamento disponible en la universidad. El diseño y la comparación de la [sección 1](#uniones-y-rines-se-diseñaron-para-petg-se-imprimieron-en-pla) se pensaron para PETG; lo que cambia con el PLA está anotado ahí y en [Problemas encontrados y mejoras a futuro]({{ '/05-integracion-conclusiones/' | relative_url }}#problemas-encontrados-y-mejoras-a-futuro).
 
 {: .note }
 > **Estado: propuesta de diseño.** Las piezas, el ensamble, los planos y los cálculos de esta página salen de un modelo paramétrico, todavía **no de piezas fabricadas**. Las fotos, mediciones y resultados de prueba se agregan conforme se construya. Los renders se marcan como renders.
@@ -50,19 +53,27 @@ Contenido:
 
 Escala de 1 a 5. La calificación es **del equipo**, no una medición. El tubo gana porque la pieza más cargada de la suspensión trabaja a flexión, y un tubo es la sección más eficiente para eso: con 1.5 mm de pared y 30 mm de diámetro tiene un momento de inercia de **13 674 mm⁴** y pesa **109 g por cada tramo de 300 mm** ([cálculo](#6-cálculos-de-verificación)). Además, el interior hueco de Ø27 mm sirve como **ducto para los cables de los motores**.
 
-### Uniones y rines: PETG en lugar de PLA
+### Uniones y rines: se diseñaron para PETG, se imprimieron en PLA
+
+El diseño eligió **PETG** sobre PLA por estas razones:
+
 
 - **Temperatura:** el PETG se ablanda alrededor de 80 °C; el PLA, alrededor de 55–60 °C. Un rover en exteriores, con motores calientes junto a la abrazadera, está más cerca de lo segundo de lo que parece.
 - **Tenacidad:** el PETG se deforma antes de romperse; el PLA es frágil al impacto, y las uniones reciben los golpes de la suspensión.
 - **Fricción y desgaste:** el PETG tolera mejor los asientos de rodamiento a presión y las uniones atornilladas.
 
+**Lo que se hizo:** las piezas se imprimieron en **PLA**, porque era el filamento disponible en la universidad. Las geometrías no cambiaron. En consecuencia:
+
+- Las mismas tres razones son ahora **riesgos**: no dejar el rover al sol ni pegado a un motor caliente, revisar grietas en los pivotes y terminales después de cada prueba y vigilar que los rodamientos 608 no se aflojen en su asiento.
+- La resistencia estática alcanza: el casquillo trabaja a 4.2 MPa y la resistencia entre capas del PLA impreso es de un orden parecido a la del PETG (hipótesis: no se midió). El riesgo es el **impacto y la temperatura**, no la carga estática.
+
 ### Llantas: Ecoflex 00-20
 
 | Opción | A favor | En contra |
 |:-------|:--------|:----------|
-| **Ecoflex 00-20 colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen** | Muy blando (dureza Shore 00-20): los tacos pueden doblarse bajo carga. No se adhiere al PETG, así que la llanta se **traba mecánicamente** |
+| **Ecoflex 00-20 colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen** | Muy blando (dureza Shore 00-20): los tacos pueden doblarse bajo carga. No se adhiere al PLA, así que la llanta se **traba mecánicamente** |
 | Llanta impresa en TPU | Una sola pieza, sin molde | Menos agarre; tiempos de impresión largos |
-| Rueda rígida de PETG con tacos | La más ligera y barata | Poco agarre en superficies lisas; no amortigua |
+| Rueda rígida impresa con tacos | La más ligera y barata | Poco agarre en superficies lisas; no amortigua |
 | Llanta comercial de hule | Probada | Diámetros y bujes que no coinciden con el motor; tacos fijos |
 
 {: .warning }
@@ -150,7 +161,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 <div class="stl-grid">
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin.stl' | relative_url }}" data-color="#1D4ED8"></div>
-    <figcaption><strong>Rin (PETG)</strong>: flecha de 6 mm en D + prisionero M3 · <a href="{{ '/assets/stl/rover/rueda/rin.stl' | relative_url }}" download>STL</a></figcaption>
+    <figcaption><strong>Rin (PLA)</strong>: flecha de 6 mm en D + prisionero M3 · <a href="{{ '/assets/stl/rover/rueda/rin.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/llanta-ecoflex.stl' | relative_url }}" data-color="#1F2937"></div>
@@ -158,11 +169,11 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
   </figure>
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" data-color="#F59E0B"></div>
-    <figcaption><strong>Medio molde (PETG)</strong>: se imprimen 2 iguales · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" download>STL</a></figcaption>
+    <figcaption><strong>Medio molde (PLA)</strong>: se imprimen 2 iguales · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
 </div>
 
-**Cómo se traba la llanta.** El silicón de platino **no se pega al PETG**, así que la unión es mecánica:
+**Cómo se traba la llanta.** El silicón de platino **no se pega al PLA**, así que la unión es mecánica:
 
 - **16 costillas** de 4 × 4 mm a lo largo del núcleo del rin transmiten el par: la llanta no puede girar sobre el rin.
 - Las **pestañas** de Ø130 mm a cada lado quedan envueltas por el silicón y evitan que la llanta se salga de lado.
@@ -239,23 +250,23 @@ Cálculo de escritorio, para saber si la propuesta es razonable **antes** de com
 |:-------------|----------:|:-----------|
 | Esfuerzo en el tubo: M = 40.9 N · 347.7 mm = 14.2 N·m → σ = M / W | **15.6 MPa** | Fluencia del 6063: ≈145 MPa en temple T5, ≈48 MPa recocido (O). El anuncio **no dice el temple**; aun en el peor caso el factor de seguridad es **3.1** |
 | Deflexión lateral: δ = F·L³ / (3·E·I), con E = 69 GPa | **0.61 mm** | Despreciable a escala de la rueda |
-| Esfuerzo en el casquillo de PETG (Ø38.4 × Ø30.4, W = 3 375 mm³) | **4.2 MPa** | Resistencia entre capas del PETG impreso, del orden de 20–30 MPa |
+| Esfuerzo en el casquillo impreso (Ø38.4 × Ø30.4, W = 3 375 mm³) | **4.2 MPa** | Resistencia entre capas del plástico impreso (PETG o PLA), del orden de 20–30 MPa (hipótesis de valores típicos, no medido) |
 | Flexión por el par de bloqueo del motor (6.5 N·m, métrica 19) en el tubo / en el casquillo | **7.1 / 1.9 MPa** | Mismas referencias |
 
-**Conclusión:** el tubo está **sobrado** en resistencia; el eslabón débil son las **uniones de PETG** y, sobre todo, **la abrazadera del motor**: 6.5 N·m de par de bloqueo pueden hacer girar el motor dentro de la abrazadera si solo la sujeta la fricción. Por eso la prueba P-4 lo revisa, y si falla, la solución es atornillar la cara del motor (los JGB37 traen barrenos M3) a una brida en lugar de solo abrazarlo.
+**Conclusión:** el tubo está **sobrado** en resistencia; el eslabón débil son las **uniones impresas (PLA)** y, sobre todo, **la abrazadera del motor**: 6.5 N·m de par de bloqueo pueden hacer girar el motor dentro de la abrazadera si solo la sujeta la fricción. Por eso la prueba P-4 lo revisa, y si falla, la solución es atornillar la cara del motor (los JGB37 traen barrenos M3) a una brida en lugar de solo abrazarlo.
 
 ---
 
 ## 7) Lista de materiales mecánicos (B06)
 
-Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas de PETG son de la pieza **100 % sólida**, es decir, un **techo**: con 4 perímetros y 40 % de relleno, la pieza real pesa menos.
+Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas de las piezas impresas son de la pieza **100 % sólida** en PLA (1.24 g/cm³), es decir, un **techo**: con 4 perímetros y 40 % de relleno, la pieza real pesa menos.
 
 ### Material
 
 | Material | Uso | Cantidad | Precio unitario | Subtotal |
 |:---------|:----|:--|--:|--:|
 | Tubo redondo Al 6063, OD 30 × ID 27 mm, 300 mm | Eslabones | **5 barras** | $378.49 MXN | **$1,892.45 MXN** |
-| Filamento PETG | Uniones y rines | ≤1.9 kg de pieza; ≈2.5 kg con soportes, purgas y la probeta | Por cotizar | |
+| Filamento PLA (el que había en la universidad) | Uniones y rines | ≤1.9 kg de pieza; ≈2.5 kg con soportes, purgas y la probeta | Por cotizar | |
 | Ecoflex 00-20 (A + B) | Llantas | ≈1.26 kg de mezcla para 6 llantas; **≈1.4 kg** con 10 % de merma | Por cotizar | |
 | Desmoldante (por ejemplo, Ease Release 200) | Molde | 1 | Por cotizar | |
 
@@ -268,13 +279,13 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 
 | Pieza | STL | Cantidad | Masa sólida c/u | Total |
 |:------|:----|:--:|--:|--:|
-| Pivote (balancín y bogie) | `pivote.stl` | 4 | 103.5 g | 414 g |
-| Terminal de eje | `terminal-eje.stl` | 2 | 43.2 g | 86 g |
-| Terminal de motor | `terminal-motor.stl` | 6 | 58.1 g | 349 g |
-| Rin | `rin.stl` | 6 | 174.1 g | 1 045 g |
-| Medio molde de llanta | `molde-llanta-mitad.stl` | 2 | 271.0 g | 542 g |
-| Probeta de ajuste | `probeta-ajuste.stl` | 1 | 14.2 g | 14 g |
-| Codo 90° / unión T (marco del cuerpo) | `codo-90.stl` / `union-t.stl` | Según el diseño del cuerpo | 86.6 / 110.7 g | |
+| Pivote (balancín y bogie) | `pivote.stl` | 4 | 101.1 g | 404 g |
+| Terminal de eje | `terminal-eje.stl` | 2 | 42.2 g | 84 g |
+| Terminal de motor | `terminal-motor.stl` | 6 | 56.7 g | 340 g |
+| Rin | `rin.stl` | 6 | 170.0 g | 1 020 g |
+| Medio molde de llanta | `molde-llanta-mitad.stl` | 2 | 264.6 g | 529 g |
+| Probeta de ajuste | `probeta-ajuste.stl` | 1 | 13.9 g | 14 g |
+| Codo 90° / unión T (marco del cuerpo) | `codo-90.stl` / `union-t.stl` | Según el diseño del cuerpo | 84.6 / 108.1 g | |
 
 ### Tornillería y componentes
 
@@ -293,29 +304,31 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Grupo | Masa |
 |:------|-----:|
 | Tubos cortados (1 430 mm en total) | 0.52 kg |
-| PETG de suspensión y rines (techo, 100 % sólido) | 1.89 kg |
+| PLA de suspensión y rines (techo, 100 % sólido) | 1.85 kg |
 | Llantas de Ecoflex | 1.26 kg |
-| **Suspensión + ruedas, sin motores ni tornillería** | **≤3.67 kg** |
+| **Suspensión + ruedas, sin motores ni tornillería** | **≤3.63 kg** |
 
-Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas son lo que más pesa de esta propuesta: **384 g cada una**. Si el presupuesto de masa no cierra, lo primero es aligerar el rin (menos relleno, más ventanas) y adelgazar la banda de la llanta.
+Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas son lo que más pesa de esta propuesta: **380 g cada una**. Si el presupuesto de masa no cierra, lo primero es aligerar el rin (menos relleno, más ventanas) y adelgazar la banda de la llanta.
 
 ---
 
 ## 8) Fabricación (B09)
 
-### Impresión de PETG
+### Impresión en PLA
+
+Se imprimió en **PLA** porque era el filamento disponible en la universidad (el diseño original era para PETG).
 
 | Parámetro | Valor | Por qué |
 |:----------|:------|:--------|
-| Boquilla / cama | 235–245 °C / 75–85 °C | Rango típico del PETG; ajustar a la ficha del carrete |
-| Ventilador de capa | 30–50 % | Más ventilador baja la adhesión entre capas, que es lo que carga el casquillo |
+| Boquilla / cama | 200–215 °C / 55–65 °C | Rango típico del PLA; ajustar a la ficha del carrete |
+| Ventilador de capa | 50–100 % | El PLA lo necesita para los voladizos; si los casquillos se abren entre capas, se baja |
 | Altura de capa | 0.2 mm | |
 | Perímetros | **4** (1.6 mm con boquilla de 0.4) | El casquillo de 4 mm queda casi sólido en paredes |
 | Relleno | 40 % giroide | |
 | Orientación de codos, T y pivotes | **Acostados**: el plano de los casquillos paralelo a la cama | Las capas quedan a lo largo del casquillo; la flexión no las separa. Requiere soporte dentro de los barrenos horizontales |
 | Orientación del rin | Con la cara del alma sobre la cama | Sin soportes |
 | Orientación de terminales | Casquillo vertical | Sin soportes salvo en la abrazadera |
-| Superficie de cama | PEI texturizado o con pegamento en barra | El PETG se pega demasiado al PEI liso y puede arrancarlo |
+| Superficie de cama | PEI liso o texturizado, o cinta azul | El PLA se despega fácil del PEI cuando la cama se enfría |
 
 ### Colado de las llantas (Ecoflex 00-20)
 
@@ -327,7 +340,7 @@ Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas so
 6. **Desmoldar** abriendo las dos mitades. Recortar la rebaba de la línea de partición.
 
 {: .note }
-> **Inhibición del curado.** Los silicones de platino pueden **no curar** al contacto con azufre, estaño, látex y algunos plásticos. Antes de colar la primera llanta, se hace una **prueba de 10 g** sobre un recorte impreso con el mismo PETG (prueba P-6). Tampoco se usan guantes de látex: nitrilo.
+> **Inhibición del curado.** Los silicones de platino pueden **no curar** al contacto con azufre, estaño, látex y algunos plásticos. Antes de colar la primera llanta, se hace una **prueba de 10 g** sobre un recorte impreso con el mismo PLA (prueba P-6). Tampoco se usan guantes de látex: nitrilo.
 
 ### Ejes de acero
 
@@ -350,12 +363,12 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 
 | Pieza | Cantidad | Material | Estado |
 |:------|:--:|:---------|:-------|
-| Probeta de ajuste | 1 | PETG | Por imprimir (primera) |
-| Pivote | 4 | PETG | Por imprimir |
-| Terminal de eje | 2 | PETG | Por imprimir |
-| Terminal de motor | 6 | PETG | Por imprimir |
-| Rin | 6 | PETG | Por imprimir |
-| Medio molde | 2 | PETG | Por imprimir |
+| Probeta de ajuste | 1 | PLA | Por imprimir (primera) |
+| Pivote | 4 | PLA | Por imprimir |
+| Terminal de eje | 2 | PLA | Por imprimir |
+| Terminal de motor | 6 | PLA | Por imprimir |
+| Rin | 6 | PLA | Por imprimir |
+| Medio molde | 2 | PLA | Por imprimir |
 | Llanta | 6 | Ecoflex 00-20 | Por colar (después de P-6) |
 | Tubos | 8 tramos | Al 6063 | Por cortar |
 | Ejes de acero Ø8 mm | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
@@ -385,7 +398,7 @@ Para un lado; el otro es el espejo. En cada imagen, lo gris ya está montado y l
   </figure>
 </div>
 
-**Pares de apriete.** Los M4 de los casquillos se aprietan **solo hasta que el tubo no gire**: si se aprietan de más, aplastan el PETG y el tubo de 1.5 mm de pared. Las tuercas de los ejes M8 son de seguridad (con nylon) y se dejan **sin juego axial pero con giro libre**.
+**Pares de apriete.** Los M4 de los casquillos se aprietan **solo hasta que el tubo no gire**: si se aprietan de más, aplastan el PLA y el tubo de 1.5 mm de pared. El PLA es más frágil que el PETG: se aprieta poco a poco y se revisa que el casquillo no se raje. Las tuercas de los ejes M8 son de seguridad (con nylon) y se dejan **sin juego axial pero con giro libre**.
 
 ---
 
@@ -410,7 +423,7 @@ Cada prueba está ligada a una métrica de las [especificaciones]({{ '/01-especi
 | P-3 | Flexión de una pata | Pata delantera empotrada, carga lateral de 4.2 kg (≈41 N) en la punta | Deflexión ≤2 mm y sin deformación permanente | 13, 14 |
 | P-4 | Par en la abrazadera | Rueda bloqueada, motor a par de bloqueo durante 3 s | El motor no gira dentro de la abrazadera | 19 |
 | P-5 | Tacos de Ecoflex | Rueda cargada con 2.1 kg rodando sobre arena | Los tacos no se doblan por completo; la rueda avanza sin patinar en 30° | 13, 24, 25 |
-| P-6 | Curado sobre PETG | 10 g de Ecoflex sobre recorte de PETG | Cura completo, sin zona pegajosa | — |
+| P-6 | Curado sobre PLA | 10 g de Ecoflex sobre recorte de PLA | Cura completo, sin zona pegajosa | — |
 | P-7 | Obstáculo | Un lado de la suspensión cruza un escalón de 8 cm | Las 3 ruedas siguen en contacto con el suelo | 15 |
 | P-8 | Pendiente y vuelco | Rover completo en rampa de 30° y luego inclinación lateral | Sube sin patinar; no vuelca antes de 40° | 13, 14 |
 | P-9 | Ejes sin retención | Marcar la posición de los 4 ejes de acero, recorrer 5 m de terreno emulado y cruzar el escalón de P-7 | Ningún eje se desplaza más de 2 mm; si se mueve, se agrega un anillo de retención o un prisionero | 15 |

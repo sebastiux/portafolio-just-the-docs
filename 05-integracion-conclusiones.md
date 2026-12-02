@@ -67,7 +67,7 @@ Con el alcance actual (sin brazo), la prueba completa es la parte de **navegaci�
 
 Para la suspensión hay dos versiones posibles del mismo diseño, y esta propuesta las deja **intercambiables**: los casquillos aceptan el tubo de aluminio o un eslabón impreso con el mismo diámetro exterior.
 
-| Aspecto | Versión A: tubo de Al + uniones de PETG (propuesta) | Versión B: eslabones impresos completos |
+| Aspecto | Versión A: tubo de Al + uniones impresas (propuesta en PETG; se imprimieron en PLA) | Versión B: eslabones impresos completos |
 |:--------|:----------------------------------------------------|:----------------------------------------|
 | Rigidez del eslabón | Alta: 15.6 MPa en el caso de carga, contra ≥48 MPa de fluencia | Menor y dependiente de la orientación de capas |
 | Masa | 109 g por tramo de 300 mm | Similar o mayor a igual rigidez |
@@ -82,14 +82,27 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 ## 6) Conclusiones técnicas (B30)
 
 1. **El tubo de aluminio está sobrado en resistencia.** Con la carga de diseño trabaja a 15.6 MPa; aun si el tubo viniera recocido, el factor de seguridad es de 3. El tubo no es el riesgo.
-2. **Los puntos débiles son las uniones y la abrazadera.** El casquillo de PETG trabaja a 4.2 MPa, con margen; la abrazadera del motor depende de la fricción para resistir el par de bloqueo, y es lo primero que hay que probar (P-4).
-3. **Las ruedas son la parte más pesada de la propuesta:** 384 g cada una, 2.3 kg las seis. Es lo primero a aligerar si el presupuesto de masa no cierra.
+2. **Los puntos débiles son las uniones y la abrazadera.** El casquillo impreso trabaja a 4.2 MPa, con margen aun en PLA; su riesgo es el impacto y la temperatura; la abrazadera del motor depende de la fricción para resistir el par de bloqueo, y es lo primero que hay que probar (P-4).
+3. **Las ruedas son la parte más pesada de la propuesta:** 380 g cada una, 2.3 kg las seis. Es lo primero a aligerar si el presupuesto de masa no cierra.
 4. **El Ecoflex 00-20 puede ser demasiado blando** para los tacos. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
 5. **Falta la esquina con dirección.** La tarjeta de servos tiene 4 salidas de dirección (J31–J34); los terminales de motor de esta propuesta son fijos. El siguiente diseño es un terminal con un eje vertical y el servo de dirección, que se acopla al mismo casquillo de 30 mm.
 6. **El alcance se redujo:** sin brazo y con 4 ruedas motrices de 6. La misión queda en navegación a la vista del operador (sin cámara); con las ruedas del centro sin motor, la prueba de obstáculo de 8 cm es la que más riesgo tiene.
 7. **La tracción no da para 30°.** Con el motor 30:1 y el L298N, la pendiente máxima estimada es de ~11° ([Electrónica, sección 10]({{ '/04-electronica-software/' | relative_url }}#10-motor-301-contra-las-métricas-de-tracción)). Es el riesgo principal de la misión que queda.
 8. **Sin fusible ni paro de emergencia,** la seguridad depende del cableado y de un firmware que falta escribir.
 9. **Comprar con cuidado:** el anuncio del tubo marcaba **últimas 2 unidades** y se necesitan 5 barras.
+
+### Problemas encontrados y mejoras a futuro
+
+| # | Problema | Consecuencia | Mejora a futuro |
+|:-:|:--|:--|:--|
+| 1 | **Las piezas impresas se hicieron en PLA**, no en PETG, porque era el filamento disponible en la universidad | El PLA se ablanda a 55–60 °C (el PETG, a ~80 °C), es frágil al impacto y aguanta peor los rodamientos a presión. Pivotes, terminales y rines pueden rajarse o deformarse junto a un motor caliente o al sol | Reimprimir en **PETG** las piezas que más trabajan: pivotes, terminales y rines. Mientras tanto, revisar grietas después de cada prueba |
+| 2 | **Se quitó el brazo** por restricciones de tiempo | Recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan sin cubrir | Retomar el brazo con servos que den el par de las métricas 33–36; la tarjeta de servos ya tiene 4 salidas libres (J35–J38) |
+| 3 | **Ruedas del centro sin motor** (4 motrices de 6) | Menos empuje al subir escalones | Motorizar las 6: la tarjeta ya tiene la borna y los encoders del L298N #2 |
+| 4 | **Motor 30:1 con L298N** | Pendiente máxima estimada de ~11° contra 30° | Motor con reducción del orden de 165:1 y driver de ≥5 A por canal |
+| 5 | **Sin fusible, paro de emergencia ni interruptor** | Un corto en la batería no tiene protección; el paro depende del software | Fusible en el positivo de la batería, interruptor principal y paro que corte los actuadores |
+| 6 | **Sin cámara ni sensores** | El operador conduce a la vista; las métricas de video y de sensores no se cumplen | Cámara en la Pi y, al menos, medición de corriente |
+| 7 | **El firmware falta escribirlo** | No se pueden correr las pruebas eléctricas E-3 a E-7 | Escribir primero el failsafe y el enlace UART |
+| 8 | **Ejes de acero sin retención** (prototipo) | Pueden desplazarse con la vibración | Anillos de retención o prisioneros si la prueba P-9 muestra movimiento |
 
 ---
 

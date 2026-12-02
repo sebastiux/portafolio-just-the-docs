@@ -181,7 +181,7 @@ Este diagrama todavía **no es interpretable sin la persona que lo dibujó**. Fa
 5. **Versión vectorial.** La sección 1 usa SVG (texto seleccionable, escala sin pérdida). Esta es una imagen rasterizada; conviene redibujarla en el mismo formato una vez que existan las etiquetas.
 
 {: .note }
-> La **propuesta de suspensión balancín-bogie** con tubo de aluminio, uniones de PETG y llantas de Ecoflex, con sus cotas, ya está en [Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}#2-arquitectura-y-dimensiones-mecánicas-b05). Sirve de referencia para ponerle nombres a los bloques de este diagrama.
+> La **propuesta de suspensión balancín-bogie** con tubo de aluminio, uniones impresas en PLA y llantas de Ecoflex, con sus cotas, ya está en [Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}#2-arquitectura-y-dimensiones-mecánicas-b05). Sirve de referencia para ponerle nombres a los bloques de este diagrama.
 
 ---
 
