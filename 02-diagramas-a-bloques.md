@@ -24,7 +24,8 @@ Hay **tres versiones** del diagrama. La **v3** es la vigente porque es la que im
 La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El diagrama completo, la asignación de pines y los archivos de KiCad están en [Electrónica y software]({{ '/04-electronica-software/' | relative_url }}#1-diagrama-de-bloques-b13). En resumen:
 
 - **Raspberry Pi 5** como maestro, con un HAT de bornas sobre el GPIO.
-- **2 ESP32** en vez de 3: **A** (tracción: 3 L298N, 6 motores Pololu 37D, 6 encoders) y **B** (8 servos: 4 de dirección y 4 del brazo, y medición de batería).
+- **2 ESP32** en vez de 3: **A** (tracción: 2 L298N, **4 motores Pololu 37D en las esquinas**, 4 encoders) y **B** (4 servos de dirección y medición de batería).
+- **Las ruedas del centro van sin motor** y **el brazo se quitó** por restricciones de tiempo (2-dic-2026). Las tarjetas no cambian: sus salidas para el L298N #2 y los servos del brazo quedan sin usar.
 - **Enlace UART punto a punto** (UART2 y UART4 de la Pi) en vez del bus I2C.
 - Potencia: LiPo 3S → **fusible de 15 A** → bloque de distribución → L298N a 12 V directos, **un step-down de 5 V · 5 A** y **un BEC de 6 V · ≥10 A**.
 
@@ -32,14 +33,16 @@ La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El
 |:--|:--|:--|
 | Maestro | Raspberry Pi 4 | **Raspberry Pi 5** |
 | Esclavos y enlace | 3 ESP32 en I2C (`0x10`, `0x11`, `0x12`) | **2 ESP32 por UART** (`/dev/ttyAMA2`, `/dev/ttyAMA4`) |
-| Driver | ≥4 A por canal | **L298N** |
-| Servos | 4 MG996R + 5 del brazo con par declarado | **8 servos iguales a 6 V** (Power HD 1501MG); brazo de 4 servos, sin tolva |
+| Driver | ≥4 A por canal | **L298N** (2 módulos) |
+| Motores | 6 | **4**, en las ruedas de esquina; las del centro sin motor |
+| Servos | 4 MG996R + 5 del brazo con par declarado | **4 servos de dirección** a 6 V (Power HD 1501MG) |
+| Brazo | 5 servos y sensores | **Se quitó** |
 | Rieles | VBAT, BEC A, BEC B, buck 5.1 V | VBAT, **un BEC 6 V**, step-down 5 V |
 | Fusible | 30 A | **15 A** |
 | Paro de emergencia, interruptor y sensores | Sí | **No aparecen** en las tarjetas (pendiente de confirmar) |
 
 {: .warning }
-> La v3 **empeora** las métricas 28 y 29 (driver), 33, 34 y 36 (par del brazo) y deja sin respaldo de hardware el paro seguro. Están detalladas en la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas).
+> La v3 **empeora** las métricas 28 y 29 (driver), deja **fuera de alcance** las necesidades 5, 6 y 7 (no hay brazo) y deja sin respaldo de hardware el paro seguro. Están detalladas en la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas).
 
 ### Versión 2 (anterior)
 
@@ -173,7 +176,7 @@ Este diagrama todavía **no es interpretable sin la persona que lo dibujó**. Fa
 1. **Nomenclatura.** Ningún bloque tiene etiqueta. Sin nombres no se puede verificar contra la [tabla de métricas]({{ '/01-especificaciones/' | relative_url }}) ni contrastarlo con el diagrama eléctrico de la sección 1.
 2. **Leyenda de iconos.** Los iconos son genéricos (motor, rodamiento, eslabón, brazo, cuña). La correspondencia icono → pieza real es una suposición, no un dato.
 3. **Semántica de las líneas.** Definir qué representa una conexión: unión mecánica fija, articulación, transmisión de par o soporte estructural.
-4. **Correspondencia con la sección 1.** El diagrama eléctrico vigente (v3) declara **6 motores DC**, **4 servos de dirección** y **4 servos de brazo**. Este diagrama muestra cadenas de bloques repetidas en dos agrupaciones simétricas; hay que confirmar si el conteo de actuadores coincide con esa arquitectura o si hay una discrepancia.
+4. **Correspondencia con la sección 1.** El diagrama eléctrico vigente (v3) declara **4 motores DC** (ruedas de esquina; las del centro van sin motor), **4 servos de dirección** y **ningún servo de brazo**. Este diagrama muestra cadenas de bloques repetidas en dos agrupaciones simétricas; hay que confirmar si el conteo de actuadores coincide con esa arquitectura o si hay una discrepancia.
 5. **Versión vectorial.** La sección 1 usa SVG (texto seleccionable, escala sin pérdida). Esta es una imagen rasterizada; conviene redibujarla en el mismo formato una vez que existan las etiquetas.
 
 {: .note }

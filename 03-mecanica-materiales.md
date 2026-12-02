@@ -73,9 +73,9 @@ Escala de 1 a 5. La calificación es **del equipo**, no una medición. El tubo g
 ## 2) Arquitectura y dimensiones mecánicas (B05)
 
 ![Boceto de concepto del rover con la propuesta de materiales]({{ '/assets/img/rover/mecanica/boceto-rover.png' | relative_url }})
-**Figura 1:** Boceto de concepto. La suspensión está **a escala**, con las cotas del modelo paramétrico; el cuerpo, el mástil y el brazo son volúmenes de concepto.
+**Figura 1:** Boceto de concepto. La suspensión está **a escala**, con las cotas del modelo paramétrico; el cuerpo, el mástil y el brazo son volúmenes de concepto. **El brazo ya no forma parte del alcance** (se quitó por restricciones de tiempo).
 
-La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas, consistente con los **6 motores** y las **4 ruedas de esquina con dirección** del [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}):
+La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas. Según el [diagrama eléctrico v3]({{ '/02-diagramas-a-bloques/' | relative_url }}), solo las **4 ruedas de esquina llevan motor** y dirección; **las 2 del centro (rueda delantera del bogie) van sin motor**:
 
 - El **balancín** (*rocker*) gira sobre un eje M8 fijo al cuerpo. Su pata delantera lleva la rueda delantera; su pata trasera lleva el pivote del bogie.
 - El **bogie** gira sobre un eje M8 al final del balancín y lleva la rueda media y la trasera.
@@ -142,7 +142,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 **Detalles de diseño que no se ven a primera vista:**
 
 - **Pivote.** Los cables **no pueden cruzar el eje que gira**, así que el pivote no tiene el canal central: cada casquillo tiene un **ojal de Ø10 mm** arriba, junto al tope del tubo, para sacar los cables y dejar un bucle flojo que acompañe el giro.
-- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera.
+- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera. Las **2 ruedas del centro van sin motor**: su terminal necesita un eje loco con rodamiento en lugar del motor (**pendiente de diseño**).
 - **Probeta de ajuste.** Se imprime **antes** que todo lo demás, con el mismo carrete y los mismos parámetros. Los anillos llevan 1, 2 y 3 muescas para distinguirlos. El que entre en el tubo **con presión ligera de la mano** define la holgura real; si no es el de 0.4 mm, se cambia `HOLGURA` y se regeneran las piezas.
 
 ### Rin, llanta y molde
