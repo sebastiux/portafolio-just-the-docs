@@ -142,7 +142,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 **Detalles de diseño que no se ven a primera vista:**
 
 - **Pivote.** Los cables **no pueden cruzar el eje que gira**, así que el pivote no tiene el canal central: cada casquillo tiene un **ojal de Ø10 mm** arriba, junto al tope del tubo, para sacar los cables y dejar un bucle flojo que acompañe el giro.
-- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm** (tipo JGB37, el más común a 12 V con ese par). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera.
+- **Terminal de motor.** Supone un motorreductor de **cuerpo Ø37 mm**. La lista de materiales de las tarjetas eligió el **Pololu 37D de 12 V con encoder**, que tiene ese diámetro (catálogo; confirmar con la pieza). La abrazadera puede tomar el motor en cualquier punto de su cuerpo; así las 3 ruedas de un lado quedan **en la misma vía**, aunque el balancín y el bogie estén en planos distintos. Si el motor elegido mide distinto, se cambia `R_MOTOR` en el script y se regenera.
 - **Probeta de ajuste.** Se imprime **antes** que todo lo demás, con el mismo carrete y los mismos parámetros. Los anillos llevan 1, 2 y 3 muescas para distinguirlos. El que entre en el tubo **con presión ligera de la mano** define la holgura real; si no es el de 0.4 mm, se cambia `HOLGURA` y se regeneran las piezas.
 
 ### Rin, llanta y molde

@@ -44,11 +44,11 @@ El rover se organiza en cinco subsistemas, según el [diagrama eléctrico v2]({{
 
 | Subsistema | Función | Componentes principales |
 |:-----------|:--------|:------------------------|
-| **Visión y control** | Recibe los comandos del operador y transmite el video. | Raspberry Pi 4 (maestro I2C), cámara, IMU, INA219, enlace Wi-Fi |
-| **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32 `0x10`, 3 drivers duales, 6 motores DC 12 V, suspensión balancín-bogie |
-| **Dirección** | Orienta las ruedas de esquina. | ESP32 `0x11`, 4 servos MG996R |
-| **Brazo** | Acciona el tablero y manipula las muestras. | ESP32 `0x12`, 5 servos (base, hombro, codo, pinza, tolva), sensores de color, distancia y peso |
-| **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh, fusible de 30 A, VBAT directo, 2 BEC de servos y buck de 5.1 V |
+| **Visión y control** | Recibe los comandos del operador y transmite el video. | Raspberry Pi 5 (maestro, UART a las 2 ESP32), cámara, enlace Wi-Fi |
+| **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32-A en la tarjeta de tracción, 3 L298N, 6 motores Pololu 37D 12 V con encoder, suspensión balancín-bogie |
+| **Dirección** | Orienta las ruedas de esquina. | ESP32-B en la tarjeta de servos, 4 servos de 6 V |
+| **Brazo** | Acciona el tablero y manipula las muestras. | ESP32-B (la misma), 4 servos: base, hombro, codo/muñeca y pinza |
+| **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh, fusible de 15 A, VBAT directo a los L298N, BEC de 6 V para servos y step-down de 5 V para la lógica |
 
 ### Alcance y supuestos
 

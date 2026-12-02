@@ -10,16 +10,41 @@ Esta página documenta la arquitectura del rover en dos vistas: **mecánica** y 
 
 | Diagrama | Estado |
 |:---------|:-------|
-| Eléctrico / electrónico | Versión 2 vigente, v1 conservada (sección 1) |
+| Eléctrico / electrónico | **Versión 3** (la de las tarjetas) vigente; v2 y v1 conservadas (sección 1) |
 | Mecánico | Versión preliminar publicada, sin nomenclatura (sección 2) |
 
 ---
 
 ## 1) Diagrama eléctrico / electrónico (B13)
 
-Hay **dos versiones** del diagrama. La **v2** es la vigente; la v1 se conserva abajo para ver de dónde salió cada decisión.
+Hay **tres versiones** del diagrama. La **v3** es la vigente porque es la que implementan las tarjetas; la v2 y la v1 se conservan abajo para ver de dónde salió cada decisión.
 
-### Versión 2 (vigente)
+### Versión 3 (vigente): la de las tarjetas
+
+La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El diagrama completo, la asignación de pines y los archivos de KiCad están en [Electrónica y software]({{ '/04-electronica-software/' | relative_url }}#1-diagrama-de-bloques-b13). En resumen:
+
+- **Raspberry Pi 5** como maestro, con un HAT de bornas sobre el GPIO.
+- **2 ESP32** en vez de 3: **A** (tracción: 3 L298N, 6 motores Pololu 37D, 6 encoders) y **B** (8 servos: 4 de dirección y 4 del brazo, y medición de batería).
+- **Enlace UART punto a punto** (UART2 y UART4 de la Pi) en vez del bus I2C.
+- Potencia: LiPo 3S → **fusible de 15 A** → bloque de distribución → L298N a 12 V directos, **un step-down de 5 V · 5 A** y **un BEC de 6 V · ≥10 A**.
+
+| | Versión 2 | Versión 3 (tarjetas) |
+|:--|:--|:--|
+| Maestro | Raspberry Pi 4 | **Raspberry Pi 5** |
+| Esclavos y enlace | 3 ESP32 en I2C (`0x10`, `0x11`, `0x12`) | **2 ESP32 por UART** (`/dev/ttyAMA2`, `/dev/ttyAMA4`) |
+| Driver | ≥4 A por canal | **L298N** |
+| Servos | 4 MG996R + 5 del brazo con par declarado | **8 servos iguales a 6 V** (Power HD 1501MG); brazo de 4 servos, sin tolva |
+| Rieles | VBAT, BEC A, BEC B, buck 5.1 V | VBAT, **un BEC 6 V**, step-down 5 V |
+| Fusible | 30 A | **15 A** |
+| Paro de emergencia, interruptor y sensores | Sí | **No aparecen** en las tarjetas (pendiente de confirmar) |
+
+{: .warning }
+> La v3 **empeora** las métricas 28 y 29 (driver), 33, 34 y 36 (par del brazo) y deja sin respaldo de hardware el paro seguro. Están detalladas en la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas).
+
+### Versión 2 (anterior)
+
+{: .note }
+> La v2 ya **no describe lo que se va a construir** en enlace, número de ESP32, servos ni rieles (ver la tabla de arriba). Se conserva porque fija el presupuesto de corriente y los requisitos que la v3 todavía tiene que justificar.
 
 Las líneas **azules** son señal y datos, las **verdes** el bus I2C y las **rojas** alimentación. Las líneas **punteadas** son lo que todavía no está decidido.
 
@@ -41,7 +66,7 @@ Las líneas **azules** son señal y datos, las **verdes** el bus I2C y las **roj
 | Sensores | Solo cámara | IMU, INA219, sensor de color, ToF, celda de carga y LIDAR como opcional |
 | Presupuesto de corriente | No había | **19.0 A continuos** en el peor caso, ≈3.8C |
 
-### Lectura del diagrama (v2)
+### Lectura del diagrama (v2, anterior)
 
 **Control central**
 
@@ -90,11 +115,12 @@ Las líneas **azules** son señal y datos, las **verdes** el bus I2C y las **roj
 | TI / TD | Trasero izquierdo / trasero derecho |
 | VBAT | Tensión de batería sin regular |
 | BEC | Regulador de servos (*battery eliminator circuit*) |
-| `0x10` · `0x11` · `0x12` | Direcciones I2C de tracción, dirección y brazo |
+| `0x10` · `0x11` · `0x12` | Direcciones I2C de tracción, dirección y brazo (solo v2) |
+| ESP32-A · ESP32-B | Microcontroladores de tracción y de servos (v3) |
 
-### Consistencia con las especificaciones
+### Consistencia con las especificaciones (v2)
 
-Revisado contra la [tabla de métricas]({{ '/01-especificaciones/' | relative_url }}). **La v2 arregla unas cosas y deja otras igual**, y las que siguen abiertas se dicen como tales:
+Para la v3, ver la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas). Revisado contra la [tabla de métricas]({{ '/01-especificaciones/' | relative_url }}). **La v2 arregla unas cosas y deja otras igual**, y las que siguen abiertas se dicen como tales:
 
 | Métrica | Qué pide | Qué trae la v2 | |
 |:--|:--|:--|:--|
@@ -147,7 +173,7 @@ Este diagrama todavía **no es interpretable sin la persona que lo dibujó**. Fa
 1. **Nomenclatura.** Ningún bloque tiene etiqueta. Sin nombres no se puede verificar contra la [tabla de métricas]({{ '/01-especificaciones/' | relative_url }}) ni contrastarlo con el diagrama eléctrico de la sección 1.
 2. **Leyenda de iconos.** Los iconos son genéricos (motor, rodamiento, eslabón, brazo, cuña). La correspondencia icono → pieza real es una suposición, no un dato.
 3. **Semántica de las líneas.** Definir qué representa una conexión: unión mecánica fija, articulación, transmisión de par o soporte estructural.
-4. **Correspondencia con la sección 1.** El diagrama eléctrico declara **6 motores DC**, **4 servos de dirección** y **3 servos de brazo**. Este diagrama muestra cadenas de bloques repetidas en dos agrupaciones simétricas; hay que confirmar si el conteo de actuadores coincide con esa arquitectura o si hay una discrepancia.
+4. **Correspondencia con la sección 1.** El diagrama eléctrico vigente (v3) declara **6 motores DC**, **4 servos de dirección** y **4 servos de brazo**. Este diagrama muestra cadenas de bloques repetidas en dos agrupaciones simétricas; hay que confirmar si el conteo de actuadores coincide con esa arquitectura o si hay una discrepancia.
 5. **Versión vectorial.** La sección 1 usa SVG (texto seleccionable, escala sin pérdida). Esta es una imagen rasterizada; conviene redibujarla en el mismo formato una vez que existan las etiquetas.
 
 {: .note }
