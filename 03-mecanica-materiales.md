@@ -21,7 +21,7 @@ Esta página documenta la **propuesta de materiales** para la suspensión y las 
 > **Las piezas impresas se hicieron en PLA**, porque era el filamento disponible en la universidad. El diseño y la comparación de la [sección 1](#uniones-y-rines-se-diseñaron-para-petg-se-imprimieron-en-pla) se pensaron para PETG; lo que cambia con el PLA está anotado ahí y en [Problemas encontrados y mejoras a futuro]({{ '/05-integracion-conclusiones/' | relative_url }}#problemas-encontrados-y-mejoras-a-futuro).
 
 {: .note }
-> **Estado: propuesta de diseño.** Las piezas, el ensamble, los planos y los cálculos de esta página salen de un modelo paramétrico, todavía **no de piezas fabricadas**. Las fotos, mediciones y resultados de prueba se agregan conforme se construya. Los renders se marcan como renders.
+> **Estado: en armado.** **Todas las piezas impresas ya están hechas** (en PLA) y los **ejes de acero ya están maquinados**. Los planos, masas y cálculos de esta página siguen saliendo del modelo paramétrico, no de mediciones de las piezas reales. Las fotos, mediciones y resultados de prueba se agregan conforme se arme. Los renders se marcan como renders.
 
 Contenido:
 - [1) Por qué estos materiales (B03)](#1-por-qué-estos-materiales-b03)
@@ -363,12 +363,12 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 
 | Pieza | Cantidad | Material | Estado |
 |:------|:--:|:---------|:-------|
-| Probeta de ajuste | 1 | PLA | Por imprimir (primera) |
-| Pivote | 4 | PLA | Por imprimir |
-| Terminal de eje | 2 | PLA | Por imprimir |
-| Terminal de motor | 6 | PLA | Por imprimir |
-| Rin | 6 | PLA | Por imprimir |
-| Medio molde | 2 | PLA | Por imprimir |
+| Probeta de ajuste | 1 | PLA | **Impreso** |
+| Pivote | 4 | PLA | **Impreso** |
+| Terminal de eje | 2 | PLA | **Impreso** |
+| Terminal de motor | 6 | PLA | **Impreso** |
+| Rin | 6 | PLA | **Impreso** |
+| Medio molde | 2 | PLA | **Impreso** |
 | Llanta | 6 | Ecoflex 00-20 | Por colar (después de P-6) |
 | Tubos | 8 tramos | Al 6063 | Por cortar |
 | Ejes de acero Ø8 mm | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
