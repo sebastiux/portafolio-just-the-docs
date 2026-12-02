@@ -60,7 +60,7 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 ### Bocetos y alternativas (B02 · B03)
 
 [![Boceto de concepto del rover]({{ '/assets/img/rover/mecanica/boceto-rover.png' | relative_url }})]({{ '/assets/img/rover/mecanica/boceto-rover.png' | relative_url }})
-**Figura 1:** Boceto de concepto con la propuesta de materiales: eslabones de tubo de aluminio, uniones y rines impresos en PLA, llantas de Ecoflex. La suspensión está a escala.
+**Figura 1:** Boceto de concepto inicial (versión 1 de la mecánica). El diseño final, con chasis de perfil 20×20, tubo de aluminio Ø18 y dirección en las 4 esquinas, está en [Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}#2-arquitectura-y-dimensiones-mecánicas-b05).
 
 La comparación de alternativas de materiales (eslabones, uniones y llantas), con su matriz de decisión, está en [Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}#1-por-qué-estos-materiales-b03).
 

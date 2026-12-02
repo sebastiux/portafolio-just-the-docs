@@ -385,7 +385,7 @@ Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | rela
 
 | # | Hallazgo | Por qué importa | Métrica |
 |:-:|:--|:--|:--:|
-| 1 | **El L298N no cumple la corriente del driver.** Da 2 A continuos y 3 A de pico por canal (catálogo), contra ≥5 A y ≥15 A pedidos. Además cae 2–3 V (catálogo), así que un motor de 12 V recibe 9–10 V | El motor 30:1 bloqueado pide 5.5 A (catálogo), casi el triple de lo que da el L298N. Estimado: el L298N limita la pendiente a **~11°** (ver [sección 10](#10-motor-301-contra-las-métricas-de-tracción)) | 28, 29 ❌, 13 ❌ |
+| 1 | **El L298N no cumple la corriente del driver.** Da 2 A continuos y 3 A de pico por canal (catálogo), contra ≥5 A y ≥15 A pedidos. Además cae 2–3 V (catálogo), así que un motor de 12 V recibe 9–10 V | El motor 30:1 bloqueado pide 5.5 A (catálogo), casi el triple de lo que da el L298N. Estimado: el L298N limita la pendiente a **~12.5°** (ver [sección 10](#10-motor-301-contra-las-métricas-de-tracción)) | 28, 29 ❌, 13 ❌ |
 | 2 | **Se quitó el brazo** | Las necesidades 5 (sujetar rocas), 6 (almacenar y depositar) y 7 (tablero) quedan **sin cubrir**, con todas las métricas de los bloques D y E. La misión se reduce a navegación y registro | 30–58 ❌ (fuera de alcance) |
 | 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: al subir un escalón, la rueda del centro no empuja y el bogie depende solo de la trasera; la prueba de obstáculo (métrica 15) lo confirma o lo descarta. Además esa rueda necesita un eje loco | 21 ⚠️, 15 ❓ |
 | 4 | **No hay fusible** | Un LiPo 3S en corto entrega cientos de amperes: un cable de 14–16 AWG pelado o un tornillo suelto en el bloque de distribución se calienta hasta prender el aislante. Es el riesgo de seguridad más alto del rover (necesidad 12) | 12 ❌ |
@@ -413,26 +413,26 @@ Datos de la [ficha de Pololu](https://www.pololu.com/product/4752/specs) del 37D
 
 | Métrica | Pide | Con el 30:1 | |
 |:--|:--|:--|:--:|
-| 17 · Velocidad de traslado | ≥0.30 m/s | 2.63 m/s sin carga (330 rpm con rueda de 152 mm). Sobra; se limita por PWM | ✅ |
+| 17 · Velocidad de traslado | ≥0.30 m/s | 2.42 m/s sin carga (330 rpm con rueda de 140 mm). Sobra; se limita por PWM | ✅ |
 | 18 · Par nominal por rueda (4WD) | ≥2.2 N·m | ≤0.98 N·m continuos | ❌ |
 | 19 · Par de bloqueo por motor | ≥6.5 N·m | 1.37 N·m | ❌ |
 | 20 · Velocidad con carga | 38–60 rpm | 330 rpm sin carga: **~5.5 veces** más rápido | ❌ |
 | 27 · Resolución de encoder | ≥200 pulsos por vuelta | 480 (canal A, flancos de subida) | ✅ |
 
-**Estimación de pendiente.** Supuestos: masa de **12.5 kg** (la de las especificaciones; es una **estimación**: el rover sigue en armado y se espera que pese menos), peso repartido igual entre las 4 ruedas motrices, sin resistencia a la rodadura y modelo lineal del motor a 12 V.
+**Estimación de pendiente.** Supuestos: masa de **12.5 kg** (la de las especificaciones; es una **estimación**: el rover sigue en armado y se espera que pese menos), rueda de **140 mm** (el diseño nuevo), peso repartido igual entre las 4 ruedas motrices, sin resistencia a la rodadura y modelo lineal del motor a 12 V.
 
 | Límite | Par por rueda | Pendiente máxima |
 |:--|:--|:--|
-| Para subir 30° (métrica 13) se necesitan | 1.17 N·m (85 % del bloqueo, ~4.7 A por motor) | — |
-| Carga continua recomendada por Pololu | 0.98 N·m | ~25° |
-| Corriente continua del L298N (2 A) | 0.47 N·m | **~11°** |
+| Para subir 30° (métrica 13) se necesitan | 1.07 N·m (78 % del bloqueo, ~4.4 A por motor) | — |
+| Carga continua recomendada por Pololu | 0.98 N·m | ~27° |
+| Corriente continua del L298N (2 A) | 0.47 N·m | **~12.5°** |
 
 Como la masa real todavía no se conoce, esta es la misma cuenta al revés: **masa máxima** con la que el rover subiría cada pendiente.
 
-| Límite | 30° (métrica 13) | 20° | 11° |
+| Límite | 30° (métrica 13) | 20° | 12° |
 |:--|:--:|:--:|:--:|
-| Corriente continua del L298N (2 A) | ≤5.0 kg | ≤7.3 kg | ≤13.1 kg |
-| Carga continua recomendada por Pololu | ≤10.5 kg | ≤15.4 kg | — |
+| Corriente continua del L298N (2 A) | ≤5.4 kg | ≤7.9 kg | ≤13.0 kg |
+| Carga continua recomendada por Pololu | ≤11.4 kg | ≤16.7 kg | — |
 
 Con 12.5 kg, el rover **no sube la pendiente de 30°**, y el cuello de botella es el L298N antes que el motor. La relación de velocidades (330 contra 60 rpm) sugiere una reducción del orden de **165:1** para cumplir las métricas 19 y 20. Es una estimación: hay que confirmarla con la masa real del rover y la ficha del motor que se elija.
 

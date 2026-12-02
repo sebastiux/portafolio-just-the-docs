@@ -1,0 +1,325 @@
+{
+ "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP).",
+ "parts": [
+  {
+   "name": "Rin (PLA)",
+   "file": "rines-A.stl",
+   "color": "#1D4ED8",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    95,
+    0
+   ]
+  },
+  {
+   "name": "Rin (PLA)",
+   "file": "rines-B.stl",
+   "color": "#1D4ED8",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -95,
+    0
+   ]
+  },
+  {
+   "name": "Motor Pololu 37D (referencia)",
+   "file": "motores-A.stl",
+   "color": "#6B7280",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "name": "Motor Pololu 37D (referencia)",
+   "file": "motores-B.stl",
+   "color": "#6B7280",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "name": "Pieza impresa (PLA)",
+   "file": "impresas-A.stl",
+   "color": "#E00034",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "name": "Pieza impresa (PLA)",
+   "file": "impresas-B.stl",
+   "color": "#E00034",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "name": "Servo de dirección (referencia)",
+   "file": "servos-A.stl",
+   "color": "#111827",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "name": "Servo de dirección (referencia)",
+   "file": "servos-B.stl",
+   "color": "#111827",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "name": "Eje de acero",
+   "file": "ejes-A.stl",
+   "color": "#475569",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "name": "Eje de acero",
+   "file": "ejes-B.stl",
+   "color": "#475569",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "name": "Perfil 20×20 de aluminio",
+   "file": "perfiles-0.stl",
+   "color": "#94A3B8",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Placa lateral (acrílico)",
+   "file": "placas-0.stl",
+   "color": "#E2E8F0",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Tubo de aluminio Ø18 × 1",
+   "file": "tubos-A.stl",
+   "color": "#CBD5E1",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "name": "Tubo de aluminio Ø18 × 1",
+   "file": "tubos-B.stl",
+   "color": "#CBD5E1",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "name": "Llanta (Ecoflex)",
+   "file": "llantas-A.stl",
+   "color": "#1F2937",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    120,
+    0
+   ]
+  },
+  {
+   "name": "Llanta (Ecoflex)",
+   "file": "llantas-B.stl",
+   "color": "#1F2937",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "explode": [
+    0,
+    -120,
+    0
+   ]
+  }
+ ]
+}
