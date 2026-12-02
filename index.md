@@ -45,14 +45,14 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 | Subsistema | Función | Componentes principales |
 |:-----------|:--------|:------------------------|
 | **Visión y control** | Recibe los comandos del operador y transmite el video. | Raspberry Pi 5 (maestro, UART a las 2 ESP32), cámara, enlace Wi-Fi |
-| **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32-A en la tarjeta de tracción, 2 L298N, 4 motores Pololu 37D 12 V con encoder en las ruedas de esquina (las 2 del centro sin motor), suspensión balancín-bogie |
+| **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32-A en la tarjeta de tracción, 2 L298N, 4 motores Pololu 37D 30:1 de 12 V con encoder en las ruedas de esquina (las 2 del centro sin motor), suspensión balancín-bogie |
 | **Dirección** | Orienta las ruedas de esquina. | ESP32-B en la tarjeta de servos, 4 servos de 6 V |
-| **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh, fusible de 15 A, VBAT directo a los L298N, BEC de 6 V para servos y step-down de 5 V para la lógica |
+| **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh sin fusible, VBAT directo a los L298N, BEC de 6 V para servos y step-down de 5 V para la lógica |
 
 ### Alcance y supuestos
 
 - Proyecto **100 % teledirigido** (Raspberry Pi + control Xbox + enlace Wi-Fi).
-- **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre navegación, video y registro; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
+- **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre navegación, video y registro, sin sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
 - Se asume una envolvente de **100 cm por lado** y **10 rocas** por misión, según el análisis del reglamento (ver [supuestos]({{ '/01-especificaciones/' | relative_url }}#4-supuestos-y-contradicciones-detectadas-en-el-reglamento)).
 - Faltan por definir con los asesores: presupuesto techo, costo objetivo por subsistema, proveedores y método de verificación de cada métrica.
 

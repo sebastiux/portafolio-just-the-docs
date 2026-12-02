@@ -27,7 +27,7 @@ La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El
 - **2 ESP32** en vez de 3: **A** (tracción: 2 L298N, **4 motores Pololu 37D en las esquinas**, 4 encoders) y **B** (4 servos de dirección y medición de batería).
 - **Las ruedas del centro van sin motor** y **el brazo se quitó** por restricciones de tiempo (2-dic-2026). Las tarjetas no cambian: sus salidas para el L298N #2 y los servos del brazo quedan sin usar.
 - **Enlace UART punto a punto** (UART2 y UART4 de la Pi) en vez del bus I2C.
-- Potencia: LiPo 3S → **fusible de 15 A** → bloque de distribución → L298N a 12 V directos, **un step-down de 5 V · 5 A** y **un BEC de 6 V · ≥10 A**.
+- Potencia: LiPo 3S → bloque de distribución, **sin fusible** → L298N a 12 V directos, **un step-down de 5 V · 5 A** y **un BEC de 6 V · ≥10 A**.
 
 | | Versión 2 | Versión 3 (tarjetas) |
 |:--|:--|:--|
@@ -38,11 +38,12 @@ La v3 sale de las **tarjetas de tracción y servos** (rev. 2.2, 25-nov-2026). El
 | Servos | 4 MG996R + 5 del brazo con par declarado | **4 servos de dirección** a 6 V (Power HD 1501MG) |
 | Brazo | 5 servos y sensores | **Se quitó** |
 | Rieles | VBAT, BEC A, BEC B, buck 5.1 V | VBAT, **un BEC 6 V**, step-down 5 V |
-| Fusible | 30 A | **15 A** |
-| Paro de emergencia, interruptor y sensores | Sí | **No aparecen** en las tarjetas (pendiente de confirmar) |
+| Fusible | 30 A | **No hay** |
+| Paro de emergencia, interruptor y sensores | Sí | **No hay** (decisión del equipo) |
+| Motores | — | Pololu 37D **30:1**: 330 rpm, 1.37 N·m de bloqueo (catálogo) |
 
 {: .warning }
-> La v3 **empeora** las métricas 28 y 29 (driver), deja **fuera de alcance** las necesidades 5, 6 y 7 (no hay brazo) y deja sin respaldo de hardware el paro seguro. Están detalladas en la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas).
+> La v3 **empeora** las métricas 28 y 29 (driver), deja **fuera de alcance** las necesidades 5, 6 y 7 (no hay brazo), deja el rover **sin fusible ni paro de emergencia**, y con el motor 30:1 no cumple las métricas 18, 19 y 20 de tracción. Están detalladas en la [revisión crítica de las tarjetas]({{ '/04-electronica-software/' | relative_url }}#9-revisión-crítica-de-las-tarjetas).
 
 ### Versión 2 (anterior)
 

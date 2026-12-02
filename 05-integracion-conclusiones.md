@@ -26,7 +26,7 @@ Contenido:
 |:---------|:-----------------|
 | Suspensión ↔ cuerpo | Un eje M8 por lado, a través del pivote del balancín con 2 rodamientos 608 |
 | Motor ↔ suspensión | Abrazadera Ø37 del terminal de motor; la rueda se monta en la flecha con prisionero M3. Solo en las 4 ruedas de esquina |
-| Rueda del centro ↔ suspensión | **Pendiente:** va sin motor y necesita un eje loco con rodamiento en lugar del motor dentro de la abrazadera |
+| Rueda del centro ↔ suspensión | Sin motor: gira sobre un **eje de acero Ø8 mm** maquinado en el taller ([Mecánica, sección 8]({{ '/03-mecanica-materiales/' | relative_url }}#ejes-de-acero)). **Pendiente:** cómo se sujeta el eje a la abrazadera y cómo entra en el rin, que tiene barreno en D de 6 mm para la flecha del motor |
 | Cables de motor ↔ cuerpo | **Por dentro de los tubos**: entran por la abrazadera, cruzan las uniones por su canal central y salen por el ojal de cada pivote con un bucle flojo |
 | Servos de dirección ↔ suspensión | Pendiente del diseño de la esquina con dirección (ver conclusiones) |
 | Batería ↔ cuerpo | Al centro del cuerpo, sobre el eje de los pivotes, para no cargar más un lado que otro |
@@ -53,13 +53,13 @@ El orden de integración va **de abajo hacia arriba**, para que cada paso tenga 
 | Obstáculo | Escalón de 8 cm | Lo libra sin perder contacto de las 6 ruedas | 15 |
 | Recolección | Aproximar, tomar y guardar una roca. **Fuera de alcance: sin brazo** | ≤45 s por roca | 66 |
 | Tablero | 2 interruptores + 2 botones. **Fuera de alcance: sin brazo** | ≤300 s | 68 |
-| Paro | Paro de emergencia durante traslado (**pendiente:** el paro no aparece en las tarjetas rev. 2.2) | Se detiene; la telemetría sigue | 64 |
+| Paro | Desconectar el enlace Wi-Fi o UART durante traslado (**no hay paro de emergencia**: se prueba el failsafe) | Se detiene en <500 ms | 6 |
 
 ---
 
 ## 4) Prueba funcional completa (B28)
 
-Con el alcance actual (sin brazo), la prueba completa es la parte de **navegación** de la misión, con video y registro, dentro de los **≤600 s** de la métrica 67. Recolección, almacenamiento, descarga y tablero quedan fuera. Se registran la corriente y el voltaje de toda la misión (con instrumento externo, porque el INA219 no está en las tarjetas rev. 2.2). Se documenta con video y con la hoja de tiempos por etapa.
+Con el alcance actual (sin brazo), la prueba completa es la parte de **navegación** de la misión, con video y registro, dentro de los **≤600 s** de la métrica 67. Recolección, almacenamiento, descarga y tablero quedan fuera. Se registran la corriente y el voltaje de toda la misión (con instrumento externo, porque no hay sensores). Se documenta con video y con la hoja de tiempos por etapa.
 
 ---
 
@@ -87,7 +87,9 @@ Llantas: **Ecoflex 00-20** contra **Ecoflex 00-50 o Dragon Skin 10**, con el mis
 4. **El Ecoflex 00-20 puede ser demasiado blando** para los tacos. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
 5. **Falta la esquina con dirección.** La tarjeta de servos tiene 4 salidas de dirección (J31–J34); los terminales de motor de esta propuesta son fijos. El siguiente diseño es un terminal con un eje vertical y el servo de dirección, que se acopla al mismo casquillo de 30 mm.
 6. **El alcance se redujo:** sin brazo y con 4 ruedas motrices de 6. La misión queda en navegación, video y registro; con las ruedas del centro sin motor, la prueba de obstáculo de 8 cm es la que más riesgo tiene.
-7. **Comprar con cuidado:** el anuncio del tubo marcaba **últimas 2 unidades** y se necesitan 5 barras.
+7. **La tracción no da para 30°.** Con el motor 30:1 y el L298N, la pendiente máxima estimada es de ~11° ([Electrónica, sección 10]({{ '/04-electronica-software/' | relative_url }}#10-motor-301-contra-las-métricas-de-tracción)). Es el riesgo principal de la misión que queda.
+8. **Sin fusible ni paro de emergencia,** la seguridad depende del cableado y de un firmware que falta escribir.
+9. **Comprar con cuidado:** el anuncio del tubo marcaba **últimas 2 unidades** y se necesitan 5 barras.
 
 ---
 
