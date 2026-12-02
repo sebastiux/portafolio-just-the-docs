@@ -342,7 +342,7 @@ Se maquinaron en el **torno del taller de mecánica** a partir de una barra de a
 | Largo | 2 | 50 mm | 8 mm | **Pivote del bogie** (unión balancín–bogie, el punto naranja de la figura 1), uno por lado. Gira en los 2 rodamientos 608 del pivote |
 
 {: .note }
-> El eje de 50 mm **sustituye al tornillo M8 × 90** que el diseño original ponía en el pivote del bogie. Como el eje es liso, no lleva tuerca: **falta documentar cómo se retiene a lo largo** (por ejemplo, con anillos de retención, prisioneros o el apriete del terminal) y comprobar que 50 mm alcanzan para el pivote, la oreja del terminal de eje y el separador de 10 mm, que juntos ocupaban un tornillo de 90 mm. El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
+> El eje de 50 mm **sustituye al tornillo M8 × 90** del diseño original y **se elimina el separador de 10 mm**. El eje **solo se coloca**: no lleva tuerca, anillo de retención ni prisionero, porque el proyecto se movió a un **prototipo** y no a un producto final. Lo que lo mantiene en su lugar es el ajuste con los rodamientos 608 y las piezas que lo rodean. **Riesgo:** con la vibración puede desplazarse hacia afuera; se revisa en la prueba P-9. El rin de la rueda del centro tenía un barreno en D de 6 mm para la flecha del motor; con eje de 8 mm lo que lo soporta es el rodamiento.
 
 ### Registro de fabricación por pieza
 
@@ -413,6 +413,7 @@ Cada prueba está ligada a una métrica de las [especificaciones]({{ '/01-especi
 | P-6 | Curado sobre PETG | 10 g de Ecoflex sobre recorte de PETG | Cura completo, sin zona pegajosa | — |
 | P-7 | Obstáculo | Un lado de la suspensión cruza un escalón de 8 cm | Las 3 ruedas siguen en contacto con el suelo | 15 |
 | P-8 | Pendiente y vuelco | Rover completo en rampa de 30° y luego inclinación lateral | Sube sin patinar; no vuelca antes de 40° | 13, 14 |
+| P-9 | Ejes sin retención | Marcar la posición de los 4 ejes de acero, recorrer 5 m de terreno emulado y cruzar el escalón de P-7 | Ningún eje se desplaza más de 2 mm; si se mueve, se agrega un anillo de retención o un prisionero | 15 |
 
 ---
 

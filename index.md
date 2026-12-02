@@ -52,6 +52,7 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 ### Alcance y supuestos
 
 - Proyecto **100 % teledirigido** (Raspberry Pi + control Xbox + enlace Wi-Fi).
+- **Prototipo, no producto final:** varias uniones van sin retención ni protecciones (por ejemplo, los ejes de acero solo se colocan). Lo que no se cierra en esta versión queda marcado como pendiente o riesgo en cada página.
 - **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre la navegación a la vista del operador, sin cámara, sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
 - Se asume una envolvente de **100 cm por lado** y **10 rocas** por misión, según el análisis del reglamento (ver [supuestos]({{ '/01-especificaciones/' | relative_url }}#4-supuestos-y-contradicciones-detectadas-en-el-reglamento)).
 - Faltan por definir con los asesores: presupuesto techo, costo objetivo por subsistema, proveedores y método de verificación de cada métrica.
