@@ -71,13 +71,13 @@ El diseño eligió **PETG** sobre PLA por estas razones:
 
 | Opción | A favor | En contra |
 |:-------|:--------|:----------|
-| **Ecoflex 00-20 colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen** | Muy blando (dureza Shore 00-20): los tacos pueden doblarse bajo carga. No se adhiere al PLA, así que la llanta se **traba mecánicamente** |
+| **Ecoflex 00-20 colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen** | Muy blando (dureza Shore 00-20): los tacos pueden doblarse bajo carga. No se adhiere al PLA: con el rin nuevo, liso, la llanta solo queda sujeta por los biseles de las caras ([riesgo](#rin-llanta-y-molde)) |
 | Llanta impresa en TPU | Una sola pieza, sin molde | Menos agarre; tiempos de impresión largos |
 | Rueda rígida impresa con tacos | La más ligera y barata | Poco agarre en superficies lisas; no amortigua |
 | Llanta comercial de hule | Probada | Diámetros y bujes que no coinciden con el motor; tacos fijos |
 
 {: .warning }
-> **Riesgo identificado: dureza.** Shore 00-20 es un silicón muy blando, pensado para piel y prótesis. Con ≈2 kg por rueda (12.5 kg entre 6), los tacos de 8 mm pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50** o **Dragon Skin 10**), que usa **el mismo molde** y el mismo procedimiento.
+> **Riesgo identificado: dureza.** Shore 00-20 es un silicón muy blando, pensado para piel y prótesis. Con ≈2 kg por rueda (12.5 kg entre 6), los tacos pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50** o **Dragon Skin 10**), que usa **el mismo molde** y el mismo procedimiento.
 
 ---
 
@@ -95,9 +95,9 @@ La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas. Según el
 
 | Cota (un lado) | Valor | Métrica relacionada |
 |:---------------|:------|:--------------------|
-| Diámetro de rueda con tacos | **152 mm** | 22 · diámetro ≥13 cm (ideal ≥16) ✅ |
-| Ancho de banda de rodadura | **64 mm** | 23 · ≥40 mm (ideal ≥60) ✅ |
-| Altura de taco (*grouser*) | **8 mm**, 16 tacos | 24 · ≥6 mm (ideal ≥10) ✅ |
+| Diámetro de rueda con tacos | **140 mm** (rueda nueva; la anterior medía 152 mm) | 22 · diámetro ≥13 cm (ideal ≥16) ✅ |
+| Ancho de banda de rodadura | **50 mm** | 23 · ≥40 mm (ideal ≥60) ✅ |
+| Altura de taco (*grouser*) | **3 mm**, 72 tacos | 24 · ≥6 mm (ideal ≥10) ❌ |
 | Distancia entre ejes, delantera a trasera | **533 mm** | 11 · envolvente ≤100 cm ✅ |
 | Largo total de la suspensión | **685 mm** | 11 · envolvente ≤100 cm ✅ |
 | Altura del pivote del balancín | **300 mm** sobre el suelo | Libra el obstáculo de la métrica 15 (≥8 cm) por geometría |
@@ -158,29 +158,32 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 
 ### Rin, llanta y molde
 
+La rueda **cambió de diseño** respecto al modelo paramétrico: el equipo hizo un rin y un molde nuevos en Inventor. Las medidas de abajo salen de cortar sus STL capa por capa.
+
 <div class="stl-grid">
   <figure>
-    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin.stl' | relative_url }}" data-color="#1D4ED8"></div>
-    <figcaption><strong>Rin (PLA)</strong>: flecha de 6 mm en D + prisionero M3 · <a href="{{ '/assets/stl/rover/rueda/rin.stl' | relative_url }}" download>STL</a></figcaption>
+    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin-v2.stl' | relative_url }}" data-color="#1D4ED8"></div>
+    <figcaption><strong>Rin (PLA)</strong>: Ø100 × 50 mm, barreno de Ø8 · <a href="{{ '/assets/stl/rover/rueda/rin-v2.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
   <figure>
-    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/llanta-ecoflex.stl' | relative_url }}" data-color="#1F2937"></div>
-    <figcaption><strong>Llanta (Ecoflex 00-20)</strong>: referencia, no se imprime · <a href="{{ '/assets/stl/rover/rueda/llanta-ecoflex.stl' | relative_url }}" download>STL</a></figcaption>
-  </figure>
-  <figure>
-    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" data-color="#F59E0B"></div>
-    <figcaption><strong>Medio molde (PLA), diseño anterior</strong>: se imprimen 2 iguales · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-mitad.stl' | relative_url }}" download>STL</a></figcaption>
+    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/molde-llanta-v2.stl' | relative_url }}" data-color="#F59E0B"></div>
+    <figcaption><strong>Molde (PLA)</strong>: una sola pieza, Ø150 × 60 mm, 72 costillas · <a href="{{ '/assets/stl/rover/rueda/molde-llanta-v2.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
 </div>
 
-**Cómo se traba la llanta.** El silicón de platino **no se pega al PLA**, así que la unión es mecánica:
+| Pieza | Medidas |
+|:--|:--|
+| **Rin** | Cilindro de **Ø100 × 50 mm** con un bisel de 2 mm en cada cara que sube a Ø104. Un lado lleva un disco de 25 mm de espesor con **6 ventanas** y **barreno central de Ø8 mm** (sin prisionero); el otro lado queda abierto, con boca de Ø80 que se cierra en cono hacia el disco |
+| **Molde** | Vaso de **una sola pieza**, Ø150 × 60 mm, con piso de 10 mm. La cavidad mide **Ø140 × 50 mm** y lleva **72 costillas** de 3 mm de fondo y 2.9 mm de ancho (una cada 5°). Al centro del piso, un **anillo de Ø80 × 10 mm** con chaflán centra el rin por su boca |
+| **Llanta que resulta** | **Ø140 × 50 mm**, de 17 a 20 mm de espesor de Ecoflex, con **72 tacos de 3 mm** de alto. ≈346 cm³ y **≈370 g** de Ecoflex por llanta |
 
-- **16 costillas** de 4 × 4 mm a lo largo del núcleo del rin transmiten el par: la llanta no puede girar sobre el rin.
-- Las **pestañas** de Ø130 mm a cada lado quedan envueltas por el silicón y evitan que la llanta se salga de lado.
+**Congruencia rin–molde:** el rin de 50 mm apoyado en el piso queda **al ras** del borde del molde (cavidad de 50 mm), y el anillo centra el rin. Encajan, con un detalle: el anillo mide **Ø80.0** y la boca del rin **Ø80.0**, **sin holgura**. En PLA impreso puede no entrar; si no entra, se lija el anillo o se reimprime con 0.3–0.5 mm menos de diámetro.
+
 {: .warning }
-> **Pendiente: el diseño del molde cambió.** El visor y el STL de arriba son del **diseño anterior**; el STL nuevo se publica aquí cuando el equipo lo tenga. Lo que se describe abajo sobre el molde puede no aplicar al diseño nuevo.
+> **Riesgo: la llanta puede girar sobre el rin.** El silicón de platino **no se pega al PLA**, y el rin nuevo es **liso por fuera**: no tiene las costillas que traía el diseño anterior para transmitir el par. Solo los biseles de 2 mm de las caras sujetan la llanta, y solo de lado. Con el par del motor, la llanta puede patinar sobre el rin. Antes de colar las 6, conviene probar una rueda con el motor bloqueado (prueba P-4b) y, si patina, rayar o ranurar la cara exterior del rin.
 
-- El **molde** (diseño anterior) usa el propio rin como núcleo: el rin se apoya en el piso del molde, se cierran las dos mitades con 4 tornillos M4 y se vierte por arriba. Las dos mitades son idénticas (simetría de 180°), así que se imprime **una sola pieza dos veces**, y el mismo molde sirve para las 6 llantas.
+- El **molde** usa el propio rin como núcleo: el rin entra con la boca hacia abajo sobre el anillo central, y el Ecoflex se vierte por arriba en el espacio entre el rin y la pared con costillas. El mismo molde sirve para las 6 llantas.
+- **Barreno de Ø8 mm:** coincide con el eje de acero de las ruedas del centro. La flecha del motor es de **6 mm en D**, así que las ruedas con motor necesitan un adaptador de 6 en D a 8 mm, y el rin no trae prisionero.
 
 ### Archivos editables y de fabricación
 
@@ -198,7 +201,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 
 <div class="stl-viewer stl-viewer--tall" data-assembly="{{ '/assets/stl/rover/ensamble/suspension-lado.json' | relative_url }}" data-base="{{ '/assets/stl/rover/ensamble/' | relative_url }}"></div>
 
-**Figura 2:** Un lado de la suspensión, interactivo: balancín (rojo), bogie (ámbar), tubos de aluminio, motores de referencia, rines y llantas. Usa **Separar piezas** para la vista explosionada. El otro lado es el espejo.
+**Figura 2:** Un lado de la suspensión, interactivo: balancín (rojo), bogie (ámbar), tubos de aluminio, motores de referencia, rines y llantas. Usa **Separar piezas** para la vista explosionada. El otro lado es el espejo. El visor usa el **rin y la llanta del diseño anterior**.
 
 [![Render isométrico del ensamble de un lado de la suspensión]({{ '/assets/img/rover/mecanica/ensamble-iso.png' | relative_url }})]({{ '/assets/img/rover/mecanica/ensamble-iso.png' | relative_url }})
 **Figura 3:** Render isométrico del ensamble (modelo, no foto).
@@ -220,8 +223,8 @@ Cada plano muestra el **corte por el plano medio** de la pieza (donde se ven el 
   <figure><a href="{{ '/assets/img/rover/mecanica/plano-pivote.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-pivote.png' | relative_url }}" alt="Plano del pivote" loading="lazy"></a><figcaption><strong>Pivote</strong></figcaption></figure>
   <figure><a href="{{ '/assets/img/rover/mecanica/plano-terminal-eje.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-terminal-eje.png' | relative_url }}" alt="Plano del terminal de eje" loading="lazy"></a><figcaption><strong>Terminal de eje</strong></figcaption></figure>
   <figure><a href="{{ '/assets/img/rover/mecanica/plano-terminal-motor.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-terminal-motor.png' | relative_url }}" alt="Plano del terminal de motor" loading="lazy"></a><figcaption><strong>Terminal de motor</strong></figcaption></figure>
-  <figure><a href="{{ '/assets/img/rover/mecanica/plano-rin.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-rin.png' | relative_url }}" alt="Plano del rin" loading="lazy"></a><figcaption><strong>Rin</strong></figcaption></figure>
-  <figure><a href="{{ '/assets/img/rover/mecanica/plano-llanta-ecoflex.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-llanta-ecoflex.png' | relative_url }}" alt="Plano de la llanta" loading="lazy"></a><figcaption><strong>Llanta</strong></figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/mecanica/plano-rin.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-rin.png' | relative_url }}" alt="Plano del rin" loading="lazy"></a><figcaption><strong>Rin</strong> (diseño anterior; el actual está en la sección 3)</figcaption></figure>
+  <figure><a href="{{ '/assets/img/rover/mecanica/plano-llanta-ecoflex.png' | relative_url }}"><img src="{{ '/assets/img/rover/mecanica/plano-llanta-ecoflex.png' | relative_url }}" alt="Plano de la llanta" loading="lazy"></a><figcaption><strong>Llanta</strong> (diseño anterior)</figcaption></figure>
 </div>
 
 **Corte de los tubos.** Los tramos se cortan a escuadra, se les quita la rebaba por dentro y por fuera (por dentro pasan cables) y se barrenan con **broca de 4.2 mm** usando la propia unión impresa como **plantilla de barrenado**, a 17.5 mm del extremo (la mitad de la profundidad del casquillo).
@@ -269,8 +272,8 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Material | Uso | Cantidad | Precio unitario | Subtotal |
 |:---------|:----|:--|--:|--:|
 | Tubo redondo Al 6063, OD 30 × ID 27 mm, 300 mm | Eslabones | **5 barras** | $378.49 MXN | **$1,892.45 MXN** |
-| Filamento PLA (el que había en la universidad) | Uniones y rines | ≤1.9 kg de pieza; ≈2.5 kg con soportes, purgas y la probeta | Por cotizar | |
-| Ecoflex 00-20 (A + B) | Llantas | ≈1.26 kg de mezcla para 6 llantas; **≈1.4 kg** con 10 % de merma | Por cotizar | |
+| Filamento PLA (el que había en la universidad) | Uniones, rines y molde | ≤2.6 kg de pieza; ≈2.5 kg con soportes, purgas y la probeta | Por cotizar | |
+| Ecoflex 00-20 (A + B) | Llantas | ≈2.22 kg de mezcla para 6 llantas; **≈2.45 kg** con 10 % de merma | Por cotizar | |
 | Desmoldante (por ejemplo, Ease Release 200) | Molde | 1 | Por cotizar | |
 
 **De dónde salen las 5 barras.** Por lado se necesitan 300 + 115 + 150 + 150 mm. Una barra entera va a la pata delantera; otra da 150 + 115 mm; y una tercera da las dos patas de 150 que sobran de los dos lados. Sobran 2 × 35 mm.
@@ -285,8 +288,8 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Pivote (balancín y bogie) | `pivote.stl` | 4 | 101.1 g | 404 g |
 | Terminal de eje | `terminal-eje.stl` | 2 | 42.2 g | 84 g |
 | Terminal de motor | `terminal-motor.stl` | 6 | 56.7 g | 340 g |
-| Rin | `rin.stl` | 6 | 170.0 g | 1 020 g |
-| Medio molde de llanta (diseño anterior; el nuevo está pendiente) | `molde-llanta-mitad.stl` | 2 | 264.6 g | 529 g |
+| Rin (diseño nuevo) | `rin-v2.stl` | 6 | 290.0 g | 1 740 g |
+| Molde de llanta (una pieza) | `molde-llanta-v2.stl` | 1 | 402.4 g | 402 g |
 | Probeta de ajuste | `probeta-ajuste.stl` | 1 | 13.9 g | 14 g |
 | Codo 90° / unión T (marco del cuerpo) | `codo-90.stl` / `union-t.stl` | Según el diseño del cuerpo | 84.6 / 108.1 g | |
 
@@ -296,22 +299,21 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 |:-----------|:----|:--:|
 | Tornillo M4 × 45 + tuerca M4 | Uno por casquillo (8 en pivotes, 2 en terminales de eje, 6 en terminales de motor) | 16 |
 | Tornillo M3 × 16 + tuerca M3 | Cierre de las abrazaderas de motor | 12 |
-| Prisionero M3 × 6 | Rin a flecha del motor | 6 |
+| Adaptador de flecha 6 mm en D a 8 mm | Rin a flecha del motor (el rin nuevo tiene barreno de Ø8 y no lleva prisionero) | 4 (por definir) |
 | Rodamiento 608 (8 × 22 × 7 mm) | Pivotes | 8 |
 | Tornillo M8 × 80 + tuerca de seguridad + rondanas | Eje balancín–cuerpo | 2 |
 | Eje de acero Ø8 × 50 mm, maquinado (ver [Ejes de acero](#ejes-de-acero)) | Eje balancín–bogie (sustituye al tornillo M8 × 90 del diseño original) | 2 |
-| Tornillo M4 × 20 + tuerca | Cierre del molde | 4 |
 
 ### Presupuesto de masa
 
 | Grupo | Masa |
 |:------|-----:|
 | Tubos cortados (1 430 mm en total) | 0.52 kg |
-| PLA de suspensión y rines (techo, 100 % sólido) | 1.85 kg |
-| Llantas de Ecoflex | 1.26 kg |
-| **Suspensión + ruedas, sin motores ni tornillería** | **≤3.63 kg** |
+| PLA de suspensión y rines (techo, 100 % sólido) | 2.57 kg |
+| Llantas de Ecoflex | 2.22 kg |
+| **Suspensión + ruedas, sin motores ni tornillería** | **≤5.31 kg** |
 
-Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas son lo que más pesa de esta propuesta: **380 g cada una**. Si el presupuesto de masa no cierra, lo primero es aligerar el rin (menos relleno, más ventanas) y adelgazar la banda de la llanta.
+Contra el objetivo de **<12 kg** del rover completo (métrica 12), las ruedas son lo que más pesa: con el diseño nuevo, **≈660 g cada una** (290 g de rin, como techo al 100 % sólido, y 370 g de llanta), casi el doble que las de 380 g del diseño anterior. Sube porque la llanta es más gruesa (17 a 20 mm de Ecoflex). Si el presupuesto de masa no cierra, lo primero es aligerar el rin (menos relleno, más ventanas) y adelgazar la banda de la llanta.
 
 ---
 
@@ -335,12 +337,12 @@ Se imprimió en **PLA** porque era el filamento disponible en la universidad (el
 
 ### Colado de las llantas (Ecoflex 00-20)
 
-1. **Preparar el molde.** Aplicar desmoldante en el interior de las dos mitades. **No** aplicarlo en el rin: ahí se busca agarre.
-2. **Armar.** Apoyar el rin en el piso del molde, cerrar las dos mitades alrededor y apretar los 4 tornillos M4. Sellar la línea de partición con plastilina si hay rendija.
+1. **Preparar el molde.** Aplicar desmoldante en la pared con costillas y en el piso. **No** aplicarlo en el rin: ahí se busca agarre.
+2. **Armar.** Meter el rin con la boca de Ø80 hacia abajo sobre el anillo central, hasta que apoye en el piso. Su cara superior queda al ras del borde del molde. Si el anillo no entra (no tiene holgura), lijarlo.
 3. **Mezclar.** Partes **A y B en proporción 1:1 por volumen**, revolviendo raspando paredes y fondo del recipiente. Si hay cámara de vacío, desgasificar.
-4. **Verter** en un hilo delgado desde un solo punto, para que el aire salga por delante del silicón, hasta llenar la cara superior.
+4. **Verter** en un hilo delgado desde un solo punto del anillo entre el rin y la pared, para que el aire salga por delante del silicón, hasta el borde. Son ≈350 cm³ por llanta.
 5. **Curar** a temperatura ambiente sin mover el molde. El tiempo de trabajo y de curado se toman de la **ficha técnica del lote** (en el orden de 30 minutos de trabajo y 4 horas de curado para el 00-20).
-6. **Desmoldar** abriendo las dos mitades. Recortar la rebaba de la línea de partición.
+6. **Desmoldar** jalando el rin hacia arriba: el molde es de una pieza, y el Ecoflex estira lo suficiente para salir de las 72 costillas. Recortar la rebaba del borde.
 
 {: .note }
 > **Inhibición del curado.** Los silicones de platino pueden **no curar** al contacto con azufre, estaño, látex y algunos plásticos. Antes de colar la primera llanta, se hace una **prueba de 10 g** sobre un recorte impreso con el mismo PLA (prueba P-6). Tampoco se usan guantes de látex: nitrilo.
@@ -370,8 +372,8 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Pivote | 4 | PLA | **Impreso** |
 | Terminal de eje | 2 | PLA | **Impreso** |
 | Terminal de motor | 6 | PLA | **Impreso**, sin cambios: 4 llevan motor y 2 sostienen el eje de la rueda del centro |
-| Rin | 6 | PLA | **Impreso** |
-| Medio molde | 2 | PLA | **Pendiente:** el diseño del molde cambió; falta el STL nuevo |
+| Rin (diseño nuevo, `rin-v2.stl`) | 6 | PLA | **Impreso** |
+| Molde (una pieza, `molde-llanta-v2.stl`) | 1 | PLA | **Impreso** |
 | Llanta | 6 | Ecoflex 00-20 | Por colar, con el molde nuevo (después de P-6) |
 | Tubos | 8 tramos | Al 6063 | **Cortados** |
 | Ejes de acero Ø8 mm | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
@@ -426,6 +428,7 @@ Cada prueba está ligada a una métrica de las [especificaciones]({{ '/01-especi
 | P-3 | Flexión de una pata | Pata delantera empotrada, carga lateral de 4.2 kg (≈41 N) en la punta | Deflexión ≤2 mm y sin deformación permanente | 13, 14 |
 | P-4 | Par en la abrazadera | Rueda bloqueada, motor a par de bloqueo durante 3 s | El motor no gira dentro de la abrazadera | 19 |
 | P-5 | Tacos de Ecoflex | Rueda cargada con 2.1 kg rodando sobre arena | Los tacos no se doblan por completo; la rueda avanza sin patinar en 30° | 13, 24, 25 |
+| P-4b | Llanta contra rin | Rueda colada con el motor bloqueado; aplicar el par a mano con una llave en la flecha | La llanta no gira sobre el rin | 18 |
 | P-6 | Curado sobre PLA | 10 g de Ecoflex sobre recorte de PLA | Cura completo, sin zona pegajosa | — |
 | P-7 | Obstáculo | Un lado de la suspensión cruza un escalón de 8 cm | Las 3 ruedas siguen en contacto con el suelo | 15 |
 | P-8 | Pendiente y vuelco | Rover completo en rampa de 30° y luego inclinación lateral | Sube sin patinar; no vuelca antes de 40° | 13, 14 |
