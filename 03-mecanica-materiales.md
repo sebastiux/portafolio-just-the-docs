@@ -16,7 +16,7 @@ Esta página documenta la mecánica del rover **como está en el ensamble final 
 | Eslabones de la suspensión | **Tubo redondo de aluminio Ø18 × 1 mm** (Ø16 interior) | Corte a medida |
 | Uniones, soportes de motor y de servo, rines y molde | **PLA** | Impresión 3D (FDM) |
 | Ejes de los pivotes y de la rueda del centro | **Acero**, barra de Ø10 rebajada a Ø8 | Torno |
-| Llantas | **Ecoflex 00-20** (silicón de curado platino, Smooth-On) | Colado sobre el rin dentro de un molde impreso |
+| Llantas | **Ecoflex 00-35 FAST** (silicón de curado platino, Smooth-On), elegido por su curado rápido para el prototipo | Colado sobre el rin dentro de un molde impreso |
 
 {: .note }
 > **Estado: en armado.** Las piezas impresas, los tubos y los ejes **ya están hechos**; las llantas están **por colar**. Las cotas y masas de esta página salen del STEP del equipo, no de mediciones de las piezas reales. Las fotos, mediciones y resultados de prueba se agregan conforme se arme. Los renders se marcan como renders.
@@ -66,17 +66,17 @@ El diseño eligió **PETG** sobre PLA por estas razones:
 
 **Lo que se hizo:** las piezas se imprimieron en **PLA**, porque era el filamento disponible en la universidad. En consecuencia, las tres razones son ahora **riesgos**: no dejar el rover al sol ni pegado a un motor caliente, revisar grietas en uniones y soportes después de cada prueba y vigilar que los rodamientos 608 no se aflojen en su asiento. Ver [Problemas encontrados y mejoras a futuro]({{ '/05-integracion-conclusiones/' | relative_url }}#problemas-encontrados-y-mejoras-a-futuro).
 
-### Llantas: Ecoflex 00-20
+### Llantas: Ecoflex 00-35 FAST
 
 | Opción | A favor | En contra |
 |:-------|:--------|:----------|
-| **Ecoflex 00-20 colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen** | Muy blando (dureza Shore 00-20): los tacos pueden doblarse bajo carga. No se adhiere al PLA, y el rin es liso: la llanta solo queda sujeta por los biseles de las caras ([riesgo](#rin-llanta-y-molde)) |
+| **Ecoflex 00-35 FAST colado sobre el rin** | Máximo agarre en arena y roca; se cuela en la forma exacta del molde, con tacos incluidos; mezcla sencilla **1A:1B por volumen**; **cura en ≈5 min**, así que se cuelan las 6 llantas en una sesión | Blando (dureza Shore 00-35): los tacos pueden doblarse bajo carga. No se adhiere al PLA, y el rin es liso: la llanta solo queda sujeta por los biseles de las caras ([riesgo](#rin-llanta-y-molde)) |
 | Llanta impresa en TPU | Una sola pieza, sin molde | Menos agarre; tiempos de impresión largos |
 | Rueda rígida impresa con tacos | La más ligera y barata | Poco agarre en superficies lisas; no amortigua |
 | Llanta comercial de hule | Probada | Diámetros y bujes que no coinciden con el motor; tacos fijos |
 
 {: .warning }
-> **Riesgo identificado: dureza.** Shore 00-20 es un silicón muy blando, pensado para piel y prótesis. Los tacos pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50** o **Dragon Skin 10**), que usa **el mismo molde**.
+> **Riesgo identificado: dureza.** Shore 00-35 es un silicón blando, de la misma familia que se usa para piel y prótesis. Los tacos de 3 mm pueden doblarse en lugar de clavarse en la arena. La prueba **P-5** ([sección 11](#11-pruebas-mecánicas-b12)) decide si se queda o si se cambia por un silicón más duro de la misma familia (por ejemplo **Ecoflex 00-50** o **Dragon Skin 10**), que usa **el mismo molde**.
 
 ---
 
@@ -203,7 +203,7 @@ Arrastra para girar, rueda para acercar. Cada visor tiene su enlace de descarga.
 | **Rin** (2 variantes) | Cilindro de **Ø100 × 50 mm** con un bisel de 2 mm en cada cara que sube a Ø104. Un lado lleva un disco de 25 mm con **6 ventanas** y el barreno central; el otro queda abierto, con boca de Ø80 que se cierra en cono. **Esquinas (4):** barreno en **D de 6.0 × 5.5 mm**. **Centro (2):** barreno de **Ø8 mm** |
 | **Molde** | Vaso de **una sola pieza**, Ø150 × 60 mm, con piso de 10 mm. Cavidad de **Ø140 × 50 mm** con **72 costillas** de 3 mm de fondo y 2.9 mm de ancho (una cada 5°). Al centro del piso, un **anillo de Ø80 × 10 mm** con chaflán centra el rin por su boca |
 | **Soporte de la rueda del centro** | 24 mm de espesor, **alojamiento pasado de Ø22 mm** para un rodamiento 608 y una oreja a 45° que se une, con la unión tubo–soporte, al extremo inferior del tubo del bogie. ≈20 g de PLA |
-| **Llanta que resulta** | **Ø140 × 50 mm**, de 17 a 20 mm de espesor de Ecoflex, con **72 tacos de 3 mm**. ≈346 cm³ y **≈370 g** de Ecoflex por llanta |
+| **Llanta que resulta** | **Ø140 × 50 mm**, de 17 a 20 mm de espesor de Ecoflex, con **72 tacos de 3 mm**. **≈345 cm³** y **≈370 g** de Ecoflex por llanta ([volumen a preparar](#volumen-de-ecoflex)) |
 
 **Congruencia:**
 
@@ -283,7 +283,7 @@ Para el **rover completo**, contada en el STEP (los dos lados). Las masas de las
 | MDF | Tapa del chasis | 1 (**no viene en el STEP**; medidas por documentar) |
 | Tubo de aluminio Ø18 × 1 mm | Eslabones y postes de dirección | 4 × 100 mm, 2 × 192 mm, 2 × 125 mm y 4 × 50 mm (1.23 m) |
 | Filamento PLA (el que había en la universidad) | Uniones, soportes, rines y molde | ≈2.6 kg de pieza (techo) |
-| Ecoflex 00-20 (A + B) | Llantas | ≈2.22 kg de mezcla para 6 llantas; **≈2.45 kg** con 10 % de merma |
+| Ecoflex 00-35 FAST (A + B) | Llantas | **≈2.3 L** de mezcla con 10 % de merma (≈1.15 L de A y ≈1.15 L de B), ≈2.45 kg; ver [volumen de Ecoflex](#volumen-de-ecoflex) |
 | Desmoldante (por ejemplo, Ease Release 200) | Molde | 1 |
 
 ### Piezas impresas
@@ -356,13 +356,26 @@ Se imprimió en **PLA** porque era el filamento disponible en la universidad (el
 
 Los tramos se cortan a escuadra y se les quita la rebaba por dentro y por fuera (por dentro pasan cables). Cortes en la [lista de materiales](#material-y-cortes).
 
-### Colado de las llantas (Ecoflex 00-20)
+### Volumen de Ecoflex
+
+El volumen de una llanta es el hueco entre la pared con costillas del molde y el rin: área anular de **6 928 mm²** (Ø140 con costillas, menos el rin de Ø100) por **50 mm** de alto, menos los biseles del rin (≈1 cm³).
+
+| | Por llanta | 6 llantas | 6 llantas + 10 % de merma |
+|:--|--:|--:|--:|
+| **Volumen de mezcla** | **≈345 cm³** | **≈2.07 L** | **≈2.3 L** |
+| Parte A (1:1 por volumen) | ≈173 cm³ | ≈1.04 L | **≈1.15 L** |
+| Parte B (1:1 por volumen) | ≈173 cm³ | ≈1.04 L | **≈1.15 L** |
+| Masa (densidad 1.07 g/cm³, según la [ficha de Smooth-On](https://www.smooth-on.com/products/ecoflex-00-35/)) | ≈370 g | ≈2.22 kg | ≈2.45 kg |
+
+La merma de 10 % cubre lo que se queda en el vaso y en el palito de mezclar. Con el curado rápido conviene **mezclar una llanta a la vez** (≈175 cm³ de A y ≈175 cm³ de B), no todo junto: la mezcla se gelifica antes de alcanzar a verter varias.
+
+### Colado de las llantas (Ecoflex 00-35 FAST)
 
 1. **Preparar el molde.** Aplicar desmoldante en la pared con costillas y en el piso. **No** aplicarlo en el rin: ahí se busca agarre.
 2. **Armar.** Meter el rin con la boca de Ø80 hacia abajo sobre el anillo central, hasta que apoye en el piso. Su cara superior queda al ras del borde del molde. Si el anillo no entra (no tiene holgura), lijarlo.
-3. **Mezclar.** Partes **A y B en proporción 1:1 por volumen**, revolviendo raspando paredes y fondo del recipiente. Si hay cámara de vacío, desgasificar.
-4. **Verter** en un hilo delgado desde un solo punto del anillo entre el rin y la pared, para que el aire salga por delante del silicón, hasta el borde. Son ≈350 cm³ por llanta.
-5. **Curar** a temperatura ambiente sin mover el molde. El tiempo de trabajo y de curado se toman de la **ficha técnica del lote** (en el orden de 30 minutos de trabajo y 4 horas de curado para el 00-20).
+3. **Mezclar una llanta a la vez:** ≈175 cm³ de A y ≈175 cm³ de B (1:1 por volumen), **90 s** raspando paredes y fondo del vaso. No da tiempo de desgasificar al vacío.
+4. **Verter de inmediato** en un hilo delgado desde un solo punto del anillo entre el rin y la pared, para que el aire salga por delante del silicón, hasta el borde. Son ≈345 cm³ por llanta. El tiempo de trabajo es de **≈2.5 min** a 23 °C, y menos si hace calor.
+5. **Curar** sin mover el molde: **≈5 min** a temperatura ambiente, según la [ficha de Smooth-On](https://www.smooth-on.com/products/ecoflex-00-35/). No curar por debajo de 18 °C.
 6. **Desmoldar** jalando el rin hacia arriba: el molde es de una pieza, y el Ecoflex estira lo suficiente para salir de las 72 costillas. Recortar la rebaba del borde.
 
 {: .note }
@@ -394,7 +407,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Molde | 1 | PLA | **Impreso** |
 | Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados** |
 | Ejes de acero Ø8 | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
-| Llantas | 6 | Ecoflex 00-20 | **Por colar** (después de P-6) |
+| Llantas | 6 | Ecoflex 00-35 FAST | **Por colar** (después de P-6) |
 | Chasis de perfil 20×20, placas laterales y tapa | 12 + 2 + 1 | Aluminio, acrílico y MDF | Por documentar |
 
 ---
