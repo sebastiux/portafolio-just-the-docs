@@ -25,7 +25,7 @@ Contenido:
 | Interfaz | Cómo se resuelve |
 |:---------|:-----------------|
 | Suspensión ↔ cuerpo | Un eje M8 por lado, a través del pivote del balancín con 2 rodamientos 608 |
-| Motor ↔ suspensión | Abrazadera Ø37 del terminal de motor; la rueda se monta en la flecha con prisionero M3. Solo en las 4 ruedas de esquina |
+| Motor ↔ rueda | La flecha de 6 mm en D entra directo en el barreno en D del rin de esquina (16 mm de 25), sin prisionero. Solo en las 4 ruedas de esquina |
 | Rueda del centro ↔ suspensión | Sin motor: un **rodamiento 608** va a presión en un soporte impreso (Ø22 mm) y la rueda gira con él sobre un **eje de acero Ø8 × 35 mm** maquinado en el taller ([Mecánica, sección 8]({{ '/03-mecanica-materiales/' | relative_url }}#ejes-de-acero)). Un eje de Ø8 × 50 mm forma parte de la suspensión, un punto antes de esa rueda |
 | Cables de motor ↔ cuerpo | **Por dentro de los tubos**: entran por la abrazadera, cruzan las uniones por su canal central y salen por el ojal de cada pivote con un bucle flojo |
 | Servos de dirección ↔ suspensión | Pendiente del diseño de la esquina con dirección (ver conclusiones) |

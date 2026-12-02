@@ -162,8 +162,12 @@ La rueda **cambió de diseño** respecto al modelo paramétrico: el equipo hizo 
 
 <div class="stl-grid">
   <figure>
-    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin-v2.stl' | relative_url }}" data-color="#1D4ED8"></div>
-    <figcaption><strong>Rin (PLA)</strong>: Ø100 × 50 mm, barreno de Ø8 · <a href="{{ '/assets/stl/rover/rueda/rin-v2.stl' | relative_url }}" download>STL</a></figcaption>
+    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin-esquina.stl' | relative_url }}" data-color="#1D4ED8"></div>
+    <figcaption><strong>Rin de esquina (PLA)</strong>: Ø100 × 50 mm, barreno en D de 6 mm para la flecha del motor · <a href="{{ '/assets/stl/rover/rueda/rin-esquina.stl' | relative_url }}" download>STL</a></figcaption>
+  </figure>
+  <figure>
+    <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/rin-centro.stl' | relative_url }}" data-color="#3B82F6"></div>
+    <figcaption><strong>Rin del centro (PLA)</strong>: igual, con barreno de Ø8 para el eje de acero · <a href="{{ '/assets/stl/rover/rueda/rin-centro.stl' | relative_url }}" download>STL</a></figcaption>
   </figure>
   <figure>
     <div class="stl-viewer" data-stl="{{ '/assets/stl/rover/rueda/molde-llanta-v2.stl' | relative_url }}" data-color="#F59E0B"></div>
@@ -177,7 +181,7 @@ La rueda **cambió de diseño** respecto al modelo paramétrico: el equipo hizo 
 
 | Pieza | Medidas |
 |:--|:--|
-| **Rin** | Cilindro de **Ø100 × 50 mm** con un bisel de 2 mm en cada cara que sube a Ø104. Un lado lleva un disco de 25 mm de espesor con **6 ventanas** y **barreno central de Ø8 mm** (sin prisionero); el otro lado queda abierto, con boca de Ø80 que se cierra en cono hacia el disco |
+| **Rin** (2 variantes) | Cilindro de **Ø100 × 50 mm** con un bisel de 2 mm en cada cara que sube a Ø104. Un lado lleva un disco de 25 mm de espesor con **6 ventanas** y el barreno central; el otro lado queda abierto, con boca de Ø80 que se cierra en cono hacia el disco. **Esquinas (4):** barreno en **D de 6.0 × 5.5 mm**, la flecha del Pololu entra directo, sin prisionero. **Centro (2):** barreno de **Ø8 mm** para el eje de acero |
 | **Molde** | Vaso de **una sola pieza**, Ø150 × 60 mm, con piso de 10 mm. La cavidad mide **Ø140 × 50 mm** y lleva **72 costillas** de 3 mm de fondo y 2.9 mm de ancho (una cada 5°). Al centro del piso, un **anillo de Ø80 × 10 mm** con chaflán centra el rin por su boca |
 | **Soporte de la rueda del centro** (`Parte_RIn` en Inventor) | Pieza de 24 mm de espesor con un **alojamiento pasado de Ø22 mm** para un rodamiento 608, y una oreja a 45° que la une a la suspensión. ≈16 cm³, **≈20 g** de PLA |
 | **Llanta que resulta** | **Ø140 × 50 mm**, de 17 a 20 mm de espesor de Ecoflex, con **72 tacos de 3 mm** de alto. ≈346 cm³ y **≈370 g** de Ecoflex por llanta |
@@ -189,7 +193,7 @@ La rueda **cambió de diseño** respecto al modelo paramétrico: el equipo hizo 
 
 - El **molde** usa el propio rin como núcleo: el rin entra con la boca hacia abajo sobre el anillo central, y el Ecoflex se vierte por arriba en el espacio entre el rin y la pared con costillas. El mismo molde sirve para las 6 llantas.
 - **Rueda del centro:** el rodamiento 608 va a presión en el soporte (Ø22 contra Ø22 del 608), el eje de acero de 8 × 35 mm pasa por el rodamiento y entra en el barreno de Ø8 del rin. Las medidas son congruentes. El alojamiento es pasado, sin tope: el rodamiento se sostiene solo por el ajuste. Con 24 mm de soporte, al eje de 35 mm le quedan unos 11 mm dentro del disco del rin, que mide 25 mm.
-- **Barreno de Ø8 mm:** coincide con el eje de acero de las ruedas del centro. La flecha del motor es de **6 mm en D**, así que las ruedas con motor necesitan un adaptador de 6 en D a 8 mm, y el rin no trae prisionero.
+- **Ruedas con motor:** en el ensamble, la flecha de 6 mm en D del Pololu entra **16 mm** en el disco de 25 mm del rin de esquina. Las medidas coinciden, sin holgura (6.0 contra 6.0): si no entra, se repasa el barreno. Nada sujeta el rin a lo largo de la flecha más que el ajuste.
 
 ### Archivos editables y de fabricación
 
@@ -294,7 +298,8 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 | Pivote (balancín y bogie) | `pivote.stl` | 4 | 101.1 g | 404 g |
 | Terminal de eje | `terminal-eje.stl` | 2 | 42.2 g | 84 g |
 | Terminal de motor | `terminal-motor.stl` | 6 | 56.7 g | 340 g |
-| Rin (diseño nuevo) | `rin-v2.stl` | 6 | 290.0 g | 1 740 g |
+| Rin de esquina | `rin-esquina.stl` | 4 | 290.7 g | 1 163 g |
+| Rin del centro | `rin-centro.stl` | 2 | 290.0 g | 580 g |
 | Molde de llanta (una pieza) | `molde-llanta-v2.stl` | 1 | 402.4 g | 402 g |
 | Soporte de la rueda del centro | `soporte-rueda-centro.stl` | 2 | 20.2 g | 40 g |
 | Probeta de ajuste | `probeta-ajuste.stl` | 1 | 13.9 g | 14 g |
@@ -306,7 +311,6 @@ Para la suspensión y las ruedas del **rover completo** (dos lados). Las masas d
 |:-----------|:----|:--:|
 | Tornillo M4 × 45 + tuerca M4 | Uno por casquillo (8 en pivotes, 2 en terminales de eje, 6 en terminales de motor) | 16 |
 | Tornillo M3 × 16 + tuerca M3 | Cierre de las abrazaderas de motor | 12 |
-| Adaptador de flecha 6 mm en D a 8 mm | Rin a flecha del motor (el rin nuevo tiene barreno de Ø8 y no lleva prisionero) | 4 (por definir) |
 | Rodamiento 608 (8 × 22 × 7 mm) | Pivotes (8) y ruedas del centro (2) | 10 |
 | Tornillo M8 × 80 + tuerca de seguridad + rondanas | Eje balancín–cuerpo | 2 |
 | Eje de acero Ø8 × 50 mm, maquinado (ver [Ejes de acero](#ejes-de-acero)) | Eje balancín–bogie (sustituye al tornillo M8 × 90 del diseño original) | 2 |
@@ -378,8 +382,8 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Probeta de ajuste | 1 | PLA | **Impreso** |
 | Pivote | 4 | PLA | **Impreso** |
 | Terminal de eje | 2 | PLA | **Impreso** |
-| Terminal de motor | 6 | PLA | **Impreso**, sin cambios: 4 llevan motor y 2 sostienen el eje de la rueda del centro |
-| Rin (diseño nuevo, `rin-v2.stl`) | 6 | PLA | **Impreso** |
+| Terminal de motor | 6 | PLA | **Impreso**. En la rueda del centro no va: ahí solo va el soporte de la rueda del centro |
+| Rin de esquina (`rin-esquina.stl`) y del centro (`rin-centro.stl`) | 4 + 2 | PLA | **Impreso** |
 | Molde (una pieza, `molde-llanta-v2.stl`) | 1 | PLA | **Impreso** |
 | Soporte de la rueda del centro (`soporte-rueda-centro.stl`) | 2 | PLA | **Impreso** y montado |
 | Llanta | 6 | Ecoflex 00-20 | Por colar, con el molde nuevo (después de P-6) |
