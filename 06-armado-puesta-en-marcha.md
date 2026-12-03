@@ -72,6 +72,9 @@ Todo se mete por el lado de las piezas y se suelda por el lado del cobre. El ord
 
 **Figura 1:** Los 9 pasos de soldadura. En cada imagen, lo que toca soldar va a color y lo ya soldado, atenuado. [PDF con los 9 pasos]({{ '/assets/rover/electronica/guias/guia_pasos.pdf' | relative_url }}) · [todo en una hoja]({{ '/assets/rover/electronica/guias/guia_soldadura.pdf' | relative_url }}) · [vista del cobre real]({{ '/assets/rover/electronica/guias/guia_cobre.pdf' | relative_url }}).
 
+{: .warning }
+> **R9 y R10 (20k) sí se sueldan**, aunque los encoders de M3 y M4 no se usen. Son la mitad baja de sus divisores y fijan en 0 V los GPIO34 y GPIO35 de la ESP32-A, que no tienen resistencia interna; el firmware deja activa su interrupción, así que sin ellas quedan flotando y el ruido genera pulsos falsos. Lo que sí se puede omitir de esos dos canales es **R3, R4, C13 y C14** ([detalle en Electrónica]({{ '/04-electronica-software/' | relative_url }}#qué-no-se-monta-con-el-alcance-actual)).
+
 <div class="stl-grid">
   <figure><a href="{{ '/assets/img/rover/armado/lista_materiales.png' | relative_url }}"><img src="{{ '/assets/img/rover/armado/lista_materiales.png' | relative_url }}" alt="Lista de materiales" loading="lazy"></a>
     <figcaption><strong>Lista de materiales</strong> de las dos tarjetas</figcaption></figure>
