@@ -144,7 +144,7 @@ La tarjeta **no cambia**, así que se puede fabricar tal cual. Con 4 motores y s
 | Tarjeta | Se puede omitir | Por qué |
 |:--|:--|:--|
 | Tracción | Borna J42 (2 KF350 de 3 vías) | Era del L298N #2, ruedas del centro |
-| Tracción | R3, R9, C13 y R4, R10, C14 | Divisores y filtros de los encoders de M3 y M4 |
+| Tracción | R3, C13 y R4, C14 | Mitad alta de los divisores y filtros de los encoders de M3 y M4. **R9 y R10 (20k a GND) sí se sueldan:** fijan en 0 V los GPIO34 y GPIO35, que no tienen resistencia interna, y el firmware deja activa su interrupción; sin ellas quedan flotando y el ruido genera pulsos falsos |
 | Servos | Headers J35–J38 (4 × 1x3) | Eran los servos del brazo |
 
 Fuera de las tarjetas también bajan las cantidades: **2 L298N** (no 3), **4 motores** (no 6), **4 servos** (no 8), **12 puntas Dupont** (8 para IN1–IN4 y 4 para los 2 cables en Y de EN) y 12 hilos de 22 AWG entre bornas y L298N.
@@ -320,7 +320,8 @@ Hojas generadas desde los mismos archivos de KiCad que las tarjetas, para armar 
 | E-1 | Rieles | Medir cada riel en vacío y con su carga, con fuente limitada en corriente | Step-down 5.0 V ±0.25; BEC 6 V; VBAT ≥9.9 V |
 | E-2 | Arranque seguro | L298N alimentados, ESP32-A sin firmware o en reset | Pin 1 (EN) de cada borna a ~0 V: ningún motor se mueve |
 | E-3 | Enlace UART | Desde la Pi, eco con cada ESP32 por `/dev/ttyAMA2` y `/dev/ttyAMA4` | Las dos responden; 0 tramas perdidas en 1 min |
-| E-4 | Failsafe | Desconectar el cable UART con los motores girando | Motores parados en <500 ms (métrica 6) |
+| E-4 | Failsafe por UART | Desconectar el cable UART con los motores girando | Motores parados en <500 ms (métrica 6) |
+| E-4b | Failsafe por Wi-Fi | Apagar el Wi-Fi del celular con los motores girando (ruedas al aire) | Motores parados en <500 ms (métrica 6). Con el código actual se esperan ≈0.7 s |
 | E-5 | Medición de batería | Fuente variable en J2 de 9.9 a 12.6 V | Lectura de la ESP32-B dentro de ±0.2 V del multímetro |
 | E-6 | Consumo | Ciclo de misión medido con pinza amperimétrica o multímetro en serie | Corriente por motor ≤2 A (límite continuo del L298N); total registrado para el presupuesto |
 | E-7 | Servos | Los 4 servos de dirección moviéndose a la vez | El BEC no cae de 5.5 V; la ESP32-B no se reinicia |
@@ -336,7 +337,7 @@ Hojas generadas desde los mismos archivos de KiCad que las tarjetas, para armar 
 |:------|:------------|:----------------|
 | **Operador** | Celular Android (o la laptop) | Joystick, paro, pruebas de arranque y telemetría. Se conecta al Wi-Fi que crea la propia Raspberry. No hay video |
 | **Maestro** | Raspberry Pi 5 | Punto de acceso Wi-Fi `Rover` (10.42.0.1). `rover_server.py` recibe órdenes por WebSocket, las traduce a tramas UART y publica el estado 5 veces por segundo. También sirve el control como página web |
-| **ESP32-A** | Tarjeta de tracción | Control de velocidad en lazo cerrado de cada rueda (encoder → PI → PWM del L298N), `MOTOR_EN`, detección de rueda bloqueada y **failsafe** de 300 ms |
+| **ESP32-A** | Tarjeta de tracción | Control de velocidad en lazo cerrado de cada rueda (encoder → PI → PWM del L298N), `MOTOR_EN`, detección de rueda bloqueada (PWM ≥35 % sin pulsos durante 0.6 s) y **failsafe** de 300 ms |
 | **ESP32-B** | Tarjeta de servos | Servos de dirección y lectura de `VBAT_SENSE` |
 
 ```mermaid
@@ -367,9 +368,9 @@ Líneas de texto a 115200 baudios, con suma de verificación opcional (`*HH`, XO
 | ESP32-A | `EN 1` · `EN 0` | Habilita o deshabilita los L298N (`MOTOR_EN`) |
 | ESP32-A | `V r1..r6` | **Velocidad en lazo cerrado**, rpm de rueda por canal (±270) |
 | ESP32-A | `M p1..p6` | Lazo abierto, −1000 a 1000 (para diagnóstico) |
-| ESP32-A | `STOP` · `?` | Frena · pide telemetría (`T` cuentas, pulsos/s y banderas) |
-| ESP32-B | `S n us` · `A n grados` | Servo `n` por ancho de pulso o por ángulo |
-| ESP32-B | `?` | Voltaje de batería (`B` en mV) |
+| ESP32-A | `STOP` · `?` | Rampa a 0 sin deshabilitar · pide telemetría. La ESP32-A además manda `T` (cuentas, pulsos/s y banderas) sola cada 50 ms |
+| ESP32-B | `S n us` · `A n grados` | Servo `n` por ancho de pulso (limitado a 800–2200 µs) o por ángulo (0–180° → 800–2200 µs) |
+| ESP32-B | `?` | Voltaje de batería (`B` en mV y bandera de batería baja, <9.9 V). También lo manda sola cada 200 ms |
 
 ### Control de velocidad de las ruedas
 
@@ -386,7 +387,7 @@ El Pololu 37D 30:1 con encoder de 64 CPR, leyendo solo el flanco de subida del c
 
 ## 6) Diagrama de flujo (B20)
 
-Lazo de cada ESP32, como quedó en el firmware. La regla de seguridad viene del diagrama v2 (300 ms sin comando → paro) y cumple la métrica 6 (<500 ms). Sin paro de emergencia, este failsafe es la **única** protección contra pérdida de enlace (E-4).
+Lazo de cada ESP32, como quedó en el firmware. La regla de seguridad viene del diagrama v2 (300 ms sin comando → paro). Sin paro de emergencia, este failsafe es la **única** protección contra pérdida de enlace (E-4).
 
 ```mermaid
 flowchart TD
@@ -403,7 +404,10 @@ flowchart TD
 
 **Figura 5:** Lazo de control de las ESP32.
 
-La cadena de seguridad tiene tres eslabones: la app manda la orden de manejo 10 veces por segundo; si deja de hacerlo, el servidor de la Pi deja de reenviarla a los 0.4 s; y a los 300 ms sin comando la ESP32-A baja `MOTOR_EN`. Si el último cliente se desconecta, la Pi frena de inmediato.
+La cadena de seguridad tiene tres eslabones: la app manda la orden de manejo 10 veces por segundo; si deja de hacerlo, el servidor de la Pi deja de reenviarla a los 0.4 s; y a los 300 ms sin comando la ESP32-A baja `MOTOR_EN`. Si el último cliente se desconecta de forma limpia, o se toca PARO, la Pi frena de inmediato.
+
+{: .warning }
+> **Métrica 6 (paro en <500 ms al perder el enlace):** se cumple si se corta el **UART** (la ESP32-A para a los 300 ms). Si se pierde el **Wi-Fi** sin que la app se desconecte limpio, el servidor sigue reenviando la última orden hasta 0.4 s y luego corren los 300 ms de la ESP32-A: el rover para en **≈0.7 s**, según el código, y **no cumple**. La corrección es de una línea en `rover_server.py`: que el servidor mande `STOP` y `EN 0` en cuanto la orden caduque, o bajar `DRIVE_TIMEOUT` a 0.15 s. Se comprueba con la prueba E-4b.
 
 ---
 
@@ -456,14 +460,17 @@ Desde la laptop se puede usar el panel `pc/control_tk.py` (flechas o WASD, espac
 |:---------|:-------|
 | B22 · Librerías | **ESP32:** Arduino-ESP32 con PlatformIO (`HardwareSerial`, LEDC para el PWM). **Pi:** Python 3 con `pyserial` y `websockets`; NetworkManager para el punto de acceso. **App:** React Native con Expo y TypeScript, exportada también a web. **Laptop:** Python con `tkinter` y `websockets` |
 | B23 · Funciones | Un módulo por subsistema: `motor_logic.h` (rampas, PI de velocidad, bloqueo), `rover_protocol.h` (tramas y suma de verificación), `rover_pins.h` (pines, cotejados con el esquemático), `rover_link.py` (enlace serie con cada ESP32) y `rover_server.py` (WebSocket, pruebas de arranque y simulador) |
-| B24 · Código | **Escrito.** Pruebas del firmware sobre el netlist de las tarjetas: 48 de 48 en tracción y 38 de 38 en servos, más 12 del control PI. Servidor y app probados contra el simulador. **Sin probar en el rover real** |
+| B24 · Código | **Escrito.** Pruebas del firmware sobre el netlist de las tarjetas: 48 de 48 en tracción y 38 de 38 en servos, más 12 del control PI (las volvimos a correr el 3-dic-2026 y pasan). Servidor y app probados contra el simulador. **Sin probar en el rover real** |
 
 | Descarga | Contenido |
 |:--|:--|
 | [rover-software.zip]({{ '/assets/rover/software/rover-software.zip' | relative_url }}) | Firmware de las 2 ESP32, programas de la Pi, app y panel de la laptop |
 | [esp32a_traccion.bin]({{ '/assets/rover/software/esp32a_traccion.bin' | relative_url }}) · [esp32b_servos.bin]({{ '/assets/rover/software/esp32b_servos.bin' | relative_url }}) | Imágenes listas para grabar con `esptool` en la dirección `0x1000` |
 
-Puesta en marcha de la Raspberry, una sola vez: `bash firmware/pi/instala_servidor.sh 'CLAVE'` crea la red `Rover` y deja el servidor como servicio que arranca al encender.
+Puesta en marcha de la Raspberry, una sola vez: activar los UART en `/boot/firmware/config.txt` ([sección 3](#cableado-entre-tarjetas-pi-y-módulos)) y correr `bash firmware/pi/instala_servidor.sh 'CLAVE'`, que crea la red `Rover` y deja el servidor como servicio que arranca al encender.
+
+{: .warning }
+> **Puerto de la ESP32-B.** En el código, el puerto por omisión de la ESP32-B es `/dev/ttyAMA0` (de una versión anterior de la tarjeta); en estas tarjetas va por **UART4**, `/dev/ttyAMA4`. El servicio que instala `instala_servidor.sh` ya fija `ROVER_ESPB_PORT=/dev/ttyAMA4`, pero si `rover_server.py` o `rover_link.py` se corren a mano hay que exportarlo antes: `export ROVER_ESPB_PORT=/dev/ttyAMA4`. Si no, la prueba Comunicación dirá que la ESP32-B no responde.
 
 ---
 
@@ -484,7 +491,7 @@ Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | rela
 | 9 | **IO1 (TX0) maneja `U4_IN3`** del L298N #1 | El log de arranque sale por ese pin. Es seguro mientras `MOTOR_EN` esté en LOW, pero el firmware **no puede usar `Serial` (UART0)** con los motores habilitados | — ⚠️ |
 | 10 | **Solo se lee el canal A** de cada encoder | Se mide velocidad, no sentido de giro; el sentido se toma del comando. Con la reducción 30:1 da 480 pulsos por vuelta de rueda (flancos de subida) | 27 ✅ |
 | 11 | **El motor 30:1 es rápido y de poco par** para un rover de 12.5 kg | Par de bloqueo de 1.37 N·m contra ≥6.5 N·m, y 330 rpm contra 38–60 rpm. Ver la [sección 10](#10-motor-301-contra-las-métricas-de-tracción) | 18, 19, 20 ❌ |
-| 12 | **El firmware está escrito pero sin probar en el rover** | Pasa sus pruebas en simulación; faltan E-3 a E-7 con el hardware y ajustar las ganancias del PI de velocidad. El failsafe es la única protección que queda | 6 ❓ |
+| 12 | **El firmware está escrito pero sin probar en el rover** | Pasa sus pruebas en simulación; faltan E-3 a E-7 con el hardware y ajustar las ganancias del PI de velocidad. El failsafe es la única protección que queda, y por Wi-Fi tarda ≈0.7 s ([sección 6](#6-diagrama-de-flujo-b20)) | 6 ❌ por Wi-Fi, ✅ por UART |
 
 ---
 
