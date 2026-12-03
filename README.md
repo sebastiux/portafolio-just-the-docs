@@ -1,141 +1,37 @@
-# Plantilla Just the Docs
+# Portafolio: Rover Lunar
 
-Esta es una **plantilla de documentación** basada en **Just the Docs** (Jekyll) para que tus alumnos puedan:
+Documentación del **Rover Lunar** del equipo de la clase de **Integración Mecatrónica, Otoño 2026**, publicada con [Just the Docs](https://just-the-docs.com/) (Jekyll) en GitHub Pages:
 
-- copiar un repositorio (Fork),
-- editar contenido en **Markdown**,
-- trabajar **en línea con GitHub Codespaces** (sin instalar nada),
-- publicar su sitio en **GitHub Pages**,
-- y mantener una estructura y estilos consistentes (logo/colores/footer).
+**https://sebastiux.github.io/portafolio-just-the-docs/**
 
----
+## Contenido del sitio
 
-## Requisitos
+| Página | Archivo | Qué documenta |
+|:--|:--|:--|
+| Proyecto y equipo | `index.md` | Problema, misión, arquitectura general y mapa de criterios |
+| Características técnicas y necesidades | `01-especificaciones.md` | 13 necesidades y 70 métricas |
+| Diagramas a bloques | `02-diagramas-a-bloques.md` | Diagrama eléctrico (v1, v2 y v3) y diagrama mecánico |
+| Mecánica y materiales | `03-mecanica-materiales.md` | Chasis, suspensión balancín-bogie, ruedas, BOM, fabricación y pruebas, a partir del STEP del equipo |
+| Electrónica y software | `04-electronica-software.md` | Tarjetas de tracción y servos (KiCad, rev. 2.2), pinout, BOM, pruebas y software |
+| Integración y conclusiones | `05-integracion-conclusiones.md` | Integración, pruebas de misión, versiones, conclusiones, problemas y mejoras |
+| Brazos robóticos | `brazos/` | Proyecto aparte del brazo robótico (impresión 3D, corte láser, electrónica) |
 
-- Cuenta de **GitHub** (gratuita).
-- Permiso para usar **GitHub Pages** y **Codespaces** (según tu cuenta/organización).
+## Dónde están los archivos
 
-> En este curso trabajamos **solo con GitHub Pages + Codespaces**. No es necesario instalar Ruby/Jekyll localmente.
+| Qué | Dónde |
+|:--|:--|
+| Imágenes | `assets/img/` |
+| STL de piezas y ensambles para los visores 3D | `assets/stl/` |
+| Ensamble del rover en STEP | `assets/rover/mecanica/Rover.stp` |
+| Proyectos KiCad, Gerbers y BOM de las tarjetas | `assets/rover/electronica/` |
+| Visor 3D (three.js) | `assets/js/stl-viewer.js` |
+| Estilos | `assets/css/custom.css` |
+| Scripts de la versión 1 de la mecánica (modelo paramétrico) | `tools/` |
 
----
+## Publicar cambios
 
-## Inicio rápido: Fork + Codespaces + GitHub Pages
+1. Editar los `*.md` o los archivos de `assets/` y subir el cambio a `main`.
+2. GitHub Pages compila y publica solo: el avance se ve en **Actions → pages build and deployment**.
+3. Si no se ven los cambios, recargar el navegador con `Ctrl + F5` (Windows) o `Cmd + Shift + R` (macOS).
 
-### 1) Copia el repositorio (Fork)
-
-1. Abre el repositorio base (el que te comparte el profesor).
-2. Clic en **Fork** → **Create fork**.
-3. Revisa que estés en tu repositorio (debe estar bajo tu usuario u organización).
-
----
-
-### 2) Abre el proyecto en Codespaces (sin instalar nada)
-
-En tu repositorio:
-
-1. Clic en **Code** → pestaña **Codespaces** → **Create codespace on main**.
-2. Espera a que cargue VS Code en el navegador.
-
----
-
-### 3) Configura la URL en `_config.yml` (obligatorio)
-
-Abre `_config.yml` y ajusta:
-
-```yml
-url: "https://TU_USUARIO.github.io"
-baseurl: "/TU_REPO"
-```
-
-Ejemplo:
-
-- Usuario: `ana-ibero`
-- Repo: `documentacion-equipo-3`
-
-```yml
-url: "https://ana-ibero.github.io"
-baseurl: "/documentacion-equipo-3"
-```
-
-> Si `baseurl` no coincide con el nombre del repo, los enlaces/estilos pueden fallar.
-
----
-
-### 4) Haz tu primer cambio y súbelo (Commit + Push)
-
-En Codespaces:
-
-1. Edita un archivo (por ejemplo `index.md`).
-2. Abre **Source Control** (ícono de rama).
-3. Escribe un mensaje y haz **Commit**.
-4. Haz **Sync Changes / Push**.
-
-Flujo esperado: **editar → commit → push → se ejecuta Actions → se publica Pages**.
-
----
-
-### 5) Activa GitHub Pages (solo una vez)
-
-En GitHub (en tu repositorio):
-
-1. **Settings** → **Pages**
-2. **Build and deployment**
-   - Source: **Deploy from a branch**
-   - Branch: `main`
-   - Folder: `/ (root)`
-3. Guarda.
-
-Tu URL quedará así:
-
-`https://TU_USUARIO.github.io/TU_REPO/`
-
----
-
-### 6) Verifica que ya se publicó (Actions)
-
-1. Ve a la pestaña **Actions**.
-2. Abre el workflow de Pages (por ejemplo “pages build and deployment”).
-3. Espera a que esté en **verde (success)**.
-4. Abre la URL desde **Settings → Pages**.
-
-Tip: si no ves cambios, fuerza recarga del navegador (hard refresh):
-- Windows: `Ctrl + F5`
-- macOS: `Cmd + Shift + R`
-
----
-
-## Dónde editar y dónde poner archivos
-
-- Contenido (páginas): archivos `*.md` en la raíz del repo.
-- Imágenes: `assets/img/`
-- PDFs u otros descargables: `assets/files/`
-- Videos MP4 (si los usas): `assets/videos/`
-
----
-
-## Contenido del mini-curso (dentro del sitio)
-
-- **Inicio**: `index.md`
-- **Tema 1 — Publicar en GitHub Pages**: `01-publicar-en-github-pages.md`
-- **Tema 2 — Estructura del repositorio**: `02-estructura-del-repo.md`
-- **Tema 3 — Escribir en Markdown**: `03-markdown.md`
-- **Tema 4 — Estilos y personalización visual**: `04-estilos.md`
-
----
-
-## Personalización rápida (logo/colores/footer)
-
-- Logo: `assets/img/logotipo.png`
-- Favicon: `assets/img/favicon.ico`
-- CSS: `assets/css/custom.css`
-- Head: `_includes/head_custom.html`
-- Footer: `_includes/footer_custom.html`
-
-> Recomendación para clase: conserva nombres y rutas, y solo reemplaza los archivos de imagen y los colores del CSS.
-
----
-
-## Licencia
-
-Define la licencia que usarás para el contenido (por ejemplo **MIT**, **CC BY 4.0**, etc.).  
-Este repositorio puede incluir ejemplos de licencia en el footer. Ajusta texto/enlaces según tu política del curso.
+La configuración del sitio (URL, `baseurl`, Mermaid, archivos excluidos) está en `_config.yml`.
