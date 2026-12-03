@@ -119,7 +119,7 @@ El STEP del equipo tiene algunas piezas movidas. Para el visor, el plano de conj
 | No vienen las llantas ni el eje de la rueda del centro | — | Se agregaron: llanta generada a partir del molde (Ø140 × 50 mm, 72 tacos de 3 mm) y eje Ø8 × 35 mm |
 | El eje del pivote del bogie mide 37 mm en el STEP; el que se maquinó mide **50 mm** | Dato del equipo | Se documenta el de 50 mm; el visor conserva el del STEP |
 
-Después de corregir, ninguna pieza queda suelta. El mayor traslape es de **3.9 mm**: el eje del pivote cruza el tubo de 192 mm porque **el tubo del STEP no tiene el barreno de Ø8** por donde pasa el eje (en la pieza real hay que barrenarlo). El resto queda en 2.3 mm o menos: los soportes sobre el motor y los pernos en las placas del pivote, que son ajustes a presión.
+Después de corregir, ninguna pieza queda suelta. El mayor traslape es de **3.9 mm**: el eje del pivote cruza el tubo de 192 mm porque **el tubo del STEP no tiene el barreno de Ø8** por donde pasa el eje. En la pieza real el barreno **sí está hecho**. El resto queda en 2.3 mm o menos: los soportes sobre el motor y los pernos en las placas del pivote, que son ajustes a presión.
 
 ---
 
@@ -405,7 +405,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Soporte de la rueda del centro | 2 | PLA | **Impreso** y montado |
 | Rin de esquina y del centro | 4 + 2 | PLA | **Impreso** |
 | Molde | 1 | PLA | **Impreso** |
-| Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados** |
+| Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados**; el de 192 mm, con barreno de Ø8 para el eje del pivote |
 | Ejes de acero Ø8 | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
 | Llantas | 6 | Ecoflex 00-35 FAST | **Por colar** (después de P-6) |
 | Chasis de perfil 20×20, placas laterales y tapa | 12 + 2 + 1 | Aluminio, acrílico y MDF | Por documentar |
@@ -420,7 +420,7 @@ Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta
 2. **Ruedas.** Colar la llanta sobre cada rin (sección 8) y dejar curar.
 3. **Módulos de esquina (2 por lado).** Montar el motor entre el soporte de abajo y el de arriba; fijar la unión tubo–soporte y el tubo vertical de 100 mm; arriba, el soporte del servo con su servo. Meter el rin de esquina en la flecha en D.
 4. **Rueda del centro.** Prensar el 608 en su soporte, unir el soporte al extremo del tubo de 192 mm con una unión tubo–soporte, pasar el eje de 35 mm y montar el rin del centro.
-5. **Bogie.** Barrenar a Ø8 el tubo de 192 mm en su punto medio (el STEP no trae ese barreno); prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
+5. **Bogie.** El tubo de 192 mm lleva un barreno de Ø8 en su punto medio para el eje (hecho en la pieza real; el STEP no lo trae). Prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
 6. **Balancín.** Unión de 4 vías con el tubo lateral de 50 mm (hacia la placa lateral), el tubo de 125 mm y la unión 90° hacia el módulo trasero; el tubo de 50 mm a 45° con las uniones de 3 vías hasta las placas del pivote, unidas con los 2 pernos de Ø4.
 7. **Unir el balancín al chasis** por el barreno de Ø22 de la placa lateral, de modo que gire libre. Sin barra diferencial, los dos balancines giran de forma independiente.
 8. **Cables** de motor y encoder por dentro de los tubos hasta el chasis.
