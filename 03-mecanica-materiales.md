@@ -105,7 +105,7 @@ La suspensión es un **balancín-bogie** (*rocker-bogie*) de 6 ruedas, con el **
 | Altura de taco (*grouser*) | **3 mm**, 72 tacos | 24 · ≥6 mm (ideal ≥10) ❌ |
 | Despeje bajo el chasis | **135 mm** | 16 · ≥5 cm ✅ |
 | Punto más bajo fuera de las ruedas | **48 mm** (soportes de motor, junto a cada rueda) | 16 ⚠️: queda al lado de la rueda, no bajo el cuerpo |
-| Pivote balancín–chasis / pivote del bogie | **227 mm** / **151 mm** sobre el suelo | 15 · obstáculo ≥8 cm (se prueba en P-7) |
+| Pivote balancín–chasis / pivote del bogie | **227 mm** / **152 mm** sobre el suelo | 15 · obstáculo ≥8 cm (se prueba en P-7) |
 
 ### Correcciones al STEP
 
@@ -116,10 +116,11 @@ El STEP del equipo tiene algunas piezas movidas. Para el visor, el plano de conj
 | **Todo el balancín del lado 2** está corrido 16.8 mm hacia atrás, y la rueda trasera de ese lado queda 28 mm más atrás que la del lado 1 | El pivote del balancín del lado 1 cae exactamente al centro del chasis (223.5 contra 223.3 mm); el del lado 2, no | El lado 2 se arma como **espejo del lado 1** respecto al plano medio del chasis |
 | En las esquinas del lado 2, el soporte de arriba, la unión y el tubo vertical están desplazados 10 mm y **se meten de 8 a 17 mm en el motor** | Interferencia entre piezas | Resuelto por el espejo |
 | En la esquina delantera del lado 1, el soporte de arriba y la unión tubo–soporte están girados 3.6° respecto a la esquina trasera, y el soporte **se mete 14 mm en el motor** | Interferencia entre piezas | Esas dos piezas toman la misma posición relativa al soporte de abajo que en la esquina trasera |
+| **Pivote del bogie:** las 2 placas no están alineadas entre sí (6.3° de diferencia) y su línea de barrenos pasa al lado del tubo de 50 mm del balancín, así que los pernos de Ø4 no lo atraviesan. Además, el eje está 2 mm fuera del barreno del tubo de 192 mm | Interferencia y holgura entre piezas | El eje se centra en el barreno, que está a la mitad del tubo de 192 mm. Las placas se giran sobre el eje (a 63.7°) hasta que sus **barrenos 4 y 5**, a 46 y 53 mm del eje, quedan sobre el tubo de 50 mm: los pernos lo cruzan a 1 mm de su eje. Para eso sirven los 5 barrenos de la placa |
 | No vienen las llantas ni el eje de la rueda del centro | — | Se agregaron: llanta generada a partir del molde (Ø140 × 50 mm, 72 tacos de 3 mm) y eje Ø8 × 35 mm |
 | El eje del pivote del bogie mide 37 mm en el STEP; el que se maquinó mide **50 mm** | Dato del equipo | Se documenta el de 50 mm; el visor conserva el del STEP |
 
-Después de corregir, ninguna pieza queda suelta. El mayor traslape es de **3.9 mm**: el eje del pivote cruza el tubo de 192 mm porque **el tubo del STEP no tiene el barreno de Ø8** por donde pasa el eje. En la pieza real el barreno **sí está hecho**. El resto queda en 2.3 mm o menos: los soportes sobre el motor y los pernos en las placas del pivote, que son ajustes a presión.
+Después de corregir, ninguna pieza queda suelta ni se mete más de 2.3 mm en otra. Esos traslapes son ajustes a presión: los soportes sobre el motor, el eje en el barreno del tubo de 192 mm y los pernos en las placas. El STEP no trae los 2 barrenos de Ø4 del tubo de 50 mm por donde pasan los pernos.
 
 ---
 
@@ -262,7 +263,7 @@ Cálculo de escritorio para saber si el tubo aguanta. No sustituye la prueba P-3
 | Verificación | Resultado | Contra qué |
 |:-------------|----------:|:-----------|
 | **Brazo trasero del balancín** (el más largo): la carga de la rueda trasera a 174 mm de la raíz del tubo de 125 mm. M = 40.9 N · 174 mm = 7.1 N·m → σ = M / W | **33 MPa** | Fluencia del aluminio: ≈145 MPa en 6063-T5 (factor 4.4), ≈48 MPa recocido (factor 1.45). **Hipótesis:** no se conoce la aleación ni el temple del tubo |
-| Brazo delantero del bogie: carga a 110 mm del pivote | **21 MPa** | Mismas referencias |
+| Brazo delantero del bogie: carga a 106 mm del pivote | **20 MPa** | Mismas referencias |
 | Deflexión del brazo trasero: δ = F·L³ / (3·E·I), con E = 69 GPa y L = 174 mm | **0.54 mm** | Despreciable a escala de la rueda |
 | Par de bloqueo del motor 30:1 (1.37 N·m, catálogo) sobre el tubo vertical de la esquina | **6.4 MPa** | Mismas referencias |
 
@@ -311,7 +312,7 @@ Para el **rover completo**, contada en el STEP (los dos lados). Las masas de las
 | Rodamiento 608 (8 × 22 × 7 mm) | Pivote del bogie (2 por lado) y rueda del centro (1 por lado) | 6 |
 | Eje de acero Ø8 × 50 mm, maquinado | Pivote del bogie | 2 |
 | Eje de acero Ø8 × 35 mm, maquinado | Rueda del centro | 2 |
-| Perno Ø4 × 34 mm (`Barilla4mm`) | Une las placas del pivote del bogie al balancín | 4 |
+| Perno Ø4 × 34 mm (`Barilla4mm`) | Une las placas del pivote del bogie al tubo de 50 mm del balancín (barrenos 4 y 5 de las placas) | 4 |
 | Motor Pololu 37D 30:1 con encoder | Ruedas de esquina | 4 |
 | Servo de dirección | Esquinas | 4 |
 | Tornillería y esquineros del perfil | Chasis y uniones | **No vienen en el STEP**; por documentar |
@@ -405,7 +406,7 @@ Cada pieza se anota aquí al fabricarse: fecha, carrete o lote, tiempo real, mas
 | Soporte de la rueda del centro | 2 | PLA | **Impreso** y montado |
 | Rin de esquina y del centro | 4 + 2 | PLA | **Impreso** |
 | Molde | 1 | PLA | **Impreso** |
-| Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados**; el de 192 mm, con barreno de Ø8 para el eje del pivote |
+| Tubos de aluminio Ø18 × 1 | 12 tramos | Aluminio | **Cortados**; el de 192 mm, con barreno de Ø8 a la mitad para el eje del pivote |
 | Ejes de acero Ø8 | 2 × 35 mm, 2 × 50 mm | Acero, barra de Ø10 | **Maquinados** (torno del taller) |
 | Llantas | 6 | Ecoflex 00-35 FAST | **Por colar** (después de P-6) |
 | Chasis de perfil 20×20, placas laterales y tapa | 12 + 2 + 1 | Aluminio, acrílico y MDF | Por documentar |
@@ -420,8 +421,8 @@ Orden propuesto a partir del STEP, para un lado; el otro es el espejo. Se ajusta
 2. **Ruedas.** Colar la llanta sobre cada rin (sección 8) y dejar curar.
 3. **Módulos de esquina (2 por lado).** Montar el motor entre el soporte de abajo y el de arriba; fijar la unión tubo–soporte y el tubo vertical de 100 mm; arriba, el soporte del servo con su servo. Meter el rin de esquina en la flecha en D.
 4. **Rueda del centro.** Prensar el 608 en su soporte, unir el soporte al extremo del tubo de 192 mm con una unión tubo–soporte, pasar el eje de 35 mm y montar el rin del centro.
-5. **Bogie.** El tubo de 192 mm lleva un barreno de Ø8 en su punto medio para el eje (hecho en la pieza real; el STEP no lo trae). Prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
-6. **Balancín.** Unión de 4 vías con el tubo lateral de 50 mm (hacia la placa lateral), el tubo de 125 mm y la unión 90° hacia el módulo trasero; el tubo de 50 mm a 45° con las uniones de 3 vías hasta las placas del pivote, unidas con los 2 pernos de Ø4.
+5. **Bogie.** El tubo de 192 mm lleva un barreno de Ø8 a la mitad para el eje. Prensar un 608 en cada placa del pivote; pasar el eje de 50 mm por las placas y por el tubo. Unir el extremo superior del tubo al módulo delantero con la unión 45°.
+6. **Balancín.** Unión de 4 vías con el tubo lateral de 50 mm (hacia la placa lateral), el tubo de 125 mm y la unión 90° hacia el módulo trasero; el tubo de 50 mm a 45° con las uniones de 3 vías. Girar las placas del pivote hasta que sus **barrenos 4 y 5** (a 46 y 53 mm del eje) queden sobre el tubo de 50 mm, y pasar los 2 pernos de Ø4 por placas y tubo.
 7. **Unir el balancín al chasis** por el barreno de Ø22 de la placa lateral, de modo que gire libre. Sin barra diferencial, los dos balancines giran de forma independiente.
 8. **Cables** de motor y encoder por dentro de los tubos hasta el chasis.
 
