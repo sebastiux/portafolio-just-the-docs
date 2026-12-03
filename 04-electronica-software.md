@@ -80,7 +80,7 @@ flowchart LR
 | Enlace Pi ↔ ESP32 | Bus I2C a 100 kHz, `0x10`/`0x11`/`0x12` | **2 UART punto a punto**: UART2 (tracción) y UART4 (servos), 3 hilos trenzados <50 cm |
 | Driver de motores | ≥4 A por canal | **L298N** (2 módulos en uso; la tarjeta tiene borna para un 3.º) |
 | Motores | 6 motores DC 12 V, encoders en MI y MD | **4 Pololu 37D 12 V con encoder**, en las ruedas de esquina; **las ruedas del centro quedan sin motor**. Encoder en las 4 (solo canal A) |
-| Servos | 4 MG996R + 5 del brazo (20, 60, 35 kg·cm, MG90S, tolva) | **4 servos de dirección** a 6 V, firmware ajustado al **Power HD 1501MG** |
+| Servos | 4 MG996R + 5 del brazo (20, 60, 35 kg·cm, MG90S, tolva) | **4 servos de dirección** a 6 V; las notas de las tarjetas proponen el **Power HD 1501MG** |
 | Brazo | 5 servos y sensores de color, distancia y peso | **Se quitó** por restricciones de tiempo |
 | Rieles | VBAT, BEC A, BEC B y buck 5.1 V | VBAT, **un solo BEC 6 V** y step-down 5 V |
 | Fusible | 30 A | **No hay.** Las notas de las tarjetas proponían uno de 15 A; el equipo decidió no ponerlo |
@@ -127,7 +127,7 @@ Cantidades tomadas de los `bom.csv` y de la lista de materiales de las tarjetas.
 | Control | ESP32 DevKit V1, 30 pines, **25.4 mm entre filas** | ESP32-A y ESP32-B | 2 |
 | Tracción | Módulo L298N | Sin los jumpers de ENA y ENB; #1 delantero y #3 trasero | 2 |
 | Tracción | Motor Pololu 37D **30:1** 12 V con encoder de 64 CPR | Ruedas de esquina; solo se usa el canal A | 4 |
-| Servos | Servo de 3 hilos a 6 V (firmware ajustado al Power HD 1501MG) | Dirección de las 4 esquinas | 4 |
+| Servos | Servo de 3 hilos a 6 V (las notas de las tarjetas proponen el Power HD 1501MG) | Dirección de las 4 esquinas | 4 |
 | Potencia | Batería LiPo 3S 11.1 V con XT60 | Diseño pensado para 5000 mAh | 1 |
 | Potencia | Bloque de distribución de 2 polos | 6 salidas por polo | 1 |
 | Potencia | Step-down 12 → 5 V, 5 A | HAT de la Pi y J5 de cada tarjeta | 1 |
@@ -284,7 +284,7 @@ En cada módulo hay que **quitar los jumpers de ENA y ENB**.
 5. **Pruebas sin energía** (ver [E-0](#4-pruebas-por-bloques-b18)).
 
 {: .note }
-> **Falta para cerrar B17:** fotos de las tarjetas fresadas y soldadas, y del cableado dentro del cuerpo. Los cables de motor viajan **por dentro de los tubos** de la suspensión ([Integración]({{ '/05-integracion-conclusiones/' | relative_url }})).
+> **Falta para cerrar B17:** fotos de las tarjetas fresadas y soldadas, y del cableado dentro del cuerpo. La propuesta es pasar los cables de motor **por dentro de los tubos** de la suspensión ([Integración]({{ '/05-integracion-conclusiones/' | relative_url }})); se confirma con el armado.
 
 ---
 
@@ -387,7 +387,7 @@ Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | rela
 |:-:|:--|:--|:--:|
 | 1 | **El L298N no cumple la corriente del driver.** Da 2 A continuos y 3 A de pico por canal (catálogo), contra ≥5 A y ≥15 A pedidos. Además cae 2–3 V (catálogo), así que un motor de 12 V recibe 9–10 V | El motor 30:1 bloqueado pide 5.5 A (catálogo), casi el triple de lo que da el L298N. Estimado: el L298N limita la pendiente a **~12.5°** (ver [sección 10](#10-motor-301-contra-las-métricas-de-tracción)) | 28, 29 ❌, 13 ❌ |
 | 2 | **Se quitó el brazo** | Las necesidades 5 (sujetar rocas), 6 (almacenar y depositar) y 7 (tablero) quedan **sin cubrir**, con todas las métricas de los bloques D y E. La misión se reduce a navegación y registro | 30–58 ❌ (fuera de alcance) |
-| 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: al subir un escalón, la rueda del centro no empuja y el bogie depende solo de la trasera; la prueba de obstáculo (métrica 15) lo confirma o lo descarta. Además esa rueda necesita un eje loco | 21 ⚠️, 15 ❓ |
+| 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: el bogie va al frente y lleva la rueda delantera y la del centro; al subir un escalón, la del centro no empuja y todo el empuje del bogie sale de la delantera. La prueba de obstáculo (métrica 15) lo confirma o lo descarta. La rueda del centro gira en un 608 sobre un eje de acero de Ø8 × 35 mm | 21 ⚠️, 15 ❓ |
 | 4 | **No hay fusible** | Un LiPo 3S en corto entrega cientos de amperes: un cable de 14–16 AWG pelado o un tornillo suelto en el bloque de distribución se calienta hasta prender el aislante. Es el riesgo de seguridad más alto del rover (necesidad 12) | 12 ❌ |
 | 5 | **No hay paro de emergencia ni interruptor principal** | El corte de actuadores depende de un firmware que todavía no existe; si la Pi o la ESP32 se cuelgan con `MOTOR_EN` en HIGH, solo queda desconectar el XT60 | 6 ❌, 64 ⚠️ |
 | 6 | **No hay sensores ni cámara** | El operador conduce a la vista, así que la necesidad 2 (ver el entorno desde la laptop) y las métricas de video quedan sin cubrir. La métrica 9 pide ≥3 canales de sensor; quedan 2: voltaje de batería y encoders. Con este alcance, la Pi 5 solo hace de puente Wi-Fi → UART | 1, 2, 3 ❌, 9 ❌ |

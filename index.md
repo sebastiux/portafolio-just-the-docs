@@ -13,11 +13,11 @@ Contenido:
 - [1. Proyecto y equipo](#descripción-del-proyecto-b01) (esta página): problema, misión, arquitectura y mapa de la documentación
 - [2. Características técnicas y necesidades]({{ '/01-especificaciones/' | relative_url }}): necesidades, métricas y supuestos
 - [3. Diagramas a bloques (mecánico y eléctrico/electrónico)]({{ '/02-diagramas-a-bloques/' | relative_url }})
-- [4. Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}): tubo de aluminio, uniones y rines impresos en PLA, llantas de Ecoflex, STL, planos, BOM y pruebas
+- [4. Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}): chasis de perfil 20×20, suspensión de tubo de aluminio, piezas impresas en PLA, llantas de Ecoflex, ensamble 3D, BOM y pruebas
 - [5. Electrónica y software]({{ '/04-electronica-software/' | relative_url }})
 - [6. Integración y conclusiones]({{ '/05-integracion-conclusiones/' | relative_url }})
 
-> Estado: **versión preliminar para revisión con asesores**. Los valores marcados con **(H)** son hipótesis de ingeniería, no datos del reglamento, y requieren validación por prototipo.
+> Estado: **prototipo en armado**. Las piezas ya están fabricadas, salvo las llantas; faltan el firmware y las pruebas. Los valores marcados con **(H)** son hipótesis de ingeniería, no datos del reglamento, y requieren validación por prototipo.
 
 ---
 
