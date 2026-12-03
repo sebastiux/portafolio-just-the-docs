@@ -25,7 +25,7 @@ Contenido:
 | Interfaz | Cómo se resuelve |
 |:---------|:-----------------|
 | Balancín ↔ chasis | Cada balancín **gira** en el barreno de Ø22 de su placa lateral de acrílico, a 227 mm del suelo, a través del tubo lateral de 50 mm. **No hay barra diferencial.** Sin ella, nada fija el cabeceo del chasis: cuelga de los dos pivotes y se inclina por su propio peso, por las aceleraciones y por la reacción del par de los motores. Es estable solo si su centro de masa queda **debajo** de los pivotes (hipótesis: depende de dónde vaya la batería). El STEP no dibuja ni eje ni rodamiento en este punto |
-| Bogie ↔ balancín | Eje de acero Ø8 × 50 mm que cruza el tubo de 192 mm y los rodamientos 608 de las dos placas del pivote; las placas se unen al balancín con 2 pernos de Ø4 |
+| Bogie ↔ balancín | Eje de acero Ø8 × 50 mm que cruza el tubo de 192 mm y los rodamientos 608 de las dos placas del pivote; las placas se unen al tubo de 50 mm del balancín con 2 pernos de Ø4, por los barrenos 4 y 5 |
 | Motor ↔ suspensión | Soportes de motor (arriba y abajo) unidos al tubo vertical de 100 mm de cada esquina |
 | Motor ↔ rueda | La flecha de 6 mm en D entra directo en el barreno en D del rin de esquina (16 mm de 25), sin prisionero |
 | Rueda del centro ↔ suspensión | Sin motor: un **rodamiento 608** va a presión en un soporte impreso (Ø22 mm) unido al extremo del tubo del bogie, y la rueda gira con él sobre un **eje de acero Ø8 × 35 mm** ([Mecánica, sección 8]({{ '/03-mecanica-materiales/' | relative_url }}#ejes-de-acero)) |

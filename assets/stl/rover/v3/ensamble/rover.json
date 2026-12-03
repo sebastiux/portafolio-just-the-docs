@@ -1,5 +1,5 @@
 {
- "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP). Placa exterior del pivote del bogie alineada con la interior. Cada grupo trae en position el desplazamiento que el visor le quita al centrar el STL.",
+ "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP). Placas del pivote del bogie giradas sobre el eje (en el barreno a la mitad del tubo de 192 mm) para que los pernos crucen el tubo de 50 mm por los barrenos 4 y 5. Cada grupo trae en position el desplazamiento que el visor le quita al centrar el STL.",
  "parts": [
   {
    "name": "Rines de PLA (6)",
@@ -170,7 +170,7 @@
    "file": "ejes-A.stl",
    "color": "#475569",
    "position": [
-    -5.63,
+    -7.76,
     -164.04,
     66.0
    ],
@@ -190,7 +190,7 @@
    "file": "ejes-B.stl",
    "color": "#475569",
    "position": [
-    -5.63,
+    -7.76,
     164.04,
     66.0
    ],
