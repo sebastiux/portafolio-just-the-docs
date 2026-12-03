@@ -7,6 +7,8 @@ permalink: /04-electronica-software/
 
 # Electrónica y software
 
+El procedimiento paso a paso (fresado, soldadura, cableado, grabado y puesta en marcha) está en [Armado y puesta en marcha]({{ '/06-armado-puesta-en-marcha/' | relative_url }}).
+
 Esta página documenta la electrónica **como quedó en las tarjetas** (rev. 2.2, 25-nov-2026): **dos tarjetas de una sola cara**, una de **tracción** y una de **servos**, y una **Raspberry Pi 5** que las coordina por UART. Todo lo que aparece aquí sale de los proyectos de KiCad, los `bom.csv` y la lista de materiales de las tarjetas. Lo que esos archivos no definen se marca como **pendiente**.
 
 {: .note }
@@ -530,4 +532,4 @@ Con 12.5 kg, el rover **no sube la pendiente de 30°**, y el cuello de botella e
 
 ## Navegación
 
-[← Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}) · [Integración y conclusiones →]({{ '/05-integracion-conclusiones/' | relative_url }})
+[← Mecánica y materiales]({{ '/03-mecanica-materiales/' | relative_url }}) · [Armado y puesta en marcha →]({{ '/06-armado-puesta-en-marcha/' | relative_url }})

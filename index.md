@@ -25,7 +25,7 @@ Contenido:
 
 Como proyecto de la clase de **Integración Mecatrónica Otoño 2026**, el equipo manufacturará un rover lunar teledirigido capaz de completar la misión propuesta: recorrer un terreno lunar emulado, recolectar muestras (rocas), almacenarlas a bordo, depositarlas en un contenedor y accionar un tablero de interruptores y botones, todo dentro del tiempo de misión.
 
-La operación es **completamente remota**: no hay navegación autónoma. Un operador controla el rover desde una laptop con un **control de Xbox**, a través de un enlace **Wi-Fi**. En esta versión **no hay cámara**: el operador conduce mirando el rover directamente. Por eso los sensores del rover se especifican por su valor para el operador (latencia, cuadros por segundo, canales visibles) y no por desempeño autónomo.
+La operación es **completamente remota**: no hay navegación autónoma. Un operador controla el rover desde un **celular** (o una laptop), conectado al **Wi-Fi que crea el propio rover**. El plan original era una laptop con control de Xbox. En esta versión **no hay cámara**: el operador conduce mirando el rover directamente. Por eso los sensores del rover se especifican por su valor para el operador (latencia, cuadros por segundo, canales visibles) y no por desempeño autónomo.
 
 ### Misión que debe cumplir
 
@@ -51,7 +51,7 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 
 ### Alcance y supuestos
 
-- Proyecto **100 % teledirigido** (Raspberry Pi + control Xbox + enlace Wi-Fi).
+- Proyecto **100 % teledirigido** (Raspberry Pi + control desde el celular + enlace Wi-Fi).
 - **Prototipo, no producto final:** varias uniones van sin retención ni protecciones (por ejemplo, los ejes de acero solo se colocan). Lo que no se cierra en esta versión queda marcado como pendiente o riesgo en cada página.
 - **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre la navegación a la vista del operador, sin cámara, sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
 - Se asume una envolvente de **100 cm por lado** y **10 rocas** por misión, según el análisis del reglamento (ver [supuestos]({{ '/01-especificaciones/' | relative_url }}#4-supuestos-y-contradicciones-detectadas-en-el-reglamento)).
