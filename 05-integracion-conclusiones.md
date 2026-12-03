@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Integración y conclusiones
-nav_order: 6
+nav_order: 7
 permalink: /05-integracion-conclusiones/
 ---
 
@@ -134,4 +134,4 @@ Llantas: **Ecoflex 00-35 FAST** (el que se usa, por su curado rápido) contra **
 
 ## Navegación
 
-[← Electrónica y software]({{ '/04-electronica-software/' | relative_url }}) · [Proyecto y equipo]({{ '/' | relative_url }})
+[← Armado y puesta en marcha]({{ '/06-armado-puesta-en-marcha/' | relative_url }}) · [Proyecto y equipo]({{ '/' | relative_url }})
