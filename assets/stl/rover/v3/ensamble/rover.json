@@ -1,5 +1,5 @@
 {
- "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP). Cada grupo trae en \"position\" el desplazamiento que el visor le quita al centrar el STL.",
+ "note": "Rover completo a partir del STEP del equipo (Inventor 2027). Lado A tal como está en el STEP, con la parte superior del módulo de esquina delantero alineada como la del trasero; lado B como espejo del lado A. Llantas generadas a partir del molde (Ø140 × 50, 72 tacos de 3 mm) y eje Ø8 × 35 de la rueda del centro agregado (no viene en el STEP). Placa exterior del pivote del bogie alineada con la interior. Cada grupo trae en position el desplazamiento que el visor le quita al centrar el STL.",
  "parts": [
   {
    "name": "Rines de PLA (6)",
@@ -17,7 +17,7 @@
    ],
    "explode": [
     0,
-    95,
+    -95,
     0
    ]
   },
@@ -37,7 +37,7 @@
    ],
    "explode": [
     0,
-    -95,
+    95,
     0
    ],
    "legend": false
@@ -58,7 +58,7 @@
    ],
    "explode": [
     0,
-    60,
+    -60,
     0
    ]
   },
@@ -78,7 +78,7 @@
    ],
    "explode": [
     0,
-    -60,
+    60,
     0
    ],
    "legend": false
@@ -99,7 +99,7 @@
    ],
    "explode": [
     0,
-    60,
+    -60,
     0
    ]
   },
@@ -119,7 +119,7 @@
    ],
    "explode": [
     0,
-    -60,
+    60,
     0
    ],
    "legend": false
@@ -140,7 +140,7 @@
    ],
    "explode": [
     0,
-    60,
+    -60,
     0
    ]
   },
@@ -160,7 +160,7 @@
    ],
    "explode": [
     0,
-    -60,
+    60,
     0
    ],
    "legend": false
@@ -181,7 +181,7 @@
    ],
    "explode": [
     0,
-    60,
+    -60,
     0
    ]
   },
@@ -201,7 +201,7 @@
    ],
    "explode": [
     0,
-    -60,
+    60,
     0
    ],
    "legend": false
@@ -262,7 +262,7 @@
    ],
    "explode": [
     0,
-    60,
+    -60,
     0
    ]
   },
@@ -282,7 +282,7 @@
    ],
    "explode": [
     0,
-    -60,
+    60,
     0
    ],
    "legend": false
@@ -303,7 +303,7 @@
    ],
    "explode": [
     0,
-    120,
+    -120,
     0
    ]
   },
@@ -323,7 +323,7 @@
    ],
    "explode": [
     0,
-    -120,
+    120,
     0
    ],
    "legend": false

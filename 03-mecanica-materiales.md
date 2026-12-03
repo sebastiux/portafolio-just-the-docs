@@ -116,6 +116,8 @@ El STEP del equipo tiene algunas piezas movidas. Para el visor, el plano de conj
 | **Todo el balancín del lado 2** está corrido 16.8 mm hacia atrás, y la rueda trasera de ese lado queda 28 mm más atrás que la del lado 1 | El pivote del balancín del lado 1 cae exactamente al centro del chasis (223.5 contra 223.3 mm); el del lado 2, no | El lado 2 se arma como **espejo del lado 1** respecto al plano medio del chasis |
 | En las esquinas del lado 2, el soporte de arriba, la unión y el tubo vertical están desplazados 10 mm y **se meten de 8 a 17 mm en el motor** | Interferencia entre piezas | Resuelto por el espejo |
 | En la esquina delantera del lado 1, el soporte de arriba y la unión tubo–soporte están girados 3.6° respecto a la esquina trasera, y el soporte **se mete 14 mm en el motor** | Interferencia entre piezas | Esas dos piezas toman la misma posición relativa al soporte de abajo que en la esquina trasera |
+| Las 2 placas del pivote del bogie no están alineadas entre sí: la exterior está girada 6.3° respecto a la interior y los pernos de Ø4 la atraviesan | Interferencia entre piezas | La placa exterior se gira sobre el eje del pivote hasta alinearse con la interior |
+| **Pendiente:** la línea de barrenos de las placas del pivote pasa **20 mm al lado** del tubo de 50 mm del balancín, así que los pernos no lo atraviesan | Interferencia y holgura entre piezas | Por definir con el equipo cómo se une en la pieza real |
 | No vienen las llantas ni el eje de la rueda del centro | — | Se agregaron: llanta generada a partir del molde (Ø140 × 50 mm, 72 tacos de 3 mm) y eje Ø8 × 35 mm |
 | El eje del pivote del bogie mide 37 mm en el STEP; el que se maquinó mide **50 mm** | Dato del equipo | Se documenta el de 50 mm; el visor conserva el del STEP |
 
