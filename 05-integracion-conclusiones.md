@@ -7,7 +7,7 @@ permalink: /05-integracion-conclusiones/
 
 # Integración y conclusiones
 
-Cómo se juntan mecánica, electrónica y software, cómo se prueba el rover completo, y qué se concluye de la propuesta de materiales.
+Cómo se juntan mecánica, electrónica y software, cómo se prueba el rover completo, y qué se concluye del diseño final.
 
 Contenido:
 - [1) Integración física (B25)](#1-integración-física-b25)
@@ -30,8 +30,8 @@ Contenido:
 | Motor ↔ rueda | La flecha de 6 mm en D entra directo en el barreno en D del rin de esquina (16 mm de 25), sin prisionero |
 | Rueda del centro ↔ suspensión | Sin motor: un **rodamiento 608** va a presión en un soporte impreso (Ø22 mm) unido al extremo del tubo del bogie, y la rueda gira con él sobre un **eje de acero Ø8 × 35 mm** ([Mecánica, sección 8]({{ '/03-mecanica-materiales/' | relative_url }}#ejes-de-acero)) |
 | Servos de dirección ↔ suspensión | Servo en su soporte, arriba de cada esquina; gira el tubo vertical de 100 mm con el módulo del motor |
-| Cables de motor ↔ chasis | Por dentro de los tubos de Ø18 × 1 (Ø16 libre) hasta el chasis |
-| Batería ↔ chasis | Dentro del marco de perfil 20×20, al centro, para no cargar más un lado que otro |
+| Cables de motor ↔ chasis | **Propuesta:** por dentro de los tubos de Ø18 × 1 (Ø16 libre) hasta el chasis. En las esquinas, el tubo vertical gira con la dirección: el cable necesita un bucle flojo para no torcerse. Se confirma con el armado |
+| Batería ↔ chasis | **Propuesta:** dentro del marco de perfil 20×20, al centro y **lo más abajo posible**, para no cargar más un lado que otro y bajar el centro de masa por debajo de los pivotes del balancín (no hay barra diferencial) |
 
 ---
 
@@ -88,20 +88,20 @@ Llantas: **Ecoflex 00-35 FAST** (el que se usa, por su curado rápido) contra **
 ## 6) Conclusiones técnicas (B30)
 
 1. **El tubo de Ø18 × 1 mm aguanta, con menos margen que el de la versión 1.** Con la carga de diseño trabaja a 33 MPa: factor de 4.4 si es aluminio templado y de 1.45 si es recocido (no se conoce el temple).
-2. **Los puntos débiles son las uniones de PLA y los soportes del motor.** La unión de 4 vías y la de 90° reciben los 7 N·m del brazo trasero del balancín, y el PLA se ablanda con el calor y es frágil al impacto; la abrazadera del motor depende de la fricción para resistir el par de bloqueo, y es lo primero que hay que probar (P-4).
+2. **Los puntos débiles son las uniones de PLA y los soportes del motor.** La unión de 4 vías y la de 90° reciben los 7 N·m del brazo trasero del balancín, y el PLA se ablanda con el calor y es frágil al impacto; los soportes del motor tienen que resistir el par de bloqueo sin que el motor gire dentro de ellos, y es lo primero que hay que probar (P-4).
 3. **Las ruedas son la parte más pesada:** con el rin y el molde nuevos, ≈660 g cada una y ≈4 kg las seis. Es lo primero a aligerar si el presupuesto de masa no cierra.
 4. **El Ecoflex 00-35 FAST puede ser blando** para tacos de 3 mm. El molde y el procedimiento sirven igual para un silicón más duro, así que el cambio es barato.
 5. **La dirección ya está diseñada:** cada esquina es un módulo con servo, soportes de motor y tubo vertical. Falta probar que gire de tope a tope sin rozar (prueba P-10).
 6. **El alcance se redujo:** sin brazo y con 4 ruedas motrices de 6. La misión queda en navegación a la vista del operador (sin cámara); con las ruedas del centro sin motor, la prueba de obstáculo de 8 cm es la que más riesgo tiene.
 7. **La tracción no da para 30°.** Con el motor 30:1 y el L298N, la pendiente máxima estimada es de ~12.5° ([Electrónica, sección 10]({{ '/04-electronica-software/' | relative_url }}#10-motor-301-contra-las-métricas-de-tracción)). Es el riesgo principal de la misión que queda.
 8. **Sin fusible ni paro de emergencia,** la seguridad depende del cableado y de un firmware que falta escribir.
-9. **El STEP tenía piezas movidas:** el balancín del lado 2 corrido 16.8 mm y 3 módulos de esquina con interferencias. En el sitio se corrigieron armando el lado 2 como espejo del lado 1 ([Mecánica, sección 2]({{ '/03-mecanica-materiales/' | relative_url }}#correcciones-al-step)); conviene corregirlo también en Inventor.
+9. **El STEP tenía piezas movidas:** el balancín del lado 2 corrido 16.8 mm, 3 módulos de esquina con interferencias y las placas del pivote del bogie desalineadas, con sus pernos fuera del tubo de 50 mm. En el sitio se corrigieron armando el lado 2 como espejo del lado 1 y girando las placas del pivote ([Mecánica, sección 2]({{ '/03-mecanica-materiales/' | relative_url }}#correcciones-al-step)); conviene corregirlo también en Inventor.
 
 ### Problemas encontrados y mejoras a futuro
 
 | # | Problema | Consecuencia | Mejora a futuro |
 |:-:|:--|:--|:--|
-| 1 | **Las piezas impresas se hicieron en PLA**, no en PETG, porque era el filamento disponible en la universidad | El PLA se ablanda a 55–60 °C (el PETG, a ~80 °C), es frágil al impacto y aguanta peor los rodamientos a presión. Pivotes, terminales y rines pueden rajarse o deformarse junto a un motor caliente o al sol | Reimprimir en **PETG** las piezas que más trabajan: pivotes, terminales y rines. Mientras tanto, revisar grietas después de cada prueba |
+| 1 | **Las piezas impresas se hicieron en PLA**, no en PETG, porque era el filamento disponible en la universidad | El PLA se ablanda a 55–60 °C (el PETG, a ~80 °C), es frágil al impacto y aguanta peor los rodamientos a presión. Uniones, soportes de motor y rines pueden rajarse o deformarse junto a un motor caliente o al sol | Reimprimir en **PETG** las piezas que más trabajan: uniones, soportes de motor y rines. Mientras tanto, revisar grietas después de cada prueba |
 | 2 | **Se quitó el brazo** por restricciones de tiempo | Recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan sin cubrir | Retomar el brazo con servos que den el par de las métricas 33–36; la tarjeta de servos ya tiene 4 salidas libres (J35–J38) |
 | 3 | **Ruedas del centro sin motor** (4 motrices de 6) | Menos empuje al subir escalones | Motorizar las 6: la tarjeta ya tiene la borna y los encoders del L298N #2 |
 | 4 | **Motor 30:1 con L298N** | Pendiente máxima estimada de ~12.5° contra 30° | Motor con reducción del orden de 165:1 y driver de ≥5 A por canal |
