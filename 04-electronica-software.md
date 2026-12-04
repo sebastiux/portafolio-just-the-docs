@@ -9,10 +9,13 @@ permalink: /04-electronica-software/
 
 El procedimiento paso a paso (fresado, soldadura, cableado, grabado y puesta en marcha) está en [Armado y puesta en marcha]({{ '/06-armado-puesta-en-marcha/' | relative_url }}).
 
-Esta página documenta la electrónica **como quedó en las tarjetas** (rev. 2.2, 25-nov-2026): **dos tarjetas de una sola cara**, una de **tracción** y una de **servos**, y una **Raspberry Pi 5** que las coordina por UART. Todo lo que aparece aquí sale de los proyectos de KiCad, los `bom.csv` y la lista de materiales de las tarjetas. Lo que esos archivos no definen se marca como **pendiente**.
+Esta página documenta la electrónica **como quedó en las tarjetas** (rev. 2.2, 25-nov-2026): **dos tarjetas de una sola cara**, una de **tracción** y una de **servos**, unidas entre sí por UART. La de tracción es la maestra desde el 4-dic-2026; antes las coordinaba una Raspberry Pi 5. Todo lo que aparece aquí sale de los proyectos de KiCad, los `bom.csv` y la lista de materiales de las tarjetas. Lo que esos archivos no definen se marca como **pendiente**.
+
+{: .important }
+> **Cambio de arquitectura (4-dic-2026): el rover ya no lleva Raspberry Pi.** La Raspberry Pi 5 dejó de arrancar después de alimentarla por los pines del GPIO con la polaridad invertida. Como no había tiempo para reemplazarla, la **ESP32-A (tracción) pasó a ser la maestra**: crea la red Wi-Fi `Rover`, sirve el control al celular y manda las órdenes de los servos a la ESP32-B por el mismo UART que antes iba a la Pi. Las tarjetas no cambian; solo cambia un cable de 3 hilos y el firmware de la ESP32-A. El detalle está en las secciones [5](#5-arquitectura-del-software-b19) a [8](#8-librerías-funciones-y-código-b22b24) y el procedimiento en [Armado y puesta en marcha]({{ '/06-armado-puesta-en-marcha/' | relative_url }}). Lo que en esta página todavía menciona a la Raspberry describe la versión anterior.
 
 {: .note }
-> **Alcance actual (2-dic-2026):** el rover usa **4 motores Pololu 37D**, uno en cada rueda de esquina; **las 2 ruedas del centro quedan sin motor**. **El brazo se quitó** por restricciones de tiempo. Las tarjetas **se quedan en la rev. 2.2** y algunas de sus salidas quedan sin usar (L298N #2, encoders de M3 y M4, headers J35–J38). **No hay fusible, paro de emergencia, interruptor principal, sensores ni cámara**. **El firmware y la app de control ya están escritos** y probados en simulación; **falta la prueba con el rover real** (secciones [5](#5-arquitectura-del-software-b19) a [8](#8-librerías-funciones-y-código-b22b24)).
+> **Alcance actual (4-dic-2026):** el rover usa **4 motores Pololu 37D**, uno en cada rueda de esquina; **las 2 ruedas del centro quedan sin motor**. **El brazo se quitó** por restricciones de tiempo. Las tarjetas **se quedan en la rev. 2.2** y algunas de sus salidas quedan sin usar (L298N #2, encoders de M3 y M4, headers J35–J38). **No hay fusible, paro de emergencia, interruptor principal, sensores ni cámara**. **El firmware y el control ya están escritos**; la ESP32-A maestra ya crea su red Wi-Fi, pero **falta la prueba con motores y servos reales** (secciones [5](#5-arquitectura-del-software-b19) a [8](#8-librerías-funciones-y-código-b22b24)).
 
 {: .important }
 > **Las tarjetas cambian la arquitectura del [diagrama eléctrico v2]({{ '/02-diagramas-a-bloques/' | relative_url }}).** Hay 2 ESP32 en vez de 3, enlace **UART** en vez de I2C, **Raspberry Pi 5** en vez de Pi 4, drivers **L298N**, 4 motores 30:1 en vez de 6, 4 servos de dirección, sin brazo, sin sensores y **sin fusible**. La comparación completa y lo que eso deja sin cumplir está en la [sección 1](#cambios-respecto-al-diagrama-v2).
@@ -43,7 +46,7 @@ flowchart LR
   DIST --> SD[Step-down<br/>12 → 5 V · 5 A]
   DIST --> BEC[BEC<br/>12 → 6 V · ≥10 A]
   DIST -- J2 · medición --> TS
-  SD -- 5 V + TVS SA5.0A --> PI[Raspberry Pi 5<br/>HAT de bornas]
+  CEL[Celular<br/>Chrome] -. Wi-Fi Rover .-> EA
   SD -- J5 --> TT
   SD -- J5 --> TS
   BEC -- J6 --> TS
@@ -53,22 +56,21 @@ flowchart LR
   subgraph TS[Tarjeta de SERVOS]
     EB[ESP32-B]
   end
-  PI -- UART2 · J9 --> EA
-  PI -- UART4 · J9 --> EB
+  EA -- UART · J9 a J9 --> EB
   EA -- J41 --> L1
   EA -- J43 --> L3
   L1 --> MOT[4 × Pololu 37D 12 V<br/>ruedas de esquina]
   L3 --> MOT
   MOT -- canal A · J7 · J8 --> EA
   EB -- J31–J34 --> SDIR[4 servos de dirección]
-  linkStyle 0,1,2,3,4,5,6,7,8,9 stroke:#c62828
+  linkStyle 0,1,2,3,4,5,7,8,9 stroke:#c62828
 ```
 
 **Figura 1:** Diagrama de bloques de la versión 3: tarjetas de tracción y servos, 2 L298N, 4 motores y 4 servos de dirección. El L298N #2 (J42) y las salidas de servo J35–J38 existen en las tarjetas pero no se conectan.
 
 | Bloque | Qué hace | Dónde está |
 |:--|:--|:--|
-| **Raspberry Pi 5** | Coordina a las 2 ESP32. Se alimenta por el GPIO desde el step-down, a través de un HAT de bornas | Fuera de las tarjetas |
+| ~~Raspberry Pi 5~~ | **Ya no se usa** (4-dic-2026). Su papel de maestra lo hace la ESP32-A | — |
 | **ESP32-A (tracción)** | 4 motores de esquina por 2 L298N (#1 delantero y #3 trasero), 4 encoders (canal A), `MOTOR_EN` común | Tarjeta de tracción |
 | **ESP32-B (servos)** | 4 servos de dirección y medición del voltaje de batería | Tarjeta de servos |
 | **Potencia** | LiPo 3S → bloque de distribución (**sin fusible**) → L298N (12 V directo), step-down 5 V y BEC 6 V | Fuera de las tarjetas |
@@ -123,7 +125,7 @@ Cantidades tomadas de los `bom.csv` y de la lista de materiales de las tarjetas.
 
 | Subsistema | Componente | Especificación | Cant. |
 |:--|:--|:--|:--:|
-| Control | Raspberry Pi 5 + microSD ≥16 GB | Alimentada por el GPIO | 1 |
+| Control | ~~Raspberry Pi 5 + microSD~~ | Ya no se usa: la ESP32-A es la maestra | 0 |
 | Control | HAT de bornas para el GPIO de 40 pines | Entrada de 5 V y salida de los 2 UART | 1 |
 | Control | Diodo TVS SA5.0A | En las bornas 5V y GND del HAT, banda al 5V | 1 |
 | Control | ESP32 DevKit V1, 30 pines, **25.4 mm entre filas** | ESP32-A y ESP32-B | 2 |
@@ -132,7 +134,7 @@ Cantidades tomadas de los `bom.csv` y de la lista de materiales de las tarjetas.
 | Servos | Servo de 3 hilos a 6 V (las notas de las tarjetas proponen el Power HD 1501MG) | Dirección de las 4 esquinas | 4 |
 | Potencia | Batería LiPo 3S 11.1 V con XT60 | Diseño pensado para 5000 mAh | 1 |
 | Potencia | Bloque de distribución de 2 polos | 6 salidas por polo | 1 |
-| Potencia | Step-down 12 → 5 V, 5 A | HAT de la Pi y J5 de cada tarjeta | 1 |
+| Potencia | Step-down 12 → 5 V, 5 A | J5 de cada tarjeta | 1 |
 | Potencia | BEC 12 → 6 V, ≥10 A | J6 de la tarjeta de servos | 1 |
 | Cableado | Silicón 14–16 AWG rojo y negro (~2 m c/u), 18 AWG (~0.5 m c/u), 22 AWG de colores, 18 puntas Dupont hembra, XT60 | | — |
 | Fabricación | Placa fenólica FR1 **una cara** 10 × 15 cm, fresa plana de 1.0 mm | | 2 (+1) · 1 (+1) |
@@ -250,21 +252,19 @@ Fusible, paro de emergencia, interruptor principal, **cámara**, IMU BNO055, INA
 | BOM | [bom.csv]({{ '/assets/rover/electronica/traccion/bom.csv' | relative_url }}) | [bom.csv]({{ '/assets/rover/electronica/servos/bom.csv' | relative_url }}) |
 | Paquete completo (todo lo anterior y notas de fabricación) | [ZIP]({{ '/assets/rover/electronica/traccion/paquete-completo-traccion.zip' | relative_url }}) | [ZIP]({{ '/assets/rover/electronica/servos/paquete-completo-servos.zip' | relative_url }}) |
 
-### Cableado entre tarjetas, Pi y módulos
+### Cableado entre tarjetas y módulos
 
-**HAT de bornas de la Raspberry Pi 5**
+**Enlace entre las dos tarjetas (J9 con J9, 3 hilos)**
 
-| Borna del HAT (pin del GPIO) | Va a |
-|:--|:--|
-| 5V (pines 2 y 4) | + del step-down 5 V (cable 18 AWG o más) |
-| GND (pin 6) | − del step-down y J9 de tracción, tornillo de **abajo** |
-| GPIO5 = RXD2 (pin 29) | J9 de tracción, tornillo de **en medio** |
-| GPIO4 = TXD2 (pin 7) | J9 de tracción, tornillo de **arriba** |
-| GND (pin 34) | J9 de servos, tornillo **izquierdo** |
-| GPIO12 = TXD4 (pin 32) | J9 de servos, tornillo de **en medio** |
-| GPIO13 = RXD4 (pin 33) | J9 de servos, tornillo **derecho** |
+Las bornas J9 se diseñaron para la Raspberry y sus tornillos llevan el nombre visto desde la Pi (TXD = lo que la Pi transmitía = **entrada** de la ESP32). Al unir las tarjetas entre sí, TX y RX se cruzan:
 
-En `/boot/firmware/config.txt`: `dtoverlay=uart2-pi5` (→ `/dev/ttyAMA2`, tracción), `dtoverlay=uart4-pi5` (→ `/dev/ttyAMA4`, servos) y `usb_max_current_enable=1`, porque la Pi se alimenta por el GPIO.
+| J9 de tracción | | J9 de servos |
+|:--|:-:|:--|
+| **TXD2**, tornillo de arriba (entrada de la ESP32-A) | ⟷ | **RXD4**, tornillo derecho (salida de la ESP32-B) |
+| **RXD2**, tornillo de en medio (salida de la ESP32-A) | ⟷ | **TXD4**, tornillo de en medio (entrada de la ESP32-B) |
+| **GND**, tornillo de abajo | ⟷ | **GND**, tornillo izquierdo |
+
+Son señales de 3.3 V a 115200 baudios; cada tarjeta ya tiene su resistencia de 1 kΩ en serie. No se conecta 5 V ni 3.3 V entre las J9.
 
 **Bornas de 6 vías hacia los L298N (J41 y J43; J42 queda sin usar)**
 
@@ -291,13 +291,13 @@ Hojas generadas desde los mismos archivos de KiCad que las tarjetas, para armar 
   <figure><a href="{{ '/assets/img/rover/electronica/guia-cobre-servos.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/guia-cobre-servos.png' | relative_url }}" alt="Cobre real de la tarjeta de servos" loading="lazy"></a>
     <figcaption><strong>Cobre, servos</strong></figcaption></figure>
   <figure><a href="{{ '/assets/img/rover/electronica/tabla-conexiones.png' | relative_url }}"><img src="{{ '/assets/img/rover/electronica/tabla-conexiones.png' | relative_url }}" alt="Tabla de conexiones de la Raspberry Pi y las ESP32" loading="lazy"></a>
-    <figcaption><strong>Tabla de pines:</strong> Raspberry Pi 5, ESP32-A y ESP32-B</figcaption></figure>
+    <figcaption><strong>Tabla de pines</strong> de las ESP32 (la columna de la Raspberry es de la versión anterior)</figcaption></figure>
 </div>
 
 **Figura 3b:** Guías de armado. PDF: [soldadura]({{ '/assets/rover/electronica/guias/guia_soldadura.pdf' | relative_url }}) · [soldadura paso a paso]({{ '/assets/rover/electronica/guias/guia_pasos.pdf' | relative_url }}) · [cobre]({{ '/assets/rover/electronica/guias/guia_cobre.pdf' | relative_url }}) · [conexiones]({{ '/assets/rover/electronica/guias/guia_conexiones.pdf' | relative_url }}).
 
 {: .note }
-> Las guías muestran **todo lo que la tarjeta admite** (3 L298N, 6 encoders, 8 servos). Con el alcance actual se conectan J41 y J43, los encoders A1, A2, A5 y A6, y los servos J31–J34.
+> La guía de conexiones ya está hecha para el alcance actual (4 motores, 4 servos, sin Raspberry) e incluye el croquis del rover. La de soldadura muestra todo lo que la tarjeta admite.
 
 ### Montaje (B17)
 
@@ -319,7 +319,7 @@ Hojas generadas desde los mismos archivos de KiCad que las tarjetas, para armar 
 | E-0 | Tarjetas sin energía | Multímetro, sin módulos | 5V–GND en J5 no pita; EN–GND de J41/J43 ≈10 kΩ (R21); GND de cada borna con continuidad al GND de J5 |
 | E-1 | Rieles | Medir cada riel en vacío y con su carga, con fuente limitada en corriente | Step-down 5.0 V ±0.25; BEC 6 V; VBAT ≥9.9 V |
 | E-2 | Arranque seguro | L298N alimentados, ESP32-A sin firmware o en reset | Pin 1 (EN) de cada borna a ~0 V: ningún motor se mueve |
-| E-3 | Enlace UART | Desde la Pi, eco con cada ESP32 por `/dev/ttyAMA2` y `/dev/ttyAMA4` | Las dos responden; 0 tramas perdidas en 1 min |
+| E-3 | Enlace UART | Prueba **Comunicación** del control: la ESP32-A pregunta a la ESP32-B por el cable J9–J9 | La ESP32-B responde con el voltaje de batería |
 | E-4 | Failsafe por UART | Desconectar el cable UART con los motores girando | Motores parados en <500 ms (métrica 6) |
 | E-4b | Failsafe por Wi-Fi | Apagar el Wi-Fi del celular con los motores girando (ruedas al aire) | Motores parados en <500 ms (métrica 6). Por código y en simulación: ≤0.4 s |
 | E-5 | Medición de batería | Fuente variable en J2 de 9.9 a 12.6 V | Lectura de la ESP32-B dentro de ±0.2 V del multímetro |
@@ -335,42 +335,62 @@ Hojas generadas desde los mismos archivos de KiCad que las tarjetas, para armar 
 
 | Nivel | Dónde corre | Responsabilidad |
 |:------|:------------|:----------------|
-| **Operador** | Celular Android (o la laptop) | Joystick, paro, pruebas de arranque y telemetría. Se conecta al Wi-Fi que crea la propia Raspberry. No hay video |
-| **Maestro** | Raspberry Pi 5 | Punto de acceso Wi-Fi `Rover` (10.42.0.1). `rover_server.py` recibe órdenes por WebSocket, las traduce a tramas UART y publica el estado 5 veces por segundo. También sirve el control como página web |
-| **ESP32-A** | Tarjeta de tracción | Control de velocidad en lazo cerrado de cada rueda (encoder → PI → PWM del L298N), `MOTOR_EN`, detección de rueda bloqueada (PWM ≥35 % sin pulsos durante 0.6 s) y **failsafe** de 300 ms |
-| **ESP32-B** | Tarjeta de servos | Servos de dirección y lectura de `VBAT_SENSE` |
+| **Operador** | Celular Android, en Chrome | Joystick, paro, pruebas de arranque y telemetría. Se conecta al Wi-Fi que crea la ESP32-A. No hay video |
+| **Maestra: ESP32-A** | Tarjeta de tracción | Punto de acceso Wi-Fi `Rover` (192.168.4.1). Sirve la página del control (puerto 80) y atiende su WebSocket (puerto 8765). Control de velocidad en lazo cerrado de cada rueda, `MOTOR_EN`, detección de rueda bloqueada, pruebas de arranque y **failsafe** de 250 ms. Reenvía los servos a la ESP32-B |
+| **Esclava: ESP32-B** | Tarjeta de servos | Mueve los servos de dirección que le pide la ESP32-A y le reporta el voltaje de batería 5 veces por segundo. Su firmware es el mismo de la versión con Raspberry |
 
 ```mermaid
 flowchart LR
-  subgraph Operador
-    C[Celular: navegador o app] 
-    K[Laptop: panel tkinter]
-  end
-  C -- Wi-Fi Rover · WebSocket 8765 --> P[Raspberry Pi 5<br/>rover_server.py]
-  K -- Wi-Fi o Ethernet · WebSocket 8765 --> P
-  P -- estado 5 Hz --> C
-  P -- UART2 · /dev/ttyAMA2 · 115200 --> A[ESP32-A tracción]
-  P -- UART4 · /dev/ttyAMA4 · 115200 --> B[ESP32-B servos]
+  C[Celular · Chrome<br/>http://192.168.4.1] -- Wi-Fi Rover · WebSocket 8765 --> A[ESP32-A tracción<br/>MAESTRA y punto de acceso]
+  A -- estado 5 Hz --> C
+  A -- UART 115200 · J9 a J9 · órdenes de servo --> B[ESP32-B servos]
+  B -- voltaje de batería --> A
   A --> M[2 L298N → 4 motores de esquina]
   M -- encoders canal A --> A
   B --> S[4 servos de dirección]
-  B -- voltaje de batería --> P
 ```
 
-**Figura 4:** Arquitectura del software.
+**Figura 4:** Arquitectura del software sin Raspberry.
 
-### Protocolo Pi ↔ ESP32
+### Por qué se cambió
 
-Líneas de texto a 115200 baudios, con suma de verificación opcional (`*HH`, XOR).
+La versión anterior tenía una Raspberry Pi 5 como maestra: creaba la red Wi-Fi y hablaba con cada ESP32 por un UART distinto. Esa versión llegó a funcionar hasta el punto en que el celular alcanzaba al servidor de la Pi. El 4-dic-2026, al pasar la alimentación de la Pi al step-down del rover por los pines del GPIO, primero se apagaba durante el arranque (caída de voltaje) y después, tras una conexión con la polaridad invertida, dejó de arrancar con cualquier fuente.
 
-| Tarjeta | Comando | Qué hace |
+La ESP32-A ya tenía todo lo necesario para ocupar su lugar: radio Wi-Fi, el control de los motores y un UART cableado a una borna. Lo que hacía `rover_server.py` en Python se reescribió dentro del firmware de la ESP32-A con los mismos mensajes, así que **el control del celular es el mismo, sin cambios**.
+
+| | Con Raspberry (hasta 3-dic) | Sin Raspberry (desde 4-dic) |
 |:--|:--|:--|
-| ESP32-A | `EN 1` · `EN 0` | Habilita o deshabilita los L298N (`MOTOR_EN`) |
-| ESP32-A | `V r1..r6` | **Velocidad en lazo cerrado**, rpm de rueda por canal (±270) |
-| ESP32-A | `M p1..p6` | Lazo abierto, −1000 a 1000 (para diagnóstico) |
-| ESP32-A | `STOP` · `?` | Rampa a 0 sin deshabilitar · pide telemetría. La ESP32-A además manda `T` (cuentas, pulsos/s y banderas) sola cada 50 ms |
-| ESP32-B | `S n us` · `A n grados` | Servo `n` por ancho de pulso (limitado a 800–2200 µs) o por ángulo (0–180° → 800–2200 µs) |
-| ESP32-B | `?` | Voltaje de batería (`B` en mV y bandera de batería baja, <9.9 V). También lo manda sola cada 200 ms |
+| Maestra | Raspberry Pi 5 | ESP32-A |
+| Red Wi-Fi | `Rover`, creada por la Pi (10.42.0.1) | `Rover`, creada por la ESP32-A (192.168.4.1) |
+| Página del control | `http://10.42.0.1:8080` | `http://192.168.4.1` |
+| Enlace a los servos | Pi → ESP32-B por UART4 | ESP32-A → ESP32-B por J9–J9 |
+| Tiempo de arranque | ~1 min | ~2 s |
+| Firmware de la ESP32-B | — | El mismo |
+
+### Mensajes entre el celular y la ESP32-A (WebSocket, JSON)
+
+| Del celular | Qué hace |
+|:--|:--|
+| `{"t":"enable","on":true}` | Arma o desarma los motores |
+| `{"t":"drive","l":80,"r":80}` | rpm del lado izquierdo y del derecho; se repite cada 100 ms |
+| `{"t":"stop"}` | Paro: frena, deshabilita y cancela la prueba en curso |
+| `{"t":"servo","n":1,"deg":90}` | Servo `n` (1 a 8) a un ángulo |
+| `{"t":"test","name":"com"}` | Prueba de arranque: `com`, `servos`, `motores`, `avanza`, `gira` |
+
+La ESP32-A contesta con el estado 5 veces por segundo (rpm y cuentas de cada rueda, ruedas bloqueadas, motores habilitados, voltaje de batería y si la ESP32-B responde) y con las líneas de registro de las pruebas.
+
+### Protocolo ESP32-A → ESP32-B (UART)
+
+Líneas de texto a 115200 baudios, con suma de verificación (`*HH`, XOR).
+
+| Dirección | Línea | Qué hace |
+|:--|:--|:--|
+| A → B | `A n grados` | Servo `n` a un ángulo (0–180) |
+| A → B | `S n us` | Servo `n` por ancho de pulso |
+| A → B | `?` | Pide el voltaje de batería |
+| B → A | `B mV bandera` | Voltaje de batería en mV y bandera de batería baja; la ESP32-B lo manda sola cada 200 ms |
+
+Si la ESP32-A no recibe ninguna línea `B` en 3 s, el control marca la ESP32-B como sin respuesta.
 
 ### Control de velocidad de las ruedas
 
@@ -387,46 +407,50 @@ El Pololu 37D 30:1 con encoder de 64 CPR, leyendo solo el flanco de subida del c
 
 ## 6) Diagrama de flujo (B20)
 
-Lazo de cada ESP32, como quedó en el firmware. La regla de seguridad viene del diagrama v2 (300 ms sin comando → paro). Sin paro de emergencia, este failsafe es la **única** protección contra pérdida de enlace (E-4).
+Lazo de la ESP32-A maestra, como quedó en el firmware.
 
 ```mermaid
 flowchart TD
-  I[Inicio: MOTOR_EN en LOW, UART a la Pi, Wi-Fi apagado] --> E{¿Llegó trama válida por UART?}
-  E -- Sí --> G[Guardar comando y marca de tiempo]
-  G --> A[Tracción: PI de velocidad por rueda y MOTOR_EN en HIGH<br/>Servos: mover al ángulo pedido]
-  A --> T[Responder telemetría:<br/>encoders y banderas, o voltaje de batería]
-  T --> E
-  E -- No --> F{¿Más de 300 ms sin comando?}
-  F -- No --> E
-  F -- Sí --> S[Paro: MOTOR_EN en LOW,<br/>servos sostienen]
-  S --> E
+  I[Inicio: MOTOR_EN en LOW<br/>crea la red Wi-Fi y los servidores] --> W{¿Llegó mensaje del celular?}
+  W -- drive / enable --> G[Guardar consigna y marca de tiempo]
+  W -- servo --> SB[Mandar la línea a la ESP32-B por UART]
+  W -- stop --> P[Paro: consignas a 0, MOTOR_EN en LOW]
+  G --> V{¿Armado y orden de hace menos de 250 ms?}
+  SB --> V
+  P --> V
+  W -- No --> V
+  V -- Sí --> C[PI de velocidad por rueda cada 10 ms<br/>MOTOR_EN en HIGH]
+  V -- No --> F[Todo a cero, MOTOR_EN en LOW]
+  C --> T[Cada 200 ms: estado al celular]
+  F --> T
+  T --> W
 ```
 
-**Figura 5:** Lazo de control de las ESP32.
+**Figura 5:** Lazo de control de la ESP32-A.
 
-La cadena de seguridad tiene tres eslabones: la app manda la orden de manejo 10 veces por segundo; si deja de hacerlo, a los 0.25 s sin orden el servidor de la Pi manda `STOP` y `EN 0`; y, como respaldo, a los 300 ms sin comando la ESP32-A baja `MOTOR_EN` por sí sola. Si la orden vuelve tras un corte breve, el servidor rehabilita los motores sin tener que armar de nuevo. Si el último cliente se desconecta de forma limpia, o se toca PARO, la Pi frena de inmediato.
+La cadena de seguridad quedó más corta que con la Raspberry: el control manda la orden de manejo 10 veces por segundo, y **si pasan 250 ms sin orden** (Wi-Fi caído, página cerrada, celular bloqueado) la ESP32-A pone todo en cero y baja `MOTOR_EN`. Si la orden vuelve tras un corte breve, rehabilita sin tener que armar de nuevo. Después de PARO sí hay que volver a armar.
 
 {: .warning }
-> **Métrica 6 (paro en <500 ms al perder el enlace):** si se corta el **UART**, la ESP32-A para a los 300 ms. Si se pierde el **Wi-Fi**, el servidor manda `STOP` y `EN 0` a los 0.25 s de la última orden; en simulación los motores quedan deshabilitados en **≤0.4 s**. La primera versión tardaba ≈0.7 s y se corrigió el 3-dic-2026. **Falta confirmarlo en el rover** con las pruebas E-4 y E-4b.
+> **Métrica 6 (paro en <500 ms al perder el enlace):** por código, el paro por pérdida de Wi-Fi ocurre a los **250 ms**, sin intermediarios. **No se ha medido en el rover** (prueba E-4b). Los servos no tienen failsafe: se quedan en el último ángulo.
 
 ---
 
 ## 7) Interfaz y operación (B21)
 
-El control es una app en React Native (Expo). La Raspberry la sirve también como **página web**, así que el celular solo necesita Chrome: sin internet, sin instalar nada.
+El control es una app en React Native (Expo) exportada a web. Va **guardada dentro del firmware de la ESP32-A**, comprimida, así que el celular solo necesita Chrome: sin internet, sin instalar nada y sin otra computadora.
 
 <div class="stl-grid">
-  <figure><a href="{{ '/assets/img/rover/software/app-navegar.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-navegar.png' | relative_url }}" alt="Pantalla Navegar de la app" loading="lazy"></a>
+  <figure><a href="{{ '/assets/img/rover/software/app-navegar.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-navegar.png' | relative_url }}" alt="Pantalla Navegar" loading="lazy"></a>
     <figcaption><strong>Navegar:</strong> velocidad, trayectoria estimada, rpm por rueda, modos y joystick</figcaption></figure>
-  <figure><a href="{{ '/assets/img/rover/software/app-control.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-control.png' | relative_url }}" alt="Pantalla Control de la app" loading="lazy"></a>
+  <figure><a href="{{ '/assets/img/rover/software/app-control.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-control.png' | relative_url }}" alt="Pantalla Control" loading="lazy"></a>
     <figcaption><strong>Control:</strong> habilitar motores, límite de rpm y lectura de cada rueda</figcaption></figure>
-  <figure><a href="{{ '/assets/img/rover/software/app-servos.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-servos.png' | relative_url }}" alt="Pantalla Servos de la app" loading="lazy"></a>
+  <figure><a href="{{ '/assets/img/rover/software/app-servos.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-servos.png' | relative_url }}" alt="Pantalla Servos" loading="lazy"></a>
     <figcaption><strong>Servos:</strong> un deslizador por servo</figcaption></figure>
-  <figure><a href="{{ '/assets/img/rover/software/app-pruebas.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-pruebas.png' | relative_url }}" alt="Pantalla Pruebas de la app" loading="lazy"></a>
+  <figure><a href="{{ '/assets/img/rover/software/app-pruebas.png' | relative_url }}"><img src="{{ '/assets/img/rover/software/app-pruebas.png' | relative_url }}" alt="Pantalla Pruebas" loading="lazy"></a>
     <figcaption><strong>Pruebas de arranque</strong> con registro en vivo</figcaption></figure>
 </div>
 
-**Figura 6:** Pantallas de la app, tomadas contra el **rover simulado** (`rover_server.py --sim`).
+**Figura 6:** Pantallas del control, tomadas contra el **rover simulado**.
 
 | Pantalla | Qué hace |
 |:--|:--|
@@ -436,18 +460,16 @@ El control es una app en React Native (Expo). La Raspberry la sirve también com
 | **Pruebas** | 1 Comunicación (no mueve nada) · 2 Servos · 3 Motores uno por uno · 4 Avanzar · 5 Girar |
 
 {: .note }
-> La app muestra los **6 canales** de la tarjeta. Con 4 motores, M3 y M4 marcan 0 y la prueba "Motores uno por uno" los reporta como REVISAR: es lo esperado.
+> El joystick solo mueve los motores: el rover gira por diferencia de velocidad entre el lado izquierdo y el derecho. **Los servos de dirección se mueven a mano** desde la pantalla Servos. La app muestra los 6 canales de la tarjeta; con 4 motores, M3 y M4 marcan 0 y la prueba "Motores uno por uno" los reporta como REVISAR: es lo esperado.
 
 ### Operación
 
-1. **Antes de encender:** batería cargada y balanceada, cables UART y de motor revisados, sin cables pelados ni tornillos sueltos en el bloque de distribución (no hay fusible que proteja un corto).
-2. Conectar la batería: arrancan la Pi y las dos ESP32. Los motores siguen quietos porque `MOTOR_EN` está en LOW (R21). La Pi crea la red Wi-Fi `Rover` y arranca el servidor sola.
-3. En el celular: conectarse a `Rover`, **apagar los datos móviles** y abrir `http://10.42.0.1:8080` en Chrome. Debe decir **ENLACE ACTIVO**.
-4. Correr la prueba **Comunicación** y verificar el voltaje de batería y la respuesta de las 2 ESP32.
+1. **Antes de encender:** batería cargada y balanceada, cable J9–J9 y cables de motor revisados, sin cables pelados ni tornillos sueltos en el bloque de distribución (no hay fusible que proteja un corto).
+2. Conectar la batería: arrancan las dos ESP32. Los motores siguen quietos porque `MOTOR_EN` está en LOW (R21). En un par de segundos aparece la red Wi-Fi `Rover`.
+3. En el celular: conectarse a `Rover` (clave `rover12345`), **apagar los datos móviles** y abrir `http://192.168.4.1` en Chrome. Debe decir **ENLACE ACTIVO**.
+4. Correr la prueba **Comunicación** y verificar el voltaje de batería y la respuesta de la ESP32-B.
 5. Tocar **ARMAR** y manejar **mirando el rover directamente**: no hay cámara.
 6. Al terminar: **PARO** y desconectar la batería.
-
-Desde la laptop se puede usar el panel `pc/control_tk.py` (flechas o WASD, espacio = paro), por Wi-Fi o por el cable Ethernet.
 
 {: .warning }
 > Sin el **paro de emergencia** ni el **interruptor principal** del diagrama v2, y **sin fusible**, la única forma de cortar los actuadores sin software es desconectar el XT60 de la batería. Ver la [revisión crítica](#9-revisión-crítica-de-las-tarjetas).
@@ -458,19 +480,21 @@ Desde la laptop se puede usar el panel `pc/control_tk.py` (flechas o WASD, espac
 
 | Criterio | Estado |
 |:---------|:-------|
-| B22 · Librerías | **ESP32:** Arduino-ESP32 con PlatformIO (`HardwareSerial`, LEDC para el PWM). **Pi:** Python 3 con `pyserial` y `websockets`; NetworkManager para el punto de acceso. **App:** React Native con Expo y TypeScript, exportada también a web. **Laptop:** Python con `tkinter` y `websockets` |
-| B23 · Funciones | Un módulo por subsistema: `motor_logic.h` (rampas, PI de velocidad, bloqueo), `rover_protocol.h` (tramas y suma de verificación), `rover_pins.h` (pines, cotejados con el esquemático), `rover_link.py` (enlace serie con cada ESP32) y `rover_server.py` (WebSocket, pruebas de arranque y simulador) |
-| B24 · Código | **Escrito.** Pruebas del firmware sobre el netlist de las tarjetas: 48 de 48 en tracción y 38 de 38 en servos, más 12 del control PI (las volvimos a correr el 3-dic-2026 y pasan). Servidor y app probados contra el simulador. **Sin probar en el rover real** |
+| B22 · Librerías | **ESP32:** Arduino-ESP32 3 con PlatformIO: `WiFi` (punto de acceso), `esp_http_server` del ESP-IDF (página y WebSocket), `HardwareSerial` y LEDC para el PWM. Sin librerías externas. **Control:** React Native con Expo y TypeScript, exportado a web |
+| B23 · Funciones | `motor_logic.h` (rampas, PI de velocidad, bloqueo), `rover_protocol.h` (tramas y suma de verificación), `rover_pins.h` (pines, cotejados con el esquemático) y `traction_ap/src/main.cpp`, organizado por bloques: control de motores, enlace con la ESP32-B, WebSocket, pruebas de arranque (en una tarea aparte) y servidores |
+| B24 · Código | **Escrito y compilado** (1.09 MB, 55 % de la memoria de programa). La red Wi-Fi de la ESP32-A ya se ve desde el celular. Las pruebas del firmware en simulación cubren la lógica de motores y el protocolo (48, 38 y 12 comprobaciones, todas pasan), **no** la parte Wi-Fi ni el enlace entre las ESP32. **Sin probar con motores y servos reales** |
 
 | Descarga | Contenido |
 |:--|:--|
-| [rover-software.zip]({{ '/assets/rover/software/rover-software.zip' | relative_url }}) | Firmware de las 2 ESP32, programas de la Pi, app y panel de la laptop |
-| [esp32a_traccion.bin]({{ '/assets/rover/software/esp32a_traccion.bin' | relative_url }}) · [esp32b_servos.bin]({{ '/assets/rover/software/esp32b_servos.bin' | relative_url }}) | Imágenes listas para grabar con `esptool` en la dirección `0x1000` |
+| [esp32a_maestra.bin]({{ '/assets/rover/software/esp32a_maestra.bin' | relative_url }}) | **ESP32-A maestra** (la que se usa): red Wi-Fi, control y motores |
+| [esp32b_servos.bin]({{ '/assets/rover/software/esp32b_servos.bin' | relative_url }}) | ESP32-B, servos y medición de batería |
+| [rover-software.zip]({{ '/assets/rover/software/rover-software.zip' | relative_url }}) | Todo el código: firmware, control, y también los programas de la versión con Raspberry |
+| [esp32a_traccion.bin]({{ '/assets/rover/software/esp32a_traccion.bin' | relative_url }}) | ESP32-A de la versión anterior, esclava de la Raspberry |
 
-Puesta en marcha de la Raspberry, una sola vez: activar los UART en `/boot/firmware/config.txt` ([sección 3](#cableado-entre-tarjetas-pi-y-módulos)) y correr `bash firmware/pi/instala_servidor.sh 'CLAVE'`, que crea la red `Rover` y deja el servidor como servicio que arranca al encender.
+Las imágenes se graban con `esptool` en la dirección `0x1000`. La clave de la red (`rover12345`) y su nombre se definen al compilar (`ROVER_PASS`, `ROVER_SSID`).
 
 {: .warning }
-> **Puerto de la ESP32-B.** Va por **UART4**, `/dev/ttyAMA4`, que ya es el valor por omisión en el código (antes era `/dev/ttyAMA0`, de una versión anterior de la tarjeta). Se puede cambiar con la variable `ROVER_ESPB_PORT`.
+> **Riesgo conocido: encoders en los pines 36 y 39.** En la ESP32, esos dos pines pueden registrar pulsos falsos cuando el Wi-Fi está encendido, y ahí están los encoders de M1 y M2. El firmware descarta pulsos separados por menos de 60 µs, pero falta comprobar en el rover que la lectura de rpm de esas dos ruedas sea estable.
 
 ---
 
@@ -484,14 +508,14 @@ Revisión hecha contra la [tabla de métricas]({{ '/01-especificaciones/' | rela
 | 2 | **Se quitó el brazo** | Las necesidades 5 (sujetar rocas), 6 (almacenar y depositar) y 7 (tablero) quedan **sin cubrir**, con todas las métricas de los bloques D y E. La misión se reduce a navegación y registro | 30–58 ❌ (fuera de alcance) |
 | 3 | **Las ruedas del centro van sin motor** (4 motrices de 6) | Cumple el mínimo de la métrica 21 (≥4) pero no el ideal (6). Hipótesis: el bogie va al frente y lleva la rueda delantera y la del centro; al subir un escalón, la del centro no empuja y todo el empuje del bogie sale de la delantera. La prueba de obstáculo (métrica 15) lo confirma o lo descarta. La rueda del centro gira en un 608 sobre un eje de acero de Ø8 × 35 mm | 21 ⚠️, 15 ❓ |
 | 4 | **No hay fusible** | Un LiPo 3S en corto entrega cientos de amperes: un cable de 14–16 AWG pelado o un tornillo suelto en el bloque de distribución se calienta hasta prender el aislante. Es el riesgo de seguridad más alto del rover (necesidad 12) | 12 ❌ |
-| 5 | **No hay paro de emergencia ni interruptor principal** | El corte de actuadores depende solo del firmware (failsafe de 300 ms y botón PARO de la app); si la Pi o la ESP32 se cuelgan con `MOTOR_EN` en HIGH, solo queda desconectar el XT60 | 6 ❌, 64 ⚠️ |
+| 5 | **No hay paro de emergencia ni interruptor principal** | El corte de actuadores depende solo del firmware (failsafe de 250 ms y botón PARO del control); si la ESP32-A se cuelga con `MOTOR_EN` en HIGH, solo queda desconectar el XT60 | 6 ❌, 64 ⚠️ |
 | 6 | **No hay sensores ni cámara** | El operador conduce a la vista, así que la necesidad 2 (ver el entorno desde la laptop) y las métricas de video quedan sin cubrir. La métrica 9 pide ≥3 canales de sensor; quedan 2: voltaje de batería y encoders. Con este alcance, la Pi 5 solo hace de puente Wi-Fi → UART | 1, 2, 3 ❌, 9 ❌ |
 | 7 | **Un BEC de 10 A para 4 servos de dirección** | Sin el brazo, la carga baja a la mitad; queda margen salvo con los 4 bloqueados a la vez (hipótesis; E-7 lo confirma) | — ✅ |
-| 8 | **Un step-down de 5 A para la Pi 5, las 2 ESP32 y los 4 encoders** | Sin cámara, la carga de la Pi baja; aun así falta medirla (hipótesis) | — ⚠️ |
+| 8 | **Un step-down de 5 A para las 2 ESP32 y los 4 encoders** | Sin la Raspberry sobra margen. La Pi 5 se apagaba al alimentarla desde este step-down por el GPIO, y se dañó al conectarla con la polaridad invertida: los pines de 5 V no tienen protección | — ✅ |
 | 9 | **IO1 (TX0) maneja `U4_IN3`** del L298N #1 | El log de arranque sale por ese pin. Es seguro mientras `MOTOR_EN` esté en LOW, pero el firmware **no puede usar `Serial` (UART0)** con los motores habilitados | — ⚠️ |
 | 10 | **Solo se lee el canal A** de cada encoder | Se mide velocidad, no sentido de giro; el sentido se toma del comando. Con la reducción 30:1 da 480 pulsos por vuelta de rueda (flancos de subida) | 27 ✅ |
 | 11 | **El motor 30:1 es rápido y de poco par** para un rover de 12.5 kg | Par de bloqueo de 1.37 N·m contra ≥6.5 N·m, y 330 rpm contra 38–60 rpm. Ver la [sección 10](#10-motor-301-contra-las-métricas-de-tracción) | 18, 19, 20 ❌ |
-| 12 | **El firmware está escrito pero sin probar en el rover** | Pasa sus pruebas en simulación; faltan E-3 a E-7 con el hardware y ajustar las ganancias del PI de velocidad. El failsafe es la única protección que queda, y por código para en ≤0.4 s por Wi-Fi y 300 ms por UART ([sección 6](#6-diagrama-de-flujo-b20)); falta medirlo | 6 ❓ |
+| 12 | **El firmware está escrito pero sin probar en el rover** | Pasa sus pruebas en simulación; faltan E-3 a E-7 con el hardware y ajustar las ganancias del PI de velocidad. El failsafe es la única protección que queda, y por código para a los 250 ms de perder el Wi-Fi ([sección 6](#6-diagrama-de-flujo-b20)); falta medirlo. La parte Wi-Fi y el enlace entre las ESP32 no tienen prueba en simulación | 6 ❓ |
 
 ---
 

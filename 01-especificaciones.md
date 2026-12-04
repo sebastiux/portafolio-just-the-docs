@@ -10,7 +10,7 @@ Esta página identifica **qué debe cubrir el rover** para completar la misión 
 
 Fuente: tabla de especificaciones objetivo del equipo, versión preliminar para revisión con asesores.
 
-> Operación **100 % teledirigida** (Raspberry Pi + control desde el celular + enlace Wi‑Fi; el plan original era un control de Xbox). Los sensores se especifican por su valor para el operador, no por desempeño autónomo.
+> Operación **100 % teledirigida** (control desde el celular + enlace Wi‑Fi directo a la ESP32 de tracción; el plan original era Raspberry Pi y control de Xbox). Los sensores se especifican por su valor para el operador, no por desempeño autónomo.
 
 ---
 
