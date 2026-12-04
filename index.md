@@ -44,14 +44,14 @@ El rover se organiza en cuatro subsistemas, según el [diagrama eléctrico v3]({
 
 | Subsistema | Función | Componentes principales |
 |:-----------|:--------|:------------------------|
-| **Control** | Recibe los comandos del operador y los reparte a las 2 ESP32. | Raspberry Pi 5 (maestro, UART a las 2 ESP32), enlace Wi-Fi. Sin cámara |
+| **Control** | Recibe los comandos del operador y los reparte a las 2 ESP32. | ESP32-A como maestra (crea la red Wi-Fi y manda por UART a la ESP32-B). Sin Raspberry desde el 4-dic-2026. Sin cámara |
 | **Velocidad (tracción)** | Mueve el rover en el terreno. | ESP32-A en la tarjeta de tracción, 2 L298N, 4 motores Pololu 37D 30:1 de 12 V con encoder en las ruedas de esquina (las 2 del centro sin motor), suspensión balancín-bogie |
 | **Dirección** | Orienta las ruedas de esquina. | ESP32-B en la tarjeta de servos, 4 servos de 6 V |
 | **Alimentación** | Energiza todo el sistema con lógica separada de potencia. | LiPo 3S 5000 mAh sin fusible, VBAT directo a los L298N, BEC de 6 V para servos y step-down de 5 V para la lógica |
 
 ### Alcance y supuestos
 
-- Proyecto **100 % teledirigido** (Raspberry Pi + control desde el celular + enlace Wi-Fi).
+- Proyecto **100 % teledirigido** (control desde el celular + enlace Wi-Fi directo a la ESP32 de tracción).
 - **Prototipo, no producto final:** varias uniones van sin retención ni protecciones (por ejemplo, los ejes de acero solo se colocan). Lo que no se cierra en esta versión queda marcado como pendiente o riesgo en cada página.
 - **Alcance reducido (2-dic-2026):** sin brazo y con 4 ruedas motrices de 6. La entrega cubre la navegación a la vista del operador, sin cámara, sensores, fusible ni paro de emergencia; recolección, almacenamiento y tablero (necesidades 5, 6 y 7) quedan fuera.
 - Se asume una envolvente de **100 cm por lado** y **10 rocas** por misión, según el análisis del reglamento (ver [supuestos]({{ '/01-especificaciones/' | relative_url }}#4-supuestos-y-contradicciones-detectadas-en-el-reglamento)).
